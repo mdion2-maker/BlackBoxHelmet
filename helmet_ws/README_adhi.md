@@ -205,3 +205,32 @@ interesting one. The sweeps below show where the system breaks.
   and must be replaced by the real nodes.
 * Python at 1 kHz × 3 topics holds real time on 4 cores with EventsExecutor. Moving the
   detector to C++ would add headroom on embedded hardware.
+
+## Answers to Maggie's questions (team README)
+
+1. **Worn baseline pressure:** about 0.1 kPa per sensor (0.2–1.5 N spread over each sensor's
+   ~0.012 m² patch), far below the 20 kPa contact threshold. A 13 g hit already reaches about 27 kPa.
+2. **IMU orientation:** yes. `/helmet/imu` carries the orientation, ground truth for now, to be
+   replaced by Mack's EKF. `/imu/data_raw` stays a raw IMU (orientation_covariance[0] = −1).
+3. **PressureArray:** yes. `/helmet/pressure`, 10 values in your sensor-ID order, kPa.
+4. **Point or patch:** each reading is the force landing on that sensor's share of the shell
+   (your Nanson's-formula area) divided by that area. Contact force is spread over the shell
+   as a Gaussian in angular distance, σ = 25°, and the spread sums to the true contact force.
+5. **Noise:** 3 % multiplicative + 0.05 N additive per sensor (≈ 0.004 kPa), clipped at 0.
+   `sensors.noise_scale` scales every noise term.
+6. **IMU position:** at the head CG by default (`imu_lever_arm_m: [0,0,0]`). If you set an
+   offset, set the same value in your `imu_position_m`.
+7. **Truth contact point and force:** yes. In `/sim/labels` and `labels.json`: `location`
+   (unit vector), `azimuth_deg`, `elevation_deg`, `contact_force_n`, and the onset time.
+8. **Repeated hits:** 2–4 hits 0.08–1.0 s apart at random independent locations, then one more
+   hit 7–8 s later. Crash runs add 1–3 secondary hits 0.2–0.5 s apart while tumbling.
+
+### Live check of the sim feeding `impact_estimator`
+Location error vs truth was 1–14° on most hits and ~25° on oblique ones; the crash's
+primary ground hit was 71° off (contact near the rim, below the sensors). With the fused
+`/helmet/imu`, her node's HIC went from ~25 to 80–190, but it still reads low against truth.
+Running her own `impact_math` functions on the same data gives HIC 485 vs 499 true, so the
+data is right. The live node drops IMU samples: it uses `qos_profile_sensor_data`
+(best-effort, depth 5) and the default executor at 2 kHz input. Suggested fix: a
+reliable QoS with depth ~5000 and `rclpy.experimental.EventsExecutor` (see my
+`impact_detection.ros_util.spin`).

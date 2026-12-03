@@ -67,6 +67,9 @@ def write_bag(res, bag_dir: Path, t_offset: float, include_ground_truth: bool = 
             w("/imu/high_g", f.high_g(k), t)
         if "fsr" in s:
             w("/fsr/array", f.fsr(k), t)
+        w("/helmet/imu", f.helmet_imu(k), t)
+        if "fsr" in s:
+            w("/helmet/pressure", f.pressure(k), t)
         while j < f.mag_t.size and f.mag_t[j] <= t:
             w("/imu/mag", f.mag(j), f.mag_t[j])
             j += 1

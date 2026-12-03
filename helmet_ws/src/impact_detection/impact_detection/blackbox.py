@@ -165,6 +165,27 @@ def ems_report(ev: dict, ctx: dict) -> str:
     if d:
         lines += [f"**Impact direction (head frame, x fwd / y left / z up):** "
                   f"[{d[0]:+.2f}, {d[1]:+.2f}, {d[2]:+.2f}]", ""]
+    est = ctx.get("impact_estimator")
+    if est and est.get("hits"):
+        def g(r, k, fmt):
+            v = r.get(k)
+            return "–" if v is None else fmt.format(v)
+        lines += ["## Pressure-array impact estimate (Maggie's `helmet_impact`)", "",
+                  f"Hits seen: {est['hits_seen']} / {est['n_hits']}. Severity: estimator "
+                  f"**{est['estimator_severity'] or 'n/a'}**, detector **{est['detector_severity']}** "
+                  f"({'agree' if est['severity_agrees'] else 'DISAGREE' if est['severity_agrees'] is False else 'n/a'}).", "",
+                  "| Hit | Location az / el (deg) | Force (N) | Peak pressure (kPa) | vs IMU location | vs true location | HIC15 det / est | Est. class |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for i, r in enumerate(est["hits"], 1):
+            if not r["seen_by_estimator"]:
+                lines.append(f"| {i} | not seen | | | | | {r['detector_hic15']:.0f} / {g(r, 'estimator_hic15', '{:.0f}')} | {r.get('estimator_class', '–')} |")
+                continue
+            lines.append(f"| {i} | {r['azimuth_deg']:+.0f} / {r['elevation_deg']:+.0f} | {r['force_n']:.0f}"
+                         f"{' (true ' + format(r['true_force_n'], '.0f') + ')' if r.get('true_force_n') else ''} | "
+                         f"{r['peak_pressure_kpa']:.0f} | {g(r, 'vs_imu_location_deg', '{:.0f}°')} | "
+                         f"{g(r, 'vs_true_location_deg', '{:.0f}°')} | {r['detector_hic15']:.0f} / "
+                         f"{g(r, 'estimator_hic15', '{:.0f}')} | {r.get('estimator_class', '–')} |")
+        lines.append("")
     team = ctx.get("team") or {}
     if team:
         lines += ["## Team data", ""]
@@ -221,3 +242,68 @@ def _plot(path: Path, ev: dict, streams: dict) -> None:
     fig.tight_layout()
     fig.savefig(path, dpi=110)
     plt.close(fig)
+
+
+# ------------------------------------------------------------- Maggie's impact_estimator
+MAGGIE_CLASSES = {0: "none", 1: "minor", 2: "moderate", 3: "severe"}
+
+
+def _angle_deg(a, b):
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    na, nb = np.linalg.norm(a), np.linalg.norm(b)
+    if na == 0 or nb == 0:
+        return None
+    return float(np.degrees(np.arccos(np.clip(a @ b / (na * nb), -1.0, 1.0))))
+
+
+def summarize_impact_estimator(ev: dict, impacts: list, severities: list, labels: list | None = None,
+                               sev_lag_s: float = 0.15) -> dict:
+    """Line up Maggie's helmet_impact output with each hit of a detector event.
+
+    impacts:    [(t, [dict(location=[x,y,z] m, magnitude_n, normal_n, tangential_n,
+                           peak_pressure_kpa, n_sensors), ...]), ...]   one per non-empty ImpactArray
+    severities: [(t, dict(peak_linear_g, hic15, severity_index, bric, icp_coup_kpa, severity_class))]
+    labels:     simulation labels with absolute onset (t_onset_abs) and true contact `location`.
+    Her severity is recomputed over a trailing IMU window, so the worst value in the
+    `sev_lag_s` after each hit is used.
+    """
+    hits_out = []
+    for h in ev.get("hits", []):
+        t0, t1 = h["t_onset"] - 0.005, h["t_end"] + 0.02
+        cands = [(t, i) for t, arr in impacts if t0 <= t <= t1 for i in arr]
+        sev = [s for t, s in severities if h["t_onset"] - 0.005 <= t <= h["t_end"] + sev_lag_s]
+        row = dict(t_onset=h["t_onset"], detector_peak_g=h["peak_linear_accel_g"], detector_hic15=h["hic15"],
+                   seen_by_estimator=bool(cands))
+        if cands:
+            t_b, best = max(cands, key=lambda x: x[1]["magnitude_n"])
+            loc = best["location"]
+            az = float(np.degrees(np.arctan2(loc[1], loc[0])))
+            el = float(np.degrees(np.arctan2(loc[2], np.hypot(loc[0], loc[1]))))
+            row.update(location_m=list(loc), azimuth_deg=az, elevation_deg=el,
+                       force_n=best["magnitude_n"], normal_n=best["normal_n"],
+                       tangential_n=best["tangential_n"], peak_pressure_kpa=best["peak_pressure_kpa"],
+                       n_sensors=best["n_sensors"],
+                       vs_imu_location_deg=_angle_deg(loc, -np.asarray(h.get("direction", [0, 0, 0]))))
+            if labels:
+                near = [L for L in labels if abs(L.get("t_onset_abs", -1e9) - h["t_onset"]) < 0.01 and L.get("contact")]
+                if near:
+                    row["vs_true_location_deg"] = _angle_deg(loc, near[0]["location"])
+                    row["true_force_n"] = near[0].get("contact_force_n")
+        if sev:
+            worst = max(sev, key=lambda s: (s["severity_class"], s["hic15"]))
+            row.update(estimator_peak_g=max(s["peak_linear_g"] for s in sev),
+                       estimator_hic15=max(s["hic15"] for s in sev),
+                       estimator_bric=max(s["bric"] for s in sev),
+                       estimator_si=max(s["severity_index"] for s in sev),
+                       estimator_icp_kpa=max(s["icp_coup_kpa"] for s in sev),
+                       estimator_class=MAGGIE_CLASSES.get(int(worst["severity_class"]), "?"))
+        hits_out.append(row)
+    classes = [r["estimator_class"] for r in hits_out if "estimator_class" in r]
+    order = ["none", "minor", "moderate", "severe"]
+    est = max(classes, key=order.index) if classes else None
+    det = ev.get("severity_label")
+    # her "minor" sits between our low and moderate; compare on moderate / severe only
+    agree = None if est is None else ((est == "severe") == (det == "severe") and
+                                      (est in ("moderate", "severe")) == (det in ("moderate", "severe")))
+    return dict(hits=hits_out, estimator_severity=est, detector_severity=det, severity_agrees=agree,
+                hits_seen=sum(r["seen_by_estimator"] for r in hits_out), n_hits=len(hits_out))

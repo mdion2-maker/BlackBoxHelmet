@@ -1,6 +1,7 @@
-"""Everything: simulator + detection + logger + EMS (+ placeholder teammate nodes).
+"""Everything: simulator + detection + logger + EMS (+ placeholder teammate nodes, + Maggie's
+helmet_impact estimator if that package is built).
 
-  ros2 launch impact_detection full_system.launch.py scenario:=motorcycle_crash seed:=2 stubs:=true
+  ros2 launch impact_detection full_system.launch.py scenario:=motorcycle_crash seed:=2 stubs:=true maggie:=true
 """
 from pathlib import Path
 
@@ -19,7 +20,7 @@ def generate_launch_description():
     args = [DeclareLaunchArgument(n, default_value=v) for n, v in [
         ("scenario", "motorcycle_crash"), ("seed", "0"), ("real_time_factor", "1.0"), ("overrides", ""),
         ("record", "false"), ("bag", "helmet_bag"), ("output_dir", "~/helmet_logs"), ("stubs", "true"),
-        ("exit_on_finish", "false"), ("linger_s", "30.0")]]
+        ("exit_on_finish", "false"), ("linger_s", "30.0"), ("maggie", "true")]]
     sim = IncludeLaunchDescription(PythonLaunchDescriptionSource(sim_launch), launch_arguments={
         k: LC(k) for k in ("scenario", "seed", "real_time_factor", "overrides", "record", "bag",
                            "exit_on_finish", "linger_s")}.items())
@@ -27,4 +28,11 @@ def generate_launch_description():
         "use_sim_time": "true", "output_dir": LC("output_dir")}.items())
     stubs = Node(package="team_stubs", executable="stubs_node", name="team_stubs", output="screen",
                  parameters=[{"use_sim_time": True}], condition=IfCondition(LC("stubs")))
-    return LaunchDescription(args + [sim, det, stubs])
+    actions = args + [sim, det, stubs]
+    try:  # Maggie's pressure-array impact estimator (helmet_impact), optional
+        maggie_launch = str(Path(get_package_share_directory("helmet_impact")) / "launch" / "impact_estimator.launch.py")
+        actions.append(IncludeLaunchDescription(PythonLaunchDescriptionSource(maggie_launch),
+                                                condition=IfCondition(LC("maggie"))))
+    except Exception:
+        pass
+    return LaunchDescription(actions)

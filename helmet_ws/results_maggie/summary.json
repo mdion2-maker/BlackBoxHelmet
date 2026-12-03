@@ -1,0 +1,14 @@
+{
+  "seeds": 8,
+  "extra_outputs": {
+    "single_low_hit": 0,
+    "single_high_hit": 0,
+    "oblique_hit": 0,
+    "repeated_hits": 0,
+    "motorcycle_crash": 0,
+    "fall_from_height_worn": 0,
+    "offroad_ride": 0,
+    "back_of_neck_hit": 0
+  },
+  "quiet_false_outputs": 0
+}

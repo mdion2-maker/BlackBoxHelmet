@@ -1,0 +1,31 @@
+description: >
+  Full motorcycle crash: riding -> hard braking -> pitch-over launch -> airborne (rider in near
+  free fall, helmet WORN) -> head-ground impact (severity from fall height, speed, friction) ->
+  tumbling with secondary hits -> sliding -> rest on the ground.
+duration_s: 22.0
+initial: {yaw_deg: {uniform: [-180, 180]}, height_m: 1.25, speed_mps: 15.0}
+phases:
+  - {type: ride, duration_s: {uniform: [2.5, 4.0]}, speed_mps: {uniform: [10, 22]}, vib_rms_mps2: {uniform: [0.3, 1.0]}}
+  - {type: brake, duration_s: {uniform: [0.4, 1.0]}, decel_g: {uniform: [0.5, 0.9]}}
+  - {type: launch, duration_s: {uniform: [0.10, 0.20]}, accel_up_g: {uniform: [1.5, 3.0]}, accel_fwd_g: {uniform: [-3.0, -1.0]}, pitch_rate_rad_s: {uniform: [2, 6]}}
+  - type: freefall
+    tumble_rad_s: {uniform: [2, 7]}
+    end_impact:
+      restitution: {uniform: [0.05, 0.25]}
+      friction: {uniform: [0.3, 0.6]}
+      duration_ms: {uniform: [6, 12]}
+      rotation: {per_g: {uniform: [0.25, 0.45]}, duration_factor: {uniform: [1.5, 2.5]}}
+  - type: tumble
+    duration_s: {uniform: [1.0, 2.0]}
+    rate_rad_s: {uniform: [3, 9]}
+    mu: {uniform: [0.5, 0.8]}
+    impacts:
+      - count: {randint: [1, 3]}
+        offset_s: {uniform: [0.15, 0.4]}
+        spacing_s: {uniform: [0.2, 0.5]}
+        peak_g: {uniform: [15, 60]}
+        duration_ms: {uniform: [8, 15]}
+        location: random
+        obliquity_deg: {uniform: [10, 50]}
+  - {type: slide, mu: {uniform: [0.5, 0.8]}}
+  - {type: rest}

@@ -1,0 +1,64 @@
+# Interface contract — proposal for the Nov 19 team sync
+
+Everything below is what `helmet_sim` publishes today. The rows marked **proposal** are
+suggestions for Mack's, Maggie's and Mike's outputs. The black-box logger records any message
+type, so if your type differs, nothing breaks. The detector's optional `/ekf/linear_accel` input
+expects `geometry_msgs/Vector3Stamped`.
+
+## Conventions (the open questions from the plan, with recommended answers)
+
+| Question | Recommendation | Why |
+|---|---|---|
+| Units | **SI on every topic** (m/s², rad/s, T, N). Metrics are in **g** inside the detector only. | REP-103 / `sensor_msgs/Imu` convention; `imu_filter_madgwick`, `robot_localization` etc. work unchanged. |
+| Accelerometer meaning | **Specific force** (gravity included): +9.81 on z when upright and still. | That is what a real IMU reports; the EKF removes gravity. |
+| Body frame | **Head frame FLU**: x forward (nose), y left, z up, origin at head CG. IMU frame `helmet_imu` is aligned with it (offset = lever arm, published on `/tf_static`). | REP-103. BrIC axes then line up with anatomical x/y/z. |
+| World frame | **ENU** (`world`), z up, ground at z = 0. | REP-103. |
+| Quaternion | ROS order (x, y, z, w), rotates head → world. | Standard. |
+| Rate | **1 kHz** IMU, high-g, FSR; **100 Hz** magnetometer; truth 1 kHz in bags (100 Hz live). | 1 kHz is the floor for HIC; mag is slow on real parts. |
+| Timestamps | **header.stamp = sample time** (sim time). Nodes use header stamps, never arrival time. Run with `use_sim_time:=true`; the sim publishes `/clock`. | Topics arrive out of order under load; stamps keep everything consistent. |
+| FSR | **16 sensors**: rings at 10° (8), 40° (5), 70° (2) elevation + crown (1). Layout latched on `/fsr/layout` (unit vectors, head frame). Force in N. | Covers the shell including the crown; Maggie gets positions from the topic, not hard-coded. |
+
+## Topics
+
+| Topic | Type | Rate | Publisher | Notes |
+|---|---|---|---|---|
+| `/imu/data_raw` | `sensor_msgs/Imu` | 1 kHz | helmet_sim | accel ±16 g, gyro ±4000 dps; `orientation_covariance[0] = -1` |
+| `/imu/high_g` | `sensor_msgs/Imu` | 1 kHz | helmet_sim | accel only, ±200 g; angular_velocity_covariance[0] = -1 |
+| `/imu/mag` | `sensor_msgs/MagneticField` | 100 Hz | helmet_sim | tesla; hard/soft-iron distortion included |
+| `/fsr/array` | `helmet_msgs/FsrArray` | 1 kHz | helmet_sim | `force[16]`, N |
+| `/fsr/layout` | `helmet_msgs/FsrLayout` | latched | helmet_sim | names, az/el, unit positions, shell radius |
+| `/ground_truth/state` | `helmet_msgs/GroundTruth` | 1 kHz bag / 100 Hz live | helmet_sim | orientation, position, velocity, linear accel (world + head), ω, α, **true gyro bias**, worn, phase |
+| `/ground_truth/pose` | `geometry_msgs/PoseStamped` | same | helmet_sim | for RViz; `/tf` world→head at 50 Hz |
+| `/sim/labels` | `helmet_msgs/ImpactLabelArray` | latched | helmet_sim | true impacts: time, peak g, HIC15, BrIC, severity, location, should_detect |
+| `/sim/scenario` | `std_msgs/String` (JSON) | latched | helmet_sim | fully resolved scenario + true sensor biases |
+| `/ekf/orientation` | `geometry_msgs/QuaternionStamped` **(proposal)** | ≥100 Hz | Mack | world ← head |
+| `/ekf/linear_accel` | `geometry_msgs/Vector3Stamped` **(proposal)** | ≥100 Hz | Mack | head frame, m/s², gravity removed |
+| `/impact/location` | `geometry_msgs/PointStamped` **(proposal)** | per impact | Maggie | unit vector on the shell, head frame |
+| `/impact/force` | `geometry_msgs/Vector3Stamped` **(proposal)** | per impact | Maggie | x = peak force magnitude, N (or a custom msg) |
+| `/head_motion/metrics` | `std_msgs/String` JSON **(proposal)** | per impact | Mike | e.g. displacement_m, rotation_deg over 2 s post-impact |
+| `/impact/trigger` | `helmet_msgs/ImpactEvent` (stage 0) | per event | impact_detector | ~50 ms after the first pulse (low latency) |
+| `/impact/event` | `helmet_msgs/ImpactEvent` (stage 1) | per event | impact_detector | after the 2 s post window; all metrics |
+| `/impact/event_json` | `std_msgs/String` | per event | impact_detector | both stages, full detail incl. per-hit metrics |
+| `/alert/ems` | `helmet_msgs/EmsAlert` | per alert | ems_alert | PENDING / CANCELLED / DISPATCHED (stub) |
+| `/alert/cancel` | `std_srvs/Trigger` (service) | — | ems_alert | rider's "I'm OK" |
+| `/blackbox/saved` | `std_msgs/String` | per log | black_box_logger | path of the crash-log folder |
+
+## What each teammate can use right now
+
+* **Mack (EKF):** `/imu/data_raw` + `/imu/mag`; compare against `/ground_truth/state.orientation`
+  and `.gyro_bias` (the true random-walk bias). The mag has hard-iron offsets, and the true
+  values are in `/sim/scenario` → `sensor_meta`.
+* **Maggie (localization):** `/fsr/array` + `/fsr/layout`; each true contact point is in
+  `/sim/labels` (`location`, `azimuth_deg`, `elevation_deg`, `contact_force_n`). The force
+  spread is Gaussian with σ = 25° and normalised, so the sum of the array equals the contact force.
+* **Mike (dead reckoning):** `/ground_truth/state.position/velocity` at 1 kHz in the bags. Crash
+  runs end lying still on the ground, so post-impact displacement has a clean reference.
+* Datasets for everyone: `ros2 run helmet_sim generate --all --seeds 0 1 2 --out data --csv --mat`.
+
+## Open items to confirm on Nov 19
+
+1. Agree on the four proposal types above (or tell me yours; the logger already copes either way).
+2. Should `/ekf/linear_accel` be in g or m/s²? Proposal: m/s², like everything else.
+3. Does Maggie want the FSR spread "normalised" (sum = force, current) or "local pressure"?
+4. Is the IMU at the head CG? If not, set `imu_lever_arm_m` in the sim *and* the detector, which
+   then does the rigid-body transfer (see the lever-arm sweep in the README).

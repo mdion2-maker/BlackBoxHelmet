@@ -1,0 +1,6 @@
+description: Walking with the helmet on. Gait bob up to ~0.4 g; must not trigger.
+duration_s: 12.0
+initial: {yaw_deg: {uniform: [-180, 180]}, height_m: 1.65, speed_mps: 1.3}
+phases:
+  - {type: idle, duration_s: 1.0}
+  - {type: walk, speed_mps: {uniform: [1.0, 1.8]}, step_hz: {uniform: [1.6, 2.2]}, bob_mps2: {uniform: [1.5, 3.5]}}

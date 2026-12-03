@@ -1,0 +1,7 @@
+description: Vigorous head shaking / looking around quickly. High angular velocity, little linear accel.
+duration_s: 8.0
+initial: {yaw_deg: {uniform: [-180, 180]}, height_m: 1.6}
+phases:
+  - {type: idle, duration_s: 3.0}
+  - {type: shake, duration_s: {uniform: [1.0, 2.0]}, freq_hz: {uniform: [2, 4]}, amp_rad_s: {uniform: [5, 12]}, axis: {choice: [[0, 0, 1], [0, 1, 0], [1, 0, 0]]}}
+  - {type: idle}

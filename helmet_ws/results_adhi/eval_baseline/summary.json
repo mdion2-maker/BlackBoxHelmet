@@ -1,0 +1,166 @@
+{
+  "n_runs": 640,
+  "event_counts": {
+    "TP": 320,
+    "TN": 144
+  },
+  "label_counts": {
+    "drop_impact:rejected": 120,
+    "glitch:rejected": 40,
+    "head_impact:detected": 485,
+    "road_bump:ignored": 347,
+    "tap:ignored": 52,
+    "tap:rejected": 33
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "false_impact_rejection_rate": 1.0,
+  "severity_confusion": [
+    [
+      120,
+      0,
+      0,
+      63
+    ],
+    [
+      2,
+      117,
+      0,
+      50
+    ],
+    [
+      0,
+      7,
+      74,
+      40
+    ]
+  ],
+  "severity_accuracy": 0.971875,
+  "fp_causes": {},
+  "rejection_reasons": {
+    "helmet_not_worn": 80,
+    "pulse_too_short": 27,
+    "channel_disagreement": 40,
+    "pulse_too_long": 22
+  },
+  "alerts": {
+    "PENDING": 145,
+    "DISPATCHED": 5
+  },
+  "per_scenario": {
+    "fall_from_height_worn": {
+      "runs": 40,
+      "ev_TP": 40,
+      "lab_pos_detected": 40,
+      "alert_PENDING": 40
+    },
+    "head_shake": {
+      "runs": 40
+    },
+    "helmet_drop": {
+      "runs": 40,
+      "ev_TN": 40,
+      "lab_neg_rejected": 80
+    },
+    "helmet_tap": {
+      "runs": 40,
+      "ev_TN": 24,
+      "lab_neg_ignored": 52,
+      "lab_neg_rejected": 33
+    },
+    "helmet_toss": {
+      "runs": 40,
+      "ev_TN": 40,
+      "lab_neg_rejected": 40
+    },
+    "idle": {
+      "runs": 40
+    },
+    "motorcycle_crash": {
+      "runs": 40,
+      "ev_TP": 40,
+      "lab_pos_detected": 120,
+      "alert_PENDING": 40,
+      "alert_DISPATCHED": 5
+    },
+    "oblique_hit": {
+      "runs": 40,
+      "ev_TP": 40,
+      "lab_pos_detected": 40,
+      "alert_PENDING": 14
+    },
+    "offroad_ride": {
+      "runs": 40,
+      "ev_TP": 40,
+      "lab_neg_ignored": 229,
+      "lab_pos_detected": 40
+    },
+    "pothole_ride": {
+      "runs": 40,
+      "lab_neg_ignored": 118
+    },
+    "repeated_hits": {
+      "runs": 40,
+      "ev_TP": 80,
+      "lab_pos_detected": 165,
+      "alert_PENDING": 25
+    },
+    "riding": {
+      "runs": 40
+    },
+    "sensor_glitch": {
+      "runs": 40,
+      "ev_TN": 40,
+      "lab_neg_rejected": 40
+    },
+    "single_high_hit": {
+      "runs": 40,
+      "ev_TP": 40,
+      "lab_pos_detected": 40,
+      "alert_PENDING": 26
+    },
+    "single_low_hit": {
+      "runs": 40,
+      "ev_TP": 40,
+      "lab_pos_detected": 40
+    },
+    "walking": {
+      "runs": 40
+    }
+  },
+  "hic_pct": {
+    "n": 294,
+    "median": -3.577778223035266,
+    "median_abs": 3.5951334247297186,
+    "p95_abs": 9.577133421266288,
+    "mean": -3.9407498943810144
+  },
+  "peak_pct": {
+    "n": 320,
+    "median": -0.707984308298344,
+    "median_abs": 0.8703216923597277,
+    "p95_abs": 2.8260071277167804,
+    "mean": -0.8653613230261111
+  },
+  "bric_pct": {
+    "n": 308,
+    "median": -0.1332290727148726,
+    "median_abs": 0.29615672409118216,
+    "p95_abs": 0.932454769138082,
+    "mean": -0.13820941965677497
+  },
+  "latency_ms": {
+    "n": 320,
+    "median": 1.4999999999991687,
+    "median_abs": 1.4999999999991687,
+    "p95_abs": 3.2499999999995532,
+    "mean": 1.5226562499999237
+  },
+  "onset_err_ms": {
+    "n": 320,
+    "median": 0.5784559678521095,
+    "median_abs": 0.5802266225374275,
+    "p95_abs": 0.7766083368023757,
+    "mean": 0.5527351404353038
+  }
+}

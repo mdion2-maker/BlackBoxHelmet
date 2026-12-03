@@ -1,0 +1,15 @@
+description: >
+  Unworn helmet carried by hand, dropped from 1-2 m onto a hard floor, bounces once, comes to rest.
+  Free fall (~0 g) precedes a very short, very high-g pulse; FSR baseline is zero. Must be REJECTED.
+duration_s: 9.0
+worn: false
+initial: {yaw_deg: {uniform: [-180, 180]}, pitch_deg: {uniform: [-20, 20]}, roll_deg: {uniform: [-20, 20]}, height_m: 1.0}
+phases:
+  - {type: carry, duration_s: {uniform: [2.5, 4.0]}, height_m: {uniform: [0.9, 2.0]}, swing_rad_s: {uniform: [0.5, 2.0]}}
+  - type: freefall
+    tumble_rad_s: {uniform: [0.5, 5]}
+    end_impact: {restitution: {uniform: [0.2, 0.4]}, friction: 0.2, duration_ms: {uniform: [2, 5]}}
+  - type: freefall
+    tumble_rad_s: {uniform: [1, 6]}
+    end_impact: {restitution: 0.0, friction: 0.3, duration_ms: {uniform: [3, 7]}}
+  - {type: rest}

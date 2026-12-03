@@ -1,0 +1,12 @@
+description: Unworn helmet tossed onto a bench/seat from a short height. Moderate g, must be REJECTED.
+duration_s: 8.0
+worn: false
+initial: {yaw_deg: {uniform: [-180, 180]}, height_m: 1.0}
+phases:
+  - {type: carry, duration_s: {uniform: [2.0, 3.0]}, height_m: {uniform: [0.7, 1.0]}}
+  - type: freefall
+    v_add_mps: [{uniform: [0.5, 2.0]}, 0.0, {uniform: [0.0, 1.0]}]
+    tumble_rad_s: {uniform: [1, 6]}
+    end_impact: {restitution: {uniform: [0.0, 0.15]}, friction: 0.3, duration_ms: {uniform: [6, 18]}}
+  - {type: rest}
+ground_z_m: {uniform: [0.35, 0.6]}

@@ -1,0 +1,15 @@
+description: >
+  Rider falls from a ladder/ledge (head 2.5-3.5 m) WITH the helmet on: genuine free fall then a
+  severe head-ground impact. Must be DETECTED (worn), proving the free-fall check alone does not
+  discard real falls.
+duration_s: 12.0
+initial: {yaw_deg: {uniform: [-180, 180]}, height_m: 3.0}
+phases:
+  - {type: idle, duration_s: {uniform: [2.5, 3.5]}, height_m: {uniform: [2.5, 3.5]}}
+  - type: freefall
+    tumble_rad_s: {uniform: [0.5, 3]}
+    end_impact:
+      restitution: {uniform: [0.05, 0.2]}
+      friction: {uniform: [0.1, 0.4]}
+      duration_ms: {uniform: [7, 14]}
+  - {type: rest}

@@ -7,21 +7,6 @@
 
 ---
 
-## Decided / answered
-
-- **Everyone uses ROS 2.** Each part is its own node, and data is passed between them on topics.
-- **Sample rate:** 1000 samples per second for everyone.
-- **Pressure sensors:** Maggie's Fibonacci lattice, N = 15, bottom edge at -20° → **10 sensors**. Sensor IDs are numbered 0–9 from the top down. Maggie's node prints every sensor's position when it starts.
-- **Pressure readings:** read 0 when nobody is wearing the helmet (gauge, not absolute). They read a little when it is worn and the most near a hit.
-- **Accelerometer:** includes gravity.
-- **IMU errors in the sim:** noise, bias and gyro drift. The normal IMU cuts off at 16 g, and a separate high-g sensor reads up to 200 g.
-- **True values:** the sim publishes the true motion and hit labels so everyone can check their results.
-- **Data export:** rosbags, plus a script that turns them into CSV for MATLAB/Python.
-- **Scenarios:** sitting still, walking/riding, light hit, hard hit, hits from different sides, several hits close together, a full motorcycle crash, and a helmet dropped while nobody is wearing it.
-- **Drop tests:** no physical drops anymore. The sim's drop scenario replaces the drop-speed comparison in the proposal.
-
----
-
 ## Team: needs to be agreed
 
 1. **Topic names:** what each data channel is called.

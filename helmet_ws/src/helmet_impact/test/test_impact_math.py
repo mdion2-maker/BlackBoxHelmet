@@ -228,3 +228,59 @@ def test_pressure_and_rotation_metrics():
 
     # Rotational acceleration: 0 -> 50 rad/s in 5 ms = 10000 rad/s^2
     assert im.peak_rot_accel([0.0, 0.005], [[0, 0, 0], [0, 50.0, 0]]) == pytest.approx(1e4)
+
+
+def test_fit_location_finds_hit_between_sensors():
+    """
+    The location fit lands on a hit that sits between sensors.
+
+    Pressures are made from a smooth bump centred between sensors on the real
+    10-sensor layout. The centroid is pulled toward the nearest sensors; the
+    fit should recover the true direction almost exactly.
+    """
+    layout, _, _ = im.fibonacci_layout(15, [R, R, R], -20.0)
+    true_dir = im.unit_vector([0.6, 0.5, 0.4])
+    angle = np.arccos(np.clip(layout @ true_dir / R, -1, 1))
+    pressures = 300.0 * np.exp(-angle ** 2 / (2 * np.radians(30.0) ** 2))
+
+    group = im.active_sensors(pressures, 20.0)
+    centroid = im.pressure_centroid(group, layout, pressures, [R, R, R])
+    direction, sigma_deg, misfit = im.fit_location(list(range(len(layout))), layout, pressures,
+                                                   centroid)
+
+    def error_deg(d):
+        return np.degrees(np.arccos(np.clip(np.dot(im.unit_vector(d), true_dir), -1, 1)))
+
+    assert error_deg(direction) < 0.5
+    assert sigma_deg == pytest.approx(30.0, abs=0.5)
+    assert misfit < 0.01
+    assert error_deg(centroid) > error_deg(direction)
+
+
+def test_fit_location_needs_four_sensors():
+    """With fewer sensors than unknowns the fit gives up (caller uses the centroid)."""
+    assert im.fit_location([0, 1, 3], POSITIONS, [0.0, 50.0, 0.0, 40.0], POSITIONS[1]) is None
+
+
+def test_split_sensors_by_impact():
+    """Every sensor goes to the closest hit (back sensor: 90 deg from crown, 180 from front)."""
+    regions = im.split_sensors_by_impact([POSITIONS[0], POSITIONS[1]], POSITIONS)
+    assert regions == [[0, 2], [1, 3]]
+
+
+def test_fit_location_starting_on_a_sensor_below_the_rim():
+    """
+    The fit still works when it starts exactly on a sensor (one pressed sensor).
+
+    A hit below the lowest sensor presses mostly one sensor, so the centroid is
+    that sensor's position. Starting there used to make the fit fail.
+    """
+    layout, _, _ = im.fibonacci_layout(15, [R, R, R], -20.0)
+    true_dir = im.unit_vector([0.04, 0.32, -0.95])          # 71 deg below level
+    angle = np.arccos(np.clip(layout @ true_dir / R, -1, 1))
+    pressures = 4000.0 * np.exp(-angle ** 2 / (2 * np.radians(25.0) ** 2))
+    start = layout[int(np.argmax(pressures))]
+    result = im.fit_location(list(range(len(layout))), layout, pressures, start)
+    assert result is not None
+    error = np.degrees(np.arccos(np.clip(np.dot(result[0], true_dir), -1, 1)))
+    assert error < 1.0

@@ -68,7 +68,7 @@ def test_gyro_bias_random_walk_grows_like_sqrt_time():
 
 def test_fsr_baseline_worn_vs_unworn_and_force_conservation():
     lay = fsr_layout(FsrConfig())
-    assert len(lay["names"]) == 10  # Maggie's Fibonacci layout
+    assert len(lay["names"]) == 13  # Maggie's Fibonacci layout (rim at -45 deg)
     w = fsr_weights(lay, [0, 0, 1], 25.0)
     assert w.sum() == pytest.approx(1.0) and np.argmax(w) == 0  # sensor 0 is the top one
     rings = fsr_layout(FsrConfig(layout="rings"))
@@ -94,6 +94,10 @@ def test_fsr_layout_matches_maggies_impact_estimator():
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "helmet_impact"))
     im = pytest.importorskip("helmet_impact.impact_math")
-    pts, _, areas = im.fibonacci_layout(15, [0.12, 0.12, 0.12], -20.0)
+    yaml = pytest.importorskip("yaml")
+    cfg_path = Path(__file__).resolve().parent.parent / "helmet_impact" / "config" / "sensor_layout.yaml"
+    prm = yaml.safe_load(cfg_path.read_text())["impact_estimator"]["ros__parameters"]
+    pts, _, areas = im.fibonacci_layout(prm["lattice_n"], prm["shell_semi_axes_m"], prm["min_elevation_deg"])
+    pts = pts + np.array(prm["shell_center_m"])
     lay = fsr_layout(FsrConfig())
     assert np.allclose(lay["shell_points_m"], pts) and np.allclose(lay["area_m2"], areas)

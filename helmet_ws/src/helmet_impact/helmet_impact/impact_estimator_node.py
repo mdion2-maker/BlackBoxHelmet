@@ -9,10 +9,13 @@
 # Publishes:
 #   /helmet/impacts    helmet_msgs/ImpactArray     one per pressure reading
 #   /helmet/severity   helmet_msgs/ImpactSeverity  one per pressure reading
+#   /impact/location   geometry_msgs/PointStamped  one per impact, when it ends: unit vector
+#                      from the head centre toward the hit (team interface, INTERFACES.md)
+#   /impact/force      geometry_msgs/Vector3Stamped one per impact: x = peak force, N
 #   TF                 world -> helmet_link, from the IMU orientation
 # All the math lives in impact_math.py. Settings live in config/sensor_layout.yaml.
 
-from geometry_msgs.msg import Point, TransformStamped, Vector3
+from geometry_msgs.msg import Point, PointStamped, TransformStamped, Vector3, Vector3Stamped
 from helmet_msgs.msg import Impact, ImpactArray, ImpactSeverity, PressureArray
 import numpy as np
 import rclpy
@@ -38,8 +41,10 @@ def stamp_to_sec(stamp):
 
 
 class ImpactEstimator(Node):
-    def __init__(self):
-        super().__init__('impact_estimator')
+    def __init__(self, **node_kwargs):
+        # node_kwargs go to rclpy's Node (e.g. parameter_overrides, used by the
+        # offline evaluation in tools/evaluate_impact.py)
+        super().__init__('impact_estimator', **node_kwargs)
 
         # ---------------- settings (values come from sensor_layout.yaml) ----------------
         self.declare_parameter('helmet_frame', 'helmet_link')
@@ -50,21 +55,28 @@ class ImpactEstimator(Node):
         self.declare_parameter('shell_center_m', [0.0, 0.0, 0.0])
         self.declare_parameter('imu_position_m', [0.0, 0.0, 0.0])
         self.declare_parameter('lattice_n', 15)
-        self.declare_parameter('min_elevation_deg', -20.0)
+        self.declare_parameter('min_elevation_deg', -45.0)
 
         # sensors
         self.declare_parameter('sensor_area_m2', 0.0)      # 0 = work it out from the shape
         self.declare_parameter('pressure_threshold_kpa', 20.0)
         self.declare_parameter('cluster_radius_m', 0.0)    # 0 = work it out from the spacing
-        self.declare_parameter('cluster_radius_factor', 1.05)
+        self.declare_parameter('cluster_radius_factor', 1.2)
         self.declare_parameter('match_radius_m', 0.05)
+        self.declare_parameter('location_fit', True)       # False = use the centroid
+        self.declare_parameter('merge_angle_deg', 60.0)    # one hit = impacts this close
+        self.declare_parameter('end_gap_s', 0.01)          # hit over after this long quiet
+        # several pressed patches = one hit if a single bump explains them this well
+        self.declare_parameter('one_hit_misfit', 0.15)
+        # how fast the resting reading is learned while nothing is hitting
+        self.declare_parameter('baseline_rate', 0.01)
 
         # IMU
         self.declare_parameter('imu_includes_gravity', True)
         self.declare_parameter('imu_buffer_s', 0.1)
         self.declare_parameter('hic_window_s', 0.015)
         self.declare_parameter('accel_cfc', 1000.0)        # SAE J211 filter class
-        self.declare_parameter('gyro_cfc', 0.0)            # 0 = no filtering
+        self.declare_parameter('gyro_cfc', 180.0)          # 0 = no filtering
 
         # severity thresholds
         self.declare_parameter('minor_g', 65.5)
@@ -99,6 +111,10 @@ class ImpactEstimator(Node):
         cluster_radius = self.get_parameter('cluster_radius_m').value
         cluster_factor = self.get_parameter('cluster_radius_factor').value
         match_radius = self.get_parameter('match_radius_m').value
+        self.location_fit = self.get_parameter('location_fit').value
+        self.one_hit_misfit = self.get_parameter('one_hit_misfit').value
+        self.one_hit_cache = (None, None)   # (pressed patches, fitted direction or None)
+        self.baseline_rate = self.get_parameter('baseline_rate').value
 
         self.imu_includes_gravity = self.get_parameter('imu_includes_gravity').value
         self.imu_buffer_s = self.get_parameter('imu_buffer_s').value
@@ -148,6 +164,13 @@ class ImpactEstimator(Node):
             self.get_logger().info(f'  sensor {k:2d}: x={x: .4f} y={y: .4f} z={z: .4f} m')
 
         self.tracker = im.ImpactTracker(match_radius)
+        # resting reading of each sensor (head pressing on it), learned while nothing
+        # is hitting; subtracted before the force and the location fit
+        self.baseline = None
+        # one summary per real hit, for /impact/location and /impact/force
+        self.summaries = im.ImpactSummaries(self.get_parameter('merge_angle_deg').value,
+                                            self.get_parameter('end_gap_s').value,
+                                            self.shell_center)
 
         # ---------------- IMU history ----------------
         # helmet orientation in the world (x, y, z, w); "no rotation" until the IMU reports
@@ -160,6 +183,8 @@ class ImpactEstimator(Node):
         # ---------------- publishers and subscribers ----------------
         self.impact_pub = self.create_publisher(ImpactArray, 'helmet/impacts', 10)
         self.severity_pub = self.create_publisher(ImpactSeverity, 'helmet/severity', 10)
+        self.location_pub = self.create_publisher(PointStamped, '/impact/location', 10)
+        self.force_pub = self.create_publisher(Vector3Stamped, '/impact/force', 10)
         # Reliable with a deep queue: at 1 kHz per topic, best-effort with depth 5 dropped
         # IMU samples, which made HIC read low (found in Adhi's live test). Matches the
         # simulator's publishers (reliable, depth 5000).
@@ -230,12 +255,24 @@ class ImpactEstimator(Node):
         active = im.active_sensors(pressures, self.threshold)
         groups = im.cluster_sensors(active, self.positions, self.cluster_radius)
 
+        # pressure from hits only: take off each sensor's resting reading, which is
+        # learned slowly while nothing is hitting the helmet
+        p = np.array(pressures, dtype=float)
+        if self.baseline is None:
+            self.baseline = np.zeros(len(p))
+        if len(groups) == 0:
+            self.baseline = self.baseline + self.baseline_rate * (p - self.baseline)
+        excess = np.maximum(p - self.baseline, 0.0)
+
         # 2. where each hit is centred, and an ID that stays the same over time
         centroids = []
         for group in groups:
             centroids.append(im.pressure_centroid(group, self.positions, pressures,
                                                   self.shell_axes, self.shell_center))
         ids = self.tracker.update(centroids)
+        # every sensor belongs to the closest hit, so the quiet sensors around a hit
+        # count toward its force and its location fit
+        regions = im.split_sensors_by_impact(centroids, self.positions, self.shell_center)
 
         # 3. twist on the head right now, from the two newest gyro readings
         times, accels, omegas = self.filtered_imu()
@@ -250,13 +287,15 @@ class ImpactEstimator(Node):
         impact_array.header.frame_id = self.helmet_frame
         strongest_force = 0.0
         strongest_location = None
+        frame_impacts = []      # for the per-hit summaries
 
         for k in range(len(groups)):
             group = groups[k]
             centroid = centroids[k]
 
-            # push into the shell, from the pressure sensors
-            normal = im.impact_force(group, pressures, self.sensor_area)
+            # push into the shell, from the pressure sensors around this hit
+            # (not only the pressed ones: the quiet ones still carry part of the force)
+            normal = im.impact_force(regions[k], excess, self.sensor_area)
             force = normal * im.inward_direction(centroid, self.shell_axes, self.shell_center)
 
             # sideways push, from the gyro twist (only possible with one hit at a
@@ -283,12 +322,44 @@ class ImpactEstimator(Node):
             impact.sensor_ids = group
             impact_array.impacts.append(impact)
 
+            frame_impacts.append({'id': ids[k], 'centroid': centroid, 'force': float(size),
+                                  'region': regions[k]})
+
             # remember the strongest hit for the brain-pressure estimate
             if normal > strongest_force:
                 strongest_force = normal
                 strongest_location = centroid
 
         self.impact_pub.publish(impact_array)
+
+        # Several pressed patches: one hit (e.g. between or below the sensors, where
+        # the nearest sensors are far apart) or really several? If one smooth bump
+        # explains every sensor, it is one hit.
+        # The fit takes a few ms, so while the same sensors stay pressed (e.g. lying
+        # on the ground) the last answer is reused.
+        if self.location_fit and len(frame_impacts) > 1:
+            strongest = max(frame_impacts, key=lambda f: f['force'])
+            patches = tuple(tuple(g) for g in groups)
+            if self.one_hit_cache[0] != patches:
+                one = im.fit_location(list(range(len(self.positions))), self.positions,
+                                      excess, strongest['centroid'], self.shell_center)
+                one_dir = one[0] if one is not None and one[2] <= self.one_hit_misfit else None
+                self.one_hit_cache = (patches, one_dir)
+            one_dir = self.one_hit_cache[1]
+            if one_dir is not None:
+                point = im.project_to_shell(self.shell_center + one_dir, self.shell_axes,
+                                            self.shell_center)
+                frame_impacts = [{'id': strongest['id'],
+                                  'ids': [f['id'] for f in frame_impacts],
+                                  'centroid': point,
+                                  'force': sum(f['force'] for f in frame_impacts),
+                                  'region': list(range(len(self.positions)))}]
+
+        # hits that have just ended: publish one location and one force for each
+        finished = self.summaries.update(stamp_to_sec(msg.header.stamp), msg.header.stamp,
+                                         frame_impacts, excess)
+        for best in finished:
+            self.publish_impact_summary(best)
 
         # 5. injury measures from the IMU history
         severity = ImpactSeverity()
@@ -319,6 +390,35 @@ class ImpactEstimator(Node):
         severity.severity_class = im.severity_class(metrics, self.thresholds)
         self.severity_pub.publish(severity)
 
+    def publish_impact_summary(self, best):
+        # One message pair per impact, from its strongest moment (team interface).
+        direction = None
+        if self.location_fit:
+            result = im.fit_location(best['region'], self.positions, best['excess'],
+                                     best['centroid'], self.shell_center)
+            if result is not None:
+                direction = result[0]
+        if direction is None:      # fit off, too few sensors, or it failed
+            direction = im.unit_vector(best['centroid'] - self.shell_center)
+
+        location = PointStamped()
+        location.header.stamp = best['stamp']
+        location.header.frame_id = self.helmet_frame
+        location.point = Point(x=float(direction[0]), y=float(direction[1]),
+                               z=float(direction[2]))
+        self.location_pub.publish(location)
+
+        force = Vector3Stamped()
+        force.header = location.header
+        force.vector.x = best['force']
+        self.force_pub.publish(force)
+
+        azimuth = np.degrees(np.arctan2(direction[1], direction[0]))
+        elevation = np.degrees(np.arcsin(np.clip(direction[2], -1.0, 1.0)))
+        self.get_logger().info(
+            f'impact: azimuth {azimuth:.0f} deg, elevation {elevation:.0f} deg, '
+            f'peak force {best["force"]:.0f} N')
+
 
 def main(args=None):
     rclpy.init(args=args)
@@ -336,6 +436,11 @@ def main(args=None):
         executor.spin()
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except RuntimeError:
+        # rclpy's EventsExecutor raises this when Ctrl-C shuts ROS down mid-spin;
+        # only a real error if ROS is still running
+        if rclpy.ok():
+            raise
     finally:
         executor.remove_node(impact_node)
         impact_node.destroy_node()

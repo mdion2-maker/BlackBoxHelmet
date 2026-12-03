@@ -16,7 +16,7 @@ expects `geometry_msgs/Vector3Stamped`.
 | Quaternion | ROS order (x, y, z, w), rotates head → world. | Standard. |
 | Rate | **1 kHz** IMU, high-g, FSR; **100 Hz** magnetometer; truth 1 kHz in bags (100 Hz live). | 1 kHz is the floor for HIC; mag is slow on real parts. |
 | Timestamps | **header.stamp = sample time** (sim time). Nodes use header stamps, never arrival time. Run with `use_sim_time:=true`; the sim publishes `/clock`. | Topics arrive out of order under load; stamps keep everything consistent. |
-| FSR | **Maggie's layout**: 10 sensors, Fibonacci lattice (`lattice_n` 15, rim at −20°, 0.12 m shell), IDs and order exactly as `helmet_impact/config/sensor_layout.yaml`. Force in N on `/fsr/array`, pressure in kPa (force ÷ sensor area) on `/helmet/pressure`. The layout is also latched on `/fsr/layout`. | One layout for everyone; a test fails if the sim and her node ever disagree. Change `lattice_n` / `min_elevation_deg` / `shell_semi_axes_m` in both places together. |
+| FSR | **Maggie's layout**: 13 sensors, Fibonacci lattice (`lattice_n` 15, rim at −45° so the back of the neck is covered, 0.12 m shell), IDs and order exactly as `helmet_impact/config/sensor_layout.yaml`. Force in N on `/fsr/array`, pressure in kPa (force ÷ sensor area) on `/helmet/pressure`. The layout is also latched on `/fsr/layout`. | One layout for everyone; a test fails if the sim and her node ever disagree. Change `lattice_n` / `min_elevation_deg` / `shell_semi_axes_m` in both places together. |
 
 ## Topics
 
@@ -27,7 +27,7 @@ expects `geometry_msgs/Vector3Stamped`.
 | `/imu/mag` | `sensor_msgs/MagneticField` | 100 Hz | helmet_sim | tesla; hard/soft-iron distortion included |
 | `/fsr/array` | `helmet_msgs/FsrArray` | 1 kHz | helmet_sim | `force[16]`, N |
 | `/fsr/layout` | `helmet_msgs/FsrLayout` | latched | helmet_sim | names, az/el, unit positions, shell radius |
-| `/helmet/pressure` | `helmet_msgs/PressureArray` | 1 kHz | helmet_sim | **for Maggie's node**: `pressure_kpa[10]`, sensor-ID order |
+| `/helmet/pressure` | `helmet_msgs/PressureArray` | 1 kHz | helmet_sim | **for Maggie's node**: `pressure_kpa[13]`, sensor-ID order |
 | `/helmet/imu` | `sensor_msgs/Imu` | 1 kHz | helmet_sim | **for Maggie's node**: accel + gyro + orientation (ground truth until Mack's EKF); accel switches to the high-g reading on samples where the ±16 g part clips (`helmet_imu_fused`) |
 | `/ground_truth/state` | `helmet_msgs/GroundTruth` | 1 kHz bag / 100 Hz live | helmet_sim | orientation, position, velocity, linear accel (world + head), ω, α, **true gyro bias**, worn, phase |
 | `/ground_truth/pose` | `geometry_msgs/PoseStamped` | same | helmet_sim | for RViz; `/tf` world→head at 50 Hz |

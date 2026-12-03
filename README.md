@@ -18,27 +18,30 @@ Proposed by Adhi in `helmet_ws/docs/INTERFACES.md`. Shout if you disagree.
 - **Rate:** 1000 samples per second (IMU, high-g, pressure). The magnetometer runs at 100 Hz.
 - **Clock:** sim time (`use_sim_time:=true`). Nodes use the header timestamps, not arrival time.
 - **QoS:** reliable, deep queue (depth 5000) on the 1 kHz sensor topics.
-- **Pressure sensors:** Maggie's Fibonacci layout, 10 sensors, 0.12 m shell centred on the head, rim at −20°. A test fails if the sim and Maggie's node ever disagree.
+- **Pressure sensors:** Maggie's Fibonacci layout, 13 sensors, 0.12 m shell centred on the head, rim at −45° (below ear level, so the back of the neck is covered). A test fails if the sim and Maggie's node ever disagree.
 - **Hard hits over 16 g:** `/imu/high_g` (±200 g). `/helmet/imu` already switches to the high-g reading when the normal IMU clips.
 - **Drop tests:** no physical drops. The sim's drop scenario replaces them.
+- **Maggie's outputs (Adhi's proposal):** `/impact/location` (`PointStamped`, unit vector from the head centre toward the hit, head frame) and `/impact/force` (`Vector3Stamped`, `x` = peak force in N), once per hit. Run `team_stubs` with `enable_localization:=false` when Maggie's node is running, or both will publish these topics.
+- **Gyro filter:** CFC 180 for everyone (Adhi's choice).
+- **Dropped helmet / not worn:** Adhi's detector decides. Maggie's node reports every contact.
+- **Brain pressure (ICP):** keep Maggie's estimate.
 
 ---
 
 ## Team: needs to be agreed
 
-1. **Topic types for Mack, Maggie and Michael:** confirm or change Adhi's proposals in `INTERFACES.md` (for example `/impact/location` and `/impact/force` for Maggie, `/head_motion/metrics` for Michael). Maggie currently publishes `/helmet/impacts` (`ImpactArray`).
-2. **Who calculates severity?** Adhi's detector and Maggie's `/helmet/severity` both calculate peak g, HIC, GSI and BrIC. Keep one, or keep Maggie's as a cross-check?
-3. **Severity limits:** Adhi uses severe = HIC ≥ 700 or BrIC ≥ 1.0, and moderate = HIC ≥ 235, BrIC ≥ 0.5, ≥ 82 g or ≥ 5900 rad/s². Maggie uses Greenwald 2008 limits and severe HIC = 1000. Pick one set.
-4. **Gyro filter:** Adhi filters the gyro with CFC 180 before BrIC. Maggie's gyro filter is off. Use the same one.
-5. **Orientation:** `/helmet/imu` uses the true orientation for now. Switch to Mack's `/ekf/orientation` once it's ready?
-6. **Michael's part:**
+1. **Topic types for Mack and Michael:** confirm or change Adhi's proposals in `INTERFACES.md` (`/ekf/orientation`, `/ekf/linear_accel`, `/head_motion/metrics`).
+2. **Who calculates severity?** *(on hold)* Adhi's detector and Maggie's `/helmet/severity` both calculate peak g, HIC, GSI and BrIC. Keep one, or keep Maggie's as a cross-check?
+3. **Severity limits:** *(on hold)* Adhi uses severe = HIC ≥ 700 or BrIC ≥ 1.0, and moderate = HIC ≥ 235, BrIC ≥ 0.5, ≥ 82 g or ≥ 5900 rad/s². Maggie uses Greenwald 2008 limits and severe HIC = 1000. Pick one set.
+4. **Orientation:** `/helmet/imu` uses the true orientation for now. Switch to Mack's `/ekf/orientation` once it's ready?
+5. **Michael's part:**
    - Which topic and format does Michael publish (head rotation over time, jerk, body orientation at intervals)?
    - What intervals?
    - Does he use Mack's orientation?
    - Who reports head rotation? Maggie and Adhi already calculate peak rotation (rad/s²) and BrIC.
-7. **Head and helmet model:** which head everyone uses (mass, inertia, size), and whether the helmet's mass and inertia are included. Maggie and Michael both need these.
-8. **ROS domain ID.**
-9. **Repo:** don't commit `build/`, `install/` or `log/`. They're still in git.
+6. **Head and helmet model:** Maggie is keeping her current one: 4.32 kg adult male head (Yoganandan 2009) × 2.2 for the helmet (Funk 2018), ANSUR II head sizes. Michael and Adhi (sim: 4.5 kg head, 1.4 kg helmet): use the same?
+7. **ROS domain ID.**
+8. **Repo:** don't commit `build/`, `install/` or `log/`. They're still in git.
 
 ---
 
@@ -48,7 +51,7 @@ Full answers in `helmet_ws/README_adhi.md`.
 
 1. **Pressure when worn:** about 0.1 kPa per sensor, well below the 20 kPa contact threshold. A 13 g hit reads about 27 kPa.
 2. **IMU orientation:** yes, on `/helmet/imu` (true orientation until Mack's EKF is ready).
-3. **PressureArray:** yes, on `/helmet/pressure`: 10 values in kPa, in sensor-ID order.
+3. **PressureArray:** yes, on `/helmet/pressure`: one value per sensor (now 13) in kPa, in sensor-ID order.
 4. **Point or patch:** each reading = force on that sensor's share of the shell ÷ its area. The hit force is spread as a Gaussian (σ = 25°) that adds up to the true force.
 5. **Pressure noise:** 3 % + 0.05 N per sensor.
 6. **IMU position:** at the head's centre of gravity.
@@ -65,6 +68,35 @@ Full answers in `helmet_ws/README_adhi.md`.
 - HIC, GSI and peak rotation are now calculated 80× faster, with the same results. Before, the node took about 8 ms per reading at 1000 readings per second and fell behind.
 - Live test against the sim: crash HIC 733 vs 793 true, 491 vs 503 true. Single hard hit: 120 vs 140 true.
 - The CFC 1000 accelerometer filter needs readings faster than about 4.2 kHz, so it is skipped at 1 kHz.
+- **New outputs:** `/impact/location` and `/impact/force`, once per hit, at the hit's strongest moment.
+- **More precise location:** fits a smooth pressure bump to every sensor near the hit (least squares) instead of averaging the pressed ones. If several patches are pressed but one bump explains them, they count as one hit (for example a hit between or below sensors).
+- **Force:** uses every sensor around the hit, minus the resting head pressure, not just the ones over 20 kPa.
+- **Sensor grouping:** sensors up to 0.127 m apart count as one hit (was 0.111 m, which split single hits in two).
+- **Evaluation:** `src/helmet_impact/tools/evaluate_impact.py` runs the node on the sim's scenarios and writes error tables and plots to `helmet_ws/results_maggie/`.
+
+---
+
+## Adhi: what you need to know
+
+**Changes to your files** (small, so everything keeps working with Maggie's node; check before you push):
+1. **Sensors moved to below ear level.** The rim is now −45° (was −20°), so there are **13 sensors** (was 10) and the back of the neck is covered. The top 10 haven't moved. In `helmet_sim/sensor_models.py`, `FsrConfig.min_elevation_deg` is now −45.
+2. **Layout test reads Maggie's yaml.** `tests/test_sensor_models.py` now takes `lattice_n`, `shell_semi_axes_m`, `shell_center_m` and `min_elevation_deg` from `helmet_impact/config/sensor_layout.yaml` instead of hard-coding them. All 99 of your tests pass.
+3. **`full_system.launch.py`:** with `maggie:=true`, `team_stubs` now runs with `enable_localization:=false`. Before, the stub and Maggie's node both published `/impact/location` and `/impact/force`.
+4. **`viz_node.py`:** the blue "Maggie impact" sphere now uses `/impact/location` (the fitted location). It falls back to the `/helmet/impacts` centroid if that topic is silent.
+5. **`INTERFACES.md`:** updated to 13 sensors and `pressure_kpa[13]`.
+
+**Things to redo or update on your side:**
+- **Re-run your evaluation and sweeps** (`results_adhi/`) and the demo screenshot. They were made with 10 sensors.
+- **Black-box report:** `summarize_impact_estimator` uses the per-reading centroid from `/helmet/impacts` (in metres). The per-hit `/impact/location` (unit vector) is more precise. Consider using it for "location" and "vs true location".
+- **Random hit locations** in `engine.py` only go down to −20°, so none of your scenarios hit the back of the neck. Maggie's evaluation adds its own back-of-neck case. Consider extending `location: random` down to the −45° rim.
+- **Gyro filter:** Maggie now uses CFC 180, the same as your detector.
+- **Head model:** Maggie is keeping a 4.32 kg head (Yoganandan 2009) × 2.2 for the helmet (Funk 2018). Your sim uses a 4.5 kg head and a 1.4 kg helmet. Do you want to match?
+- **Ctrl-C error:** `EventsExecutor` raises `RuntimeError: Unable to convert call argument '0'` when the nodes are stopped. It's harmless, but your `ros_util.spin` prints it for every node. Maggie's node now ignores it if ROS is already shut down.
+
+**Questions for Adhi:**
+1. HIC reads about 15 % low on a single hard hit (120 vs 140). Is that from sampling at 1 kHz, or something else?
+2. Can the true values split each hit into the push into the shell and the sideways (friction) force, so Maggie can check her tangential force?
+3. The sim's head frame is `head` and Maggie's node uses `helmet_link`. Should they be the same name?
 
 ---
 

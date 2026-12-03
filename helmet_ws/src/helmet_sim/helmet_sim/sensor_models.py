@@ -80,7 +80,7 @@ class FsrConfig:
     # "rings": rings of sensors, [elevation_deg, count, azimuth_offset_deg] each.
     layout: str = "fibonacci"
     lattice_n: int = 15
-    min_elevation_deg: float = -20.0
+    min_elevation_deg: float = -45.0   # below ear level (back of the neck); = Maggie's yaml
     shell_semi_axes_m: list = field(default_factory=lambda: [0.12, 0.12, 0.12])
     rings: list = field(default_factory=lambda: [[10.0, 8, 0.0], [40.0, 5, 36.0], [70.0, 2, 90.0], [90.0, 1, 0.0]])
     shell_radius_m: float = 0.12

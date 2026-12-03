@@ -10,8 +10,9 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration as LC
+from launch.substitutions import LaunchConfiguration as LC, PythonExpression
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
@@ -26,8 +27,12 @@ def generate_launch_description():
                            "exit_on_finish", "linger_s")}.items())
     det = IncludeLaunchDescription(PythonLaunchDescriptionSource(det_launch), launch_arguments={
         "use_sim_time": "true", "output_dir": LC("output_dir")}.items())
+    # With Maggie's estimator running, the localization stub must not also publish
+    # /impact/location and /impact/force.
+    stub_loc = ParameterValue(PythonExpression(["'", LC("maggie"), "'.lower() != 'true'"]), value_type=bool)
     stubs = Node(package="team_stubs", executable="stubs_node", name="team_stubs", output="screen",
-                 parameters=[{"use_sim_time": True}], condition=IfCondition(LC("stubs")))
+                 parameters=[{"use_sim_time": True, "enable_localization": stub_loc}],
+                 condition=IfCondition(LC("stubs")))
     actions = args + [sim, det, stubs]
     try:  # Maggie's pressure-array impact estimator (helmet_impact), optional
         maggie_launch = str(Path(get_package_share_directory("helmet_impact")) / "launch" / "impact_estimator.launch.py")

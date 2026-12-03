@@ -6,7 +6,7 @@
 # Helmet frame (helmet_link): origin = head centre of gravity (CG), x forward, y left, z up.
 #
 # ---------------- Helmet geometry (agreed with the simulation) -------------------------
-# A 0.12 m sphere centred on the head CG, 10 sensors. Everything else (sensor positions,
+# A 0.12 m sphere centred on the head CG, 13 sensors down to below ear level. Everything else (sensor positions,
 # sensor areas, clustering distance) is derived from these at startup.
 #
 # Shell = ellipsoid with semi-axes (a, b, c) along x, y, z, centred at shell_center_m.
@@ -21,8 +21,9 @@
 #      down = sensor IDs.
 # At startup the node logs every sensor's ID and position.
 #
-# Reference: with the 0.12 m sphere, lattice_n = 15, min_elevation_deg = -20
-# -> 10 sensors (i = 7 .. -2):
+# Reference: with the 0.12 m sphere, lattice_n = 15, min_elevation_deg = -45
+# -> 13 sensors (i = 7 .. -5). Sensors 9-12 are below ear level; sensor 11 is at the
+# back of the neck.
 #   ID    i      x        y        z      elev    azim
 #    0    7  -0.0199   0.0382   0.1120   69.0   117.4
 #    1    6  -0.0187  -0.0695   0.0960   53.1  -105.0
@@ -34,6 +35,9 @@
 #    7    0   0.1200   0.0000   0.0000    0.0     0.0
 #    8   -1  -0.0877   0.0803  -0.0160   -7.7   137.5
 #    9   -2   0.0101  -0.1152  -0.0320  -15.5   -85.0
+#   10   -3   0.0669   0.0873  -0.0480  -23.6    52.5
+#   11   -4  -0.1000  -0.0177  -0.0640  -32.2  -170.0
+#   12   -5   0.0755  -0.0480  -0.0800  -41.8   -32.5
 
 impact_estimator:
   ros__parameters:
@@ -51,7 +55,8 @@ impact_estimator:
                                             # Mechanics: Dynamics, 3D rigid-body kinematics,
                                             # relative motion using rotating axes])
     lattice_n: 15                   # points in the full-sphere Fibonacci lattice (odd)
-    min_elevation_deg: -20.0        # shell edge (rim); -20 with lattice_n 15 gives 10 sensors
+    min_elevation_deg: -45.0        # shell edge (rim), below ear level so the back of the
+                                    # neck is covered; with lattice_n 15 gives 13 sensors
 
     # --- Derived from geometry unless set > 0 ---
     sensor_area_m2: 0.0             # 0 = work out each sensor's share of the shell:
@@ -66,11 +71,23 @@ impact_estimator:
                                     #   Tactile Sensors", Springer Handbook of Robotics, Ch. 19,
                                     #   pp. 455-476]
     cluster_radius_m: 0.0           # <= 0: cluster_radius_factor * largest neighbour spacing
-    cluster_radius_factor: 1.05     # just over the spacing so neighbours always join
+    cluster_radius_factor: 1.2      # x the largest nearest-neighbour gap (0.106 m) = 0.127 m:
+                                    # joins every pair of neighbouring sensors (up to 0.123 m
+                                    # apart on this layout); 1.05 split single hits in two
 
     pressure_threshold_kpa: 20.0    # readings below this are treated as no contact
                                     # (sim: ~0.1 kPa when worn, ~27 kPa at a 13 g hit)
     match_radius_m: 0.05            # max centroid shift between samples to keep an impact ID
+    location_fit: true              # /impact/location from a least-squares fit of a smooth
+                                    # pressure bump to every sensor near the hit (see
+                                    # impact_math.fit_location); false = pressure centroid
+    merge_angle_deg: 60.0           # impacts closer than this (about one sensor spacing) while
+                                    # a hit is going on count as the same hit
+    end_gap_s: 0.01                 # a hit is finished after this long with no contact there
+    one_hit_misfit: 0.15            # several pressed patches count as ONE hit if a single
+                                    # pressure bump explains all sensors to within 15 %
+    baseline_rate: 0.01             # resting (head) pressure is learned at this rate while
+                                    # nothing is hitting, and subtracted
 
     imu_includes_gravity: true      # the simulated accelerometer includes +1 g (confirmed)
     imu_buffer_s: 0.1               # IMU history for the metrics; 95% of football head impacts last
@@ -80,8 +97,8 @@ impact_estimator:
     # the IMU sample rate is too low for the class.
     accel_cfc: 1000.0               # head linear acceleration [SAE J211]; needs > ~4.2 kHz, so
                                     # it is skipped at the sim's 1 kHz
-    gyro_cfc: 0.0                   # angular velocity: TODO set the class from the SAE J211
-                                    # table; 0 (off) until then
+    gyro_cfc: 180.0                 # angular velocity: CFC 180, the same filter Adhi's
+                                    # detector uses before BrIC (team decision)
     hic_window_s: 0.015             # HIC15 [Greenwald 2008: HIC15 chosen because 95% of impacts
                                     # are 5.5-13.7 ms long]
 

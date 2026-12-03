@@ -4,7 +4,8 @@
     helmet shell     green = normal, orange = moderate, red = severe, grey = rejected (fades back)
     FSR sensors      small spheres, brighter / larger with live pressure
     detector impact  red arrow into the shell at the IMU-estimated contact point
-    Maggie impact    blue sphere at helmet_impact's pressure centroid
+    Maggie impact    blue sphere at helmet_impact's /impact/location (fitted, one per hit);
+                     falls back to the /helmet/impacts centroid if that topic is silent
     status text      event, severity, HIC15 / BrIC, EMS countdown
     trail            head path in the world (from /ground_truth/pose)
 """
@@ -15,7 +16,7 @@ import math
 from collections import deque
 
 import rclpy
-from geometry_msgs.msg import Point, PoseStamped
+from geometry_msgs.msg import Point, PointStamped, PoseStamped
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import ColorRGBA, String
@@ -62,6 +63,9 @@ class DemoViz(Node):
             self.create_subscription(ImpactArray, "/helmet/impacts", self._maggie, 50)
         except ImportError:
             pass
+        # Maggie's per-hit location (unit vector, least-squares fit) -- preferred when present
+        self._maggie_fit_t = -1e9
+        self.create_subscription(PointStamped, "/impact/location", self._maggie_fit, 20)
         self.pub = self.create_publisher(MarkerArray, "/demo/markers", 10)
         self.create_timer(1.0 / 30.0, self._draw)
 
@@ -94,7 +98,14 @@ class DemoViz(Node):
     def _alert(self, m):
         self.alert = (self._now(), m)
 
+    def _maggie_fit(self, m):
+        p = m.point
+        self._maggie_fit_t = self._now()
+        self.maggie = (self._maggie_fit_t, (p.x * self.r, p.y * self.r, p.z * self.r))
+
     def _maggie(self, m):
+        if self._now() - self._maggie_fit_t < self.hold_s:
+            return                      # a fitted per-hit location is showing; keep it
         if m.impacts:
             best = max(m.impacts, key=lambda i: i.magnitude_n)
             self.maggie = (self._now(), (best.location.x, best.location.y, best.location.z))

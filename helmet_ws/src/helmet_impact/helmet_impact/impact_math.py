@@ -185,6 +185,123 @@ def impact_force(group, pressures, sensor_area_m2):
     return force
 
 
+def unit_vector(vec):
+    # Same direction, length 1 (zeros stay zeros)
+    v = np.array(vec, dtype=float)
+    length = np.linalg.norm(v)
+    if length == 0:
+        return v
+    return v / length
+
+
+def split_sensors_by_impact(centroids, positions, shell_center_m=(0.0, 0.0, 0.0)):
+    # Give every sensor to the impact whose centre is closest to it (by angle seen
+    # from the shell centre). The quiet sensors around a hit still say something
+    # about where it is, so the location fit and the force use them too.
+    # Returns one list of sensor IDs per impact.
+    regions = [[] for _ in centroids]
+    if len(centroids) == 0:
+        return regions
+    center = np.array(shell_center_m, dtype=float)
+    hit_dirs = np.array([unit_vector(np.array(c) - center) for c in centroids])
+    for sensor_id in range(len(positions)):
+        d = unit_vector(positions[sensor_id] - center)
+        closest = int(np.argmax(hit_dirs @ d))     # biggest cosine = smallest angle
+        regions[closest].append(sensor_id)
+    return regions
+
+
+_GRID = None
+
+
+def _sphere_grid(n=401):
+    # n directions spread evenly over the whole sphere (same Fibonacci lattice as
+    # the sensors), made once and reused
+    global _GRID
+    if _GRID is None:
+        _GRID, _, _ = fibonacci_layout(n, [1.0, 1.0, 1.0], -90.0)
+    return _GRID
+
+
+def fit_location(sensor_ids, positions, pressures, start_location,
+                 shell_center_m=(0.0, 0.0, 0.0), sigma_bounds_deg=(5.0, 90.0)):
+    # A more precise hit location than the centroid.
+    #
+    # Why: with only 10 sensors about 60 degrees apart, the pressure-weighted
+    # average gets pulled toward whichever sensors happen to be nearest, so a hit
+    # between sensors is reported on top of one of them.
+    #
+    # How: a hit pushes hardest at the contact point and less and less further
+    # away. Model that as a smooth bump that depends on the angle from the contact
+    # point:
+    #   p_i = A * exp(-angle_i^2 / (2 sigma^2))
+    # and find the contact direction, height A and width sigma that best match
+    # every sensor's reading (least squares). Quiet sensors count too: a sensor
+    # reading zero says "the hit is not near me". sigma is fitted, not assumed.
+    #
+    # Needs at least 4 sensors (4 unknowns). Returns (unit direction from the
+    # shell centre, sigma in degrees, misfit), or None if there is not enough data
+    # or the fit fails; then use the centroid. misfit = size of what the bump does
+    # not explain / size of the readings (0 = perfect; used to tell one hit from two).
+    from scipy.optimize import least_squares
+
+    if len(sensor_ids) < 4:
+        return None
+    center = np.array(shell_center_m, dtype=float)
+    dirs = np.array([unit_vector(positions[s] - center) for s in sensor_ids])
+    p = np.array([pressures[s] for s in sensor_ids], dtype=float)
+    if np.max(p) <= 0:
+        return None
+
+    def direction(az, el):
+        return np.array([math.cos(el) * math.cos(az), math.cos(el) * math.sin(az),
+                         math.sin(el)])
+
+    def misfit(x):
+        az, el, height, sigma = x
+        u = direction(az, el)
+        # angle via atan2 (stays accurate near 0, where arccos does not)
+        angle = np.arctan2(np.linalg.norm(np.cross(dirs, u), axis=1), dirs @ u)
+        return height * np.exp(-angle ** 2 / (2 * sigma ** 2)) - p
+
+    lo, hi = (math.radians(b) for b in sigma_bounds_deg)
+
+    # Starting point: try ~400 directions spread over the whole head (plus
+    # start_location) and a few bump widths, and start from the one that matches
+    # best. (For a fixed direction and width the best height has a formula: it is
+    # a straight-line fit.) Starting from the nearest sensor instead can leave the
+    # fit stuck next to that sensor.
+    best_start, best_err = None, np.inf
+    start_dir = unit_vector(np.array(start_location, dtype=float) - center)
+    grid = np.vstack([_sphere_grid(), start_dir])
+    cos_grid = np.clip(grid @ dirs.T, -1.0, 1.0)              # directions x sensors
+    angle_grid = np.arccos(cos_grid)
+    for sigma_try in (math.radians(15.0), math.radians(25.0), math.radians(40.0)):
+        if not lo <= sigma_try <= hi:
+            continue
+        shape = np.exp(-angle_grid ** 2 / (2 * sigma_try ** 2))
+        height = np.maximum((shape @ p) / np.maximum((shape ** 2).sum(axis=1), 1e-12), 0.0)
+        err = ((height[:, None] * shape - p) ** 2).sum(axis=1)
+        k = int(np.argmin(err))
+        if err[k] < best_err:
+            best_err = err[k]
+            best_start = (grid[k], height[k], sigma_try)
+    u0, height0, sigma0 = best_start
+    az0 = math.atan2(u0[1], u0[0])
+    el0 = math.asin(max(-1.0, min(1.0, u0[2])))
+    try:
+        best = least_squares(misfit, [az0, el0, height0, sigma0], x_scale='jac',
+                             bounds=([-np.inf, -math.pi / 2, 0.0, lo],
+                                     [np.inf, math.pi / 2, np.inf, hi]))
+    except ValueError:
+        return None
+    if not best.success:
+        return None
+    az, el, _, sigma = best.x
+    misfit_ratio = float(np.linalg.norm(best.fun) / np.linalg.norm(p))
+    return direction(az, el), math.degrees(sigma), misfit_ratio
+
+
 def inward_direction(location, shell_semi_axes_m=None, shell_center_m=(0.0, 0.0, 0.0)):
     # Direction a hit at `location` pushes: straight into the surface.
     # For a ball this points at the centre. For a stretched (egg-shaped) shell,
@@ -339,6 +456,76 @@ class ImpactTracker:
         for impact_id, c in zip(ids, centroids):
             self.previous[impact_id] = np.array(c, dtype=float)
         return ids
+
+
+class ImpactSummaries:
+    # Turns the per-reading impacts into ONE summary per real hit (for /impact/location
+    # and /impact/force): its strongest moment.
+    #
+    # Why not just one summary per tracker ID: at the start and end of a hit only
+    # the two or three sensors nearest the contact are over the threshold, and they
+    # may be just too far apart to be grouped, so for a millisecond one hit looks
+    # like two (new IDs), then they merge again. So:
+    #   - a new impact joins a hit that is still going on if it is within
+    #     merge_angle_deg of it (about one sensor spacing), and
+    #   - a hit is only finished once nothing has been seen there for end_gap_s.
+    # Impacts that are part of the same hit in the same reading are added together.
+
+    def __init__(self, merge_angle_deg=60.0, end_gap_s=0.01, shell_center_m=(0.0, 0.0, 0.0)):
+        self.min_cos = math.cos(math.radians(merge_angle_deg))
+        self.end_gap_s = end_gap_s
+        self.center = np.array(shell_center_m, dtype=float)
+        self.open = []    # hits still going on
+
+    def update(self, t, stamp, impacts, excess):
+        # impacts: list of dicts with id, centroid, force, region (this reading).
+        # Returns the hits that just finished (dicts: stamp, force, centroid, region,
+        # excess, all from the hit's strongest reading).
+        touched = {}
+        for imp in impacts:
+            d = unit_vector(np.array(imp['centroid']) - self.center)
+            imp_ids = set(imp.get('ids', [imp['id']]))
+            hit = None
+            for h in self.open:                       # same tracker ID: same hit
+                if imp_ids & h['ids']:
+                    hit = h
+                    break
+            if hit is None:                           # otherwise the closest nearby hit
+                best_cos = self.min_cos
+                for h in self.open:
+                    c = float(np.dot(d, h['direction']))
+                    if c >= best_cos:
+                        best_cos, hit = c, h
+            if hit is None:                           # otherwise a new hit
+                hit = {'ids': set(), 'direction': d, 'best': None}
+                self.open.append(hit)
+            hit['ids'] |= imp_ids
+            touched.setdefault(id(hit), (hit, []))[1].append((imp, d))
+
+        for hit, parts in touched.values():
+            force = sum(imp['force'] for imp, _ in parts)
+            weighted = sum(imp['force'] * d for imp, d in parts)
+            direction = unit_vector(weighted) if np.linalg.norm(weighted) > 0 else parts[0][1]
+            hit['direction'] = direction
+            hit['last_seen'] = t
+            if hit['best'] is None or force > hit['best']['force']:
+                region = sorted({s for imp, _ in parts for s in imp['region']})
+                # centroid of the whole hit: force-weighted, on the shell centre's ray
+                radius = np.mean([np.linalg.norm(np.array(imp['centroid']) - self.center)
+                                  for imp, _ in parts])
+                hit['best'] = {'stamp': stamp, 'force': float(force),
+                               'centroid': self.center + radius * direction,
+                               'region': region, 'excess': np.array(excess, dtype=float)}
+
+        finished = [h for h in self.open if t - h['last_seen'] > self.end_gap_s]
+        self.open = [h for h in self.open if t - h['last_seen'] <= self.end_gap_s]
+        return [h['best'] for h in finished]
+
+    def flush(self):
+        # finish every hit still going on (e.g. at the end of a recording)
+        done = [h['best'] for h in self.open]
+        self.open = []
+        return done
 
 
 # ---------------------------------------------------------------------------

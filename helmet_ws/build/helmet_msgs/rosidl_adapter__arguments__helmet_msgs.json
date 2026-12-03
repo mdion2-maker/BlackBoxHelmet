@@ -1,0 +1,9 @@
+{
+  "package_name": "helmet_msgs",
+  "non_idl_tuples": [
+    "/home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs:msg/PressureArray.msg",
+    "/home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs:msg/Impact.msg",
+    "/home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs:msg/ImpactArray.msg",
+    "/home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs:msg/ImpactSeverity.msg"
+  ]
+}

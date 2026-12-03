@@ -1,0 +1,9 @@
+-- run_test.py: invoking following command in '/home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs':
+ - /opt/ros/jazzy/bin/ament_lint_cmake --xunit-file /home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/test_results/helmet_msgs/lint_cmake.xunit.xml
+
+
+No problems found
+
+
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/test_results/helmet_msgs/lint_cmake.xunit.xml'

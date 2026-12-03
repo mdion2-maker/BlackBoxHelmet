@@ -1,0 +1,15 @@
+{
+  "package_name": "helmet_msgs",
+  "output_dir": "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/rosidl_generator_type_description/helmet_msgs",
+  "idl_tuples": [
+    "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/rosidl_adapter/helmet_msgs:msg/PressureArray.idl",
+    "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/rosidl_adapter/helmet_msgs:msg/Impact.idl",
+    "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/rosidl_adapter/helmet_msgs:msg/ImpactArray.idl",
+    "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/rosidl_adapter/helmet_msgs:msg/ImpactSeverity.idl"
+  ],
+  "include_paths": [
+    "std_msgs:/opt/ros/jazzy/share/std_msgs",
+    "builtin_interfaces:/opt/ros/jazzy/share/builtin_interfaces",
+    "geometry_msgs:/opt/ros/jazzy/share/geometry_msgs"
+  ]
+}

@@ -1,0 +1,149 @@
+# Parameters for impact_estimator_node.
+# The MATLAB simulation must use the same sensor IDs, positions, and order.
+#
+# Helmet frame (helmet_link): origin = head centre of gravity (CG), x forward, y left, z up.
+#
+# ---------------- Helmet geometry: SET THESE FROM THE SIMULATION ----------------------
+# Placeholder values below (a 0.12 m sphere centred on the head CG) until the simulation's
+# helmet is known. Everything else (sensor positions, sensor areas, clustering distance)
+# is derived from these at startup, so only this block needs to change.
+#
+# Shell = ellipsoid with semi-axes (a, b, c) along x, y, z, centred at shell_center_m.
+# Sensor layout:
+#   1. Spherical Fibonacci lattice [Gonzalez 2010, Math. Geosci. 42:49-64, Eqs. 2-4] on the
+#      unit sphere, P = lattice_n points (odd, P = 2n + 1), for i = n, n-1, ..., -n:
+#        lat_i = arcsin(2 i / P),   lon_i = 2 pi i / phi,   phi = (1 + sqrt 5) / 2
+#        u_i = (cos lat cos lon, cos lat sin lon, sin lat)   lon from +x toward +y (left)
+#   2. Stretched onto the shell: p_i = shell_center + (a ux, b uy, c uz).
+#   3. Points with elevation (above the shell centre's horizontal plane) below
+#      min_elevation_deg are cut. Kept points are numbered 0, 1, 2, ... from the top
+#      down = sensor IDs.
+# At startup the node logs every sensor's ID and position: send that list to whoever
+# builds the simulation.
+#
+# Reference: with the placeholder 0.12 m sphere, lattice_n = 15, min_elevation_deg = -20
+# -> 10 sensors (i = 7 .. -2):
+#   ID    i      x        y        z      elev    azim
+#    0    7  -0.0199   0.0382   0.1120   69.0   117.4
+#    1    6  -0.0187  -0.0695   0.0960   53.1  -105.0
+#    2    5   0.0755   0.0480   0.0800   41.8    32.5
+#    3    4  -0.1000   0.0177   0.0640   32.2   170.0
+#    4    3   0.0669  -0.0873   0.0480   23.6   -52.5
+#    5    2   0.0101   0.1152   0.0320   15.5    85.0
+#    6    1  -0.0877  -0.0803   0.0160    7.7  -137.5
+#    7    0   0.1200   0.0000   0.0000    0.0     0.0
+#    8   -1  -0.0877   0.0803  -0.0160   -7.7   137.5
+#    9   -2   0.0101  -0.1152  -0.0320  -15.5   -85.0
+
+impact_estimator:
+  ros__parameters:
+    helmet_frame: helmet_link
+    world_frame: world
+
+    # --- Helmet geometry (from the simulation) ---
+    shell_semi_axes_m: [0.12, 0.12, 0.12]   # a (front-back), b (side), c (up); PLACEHOLDER
+    shell_center_m: [0.0, 0.0, 0.0]         # shell centre relative to head CG; PLACEHOLDER
+    imu_position_m: [0.0, 0.0, 0.0]         # IMU location relative to head CG; PLACEHOLDER
+                                            # (accel is moved to the CG by rigid-body
+                                            # kinematics: a_CG = a + alpha x r + w x (w x r),
+                                            # r = IMU -> CG [Meriam & Kraige, Engineering
+                                            # Mechanics: Dynamics, 3D rigid-body kinematics,
+                                            # relative motion using rotating axes])
+    lattice_n: 15                   # points in the full-sphere Fibonacci lattice (odd)
+    min_elevation_deg: -20.0        # shell edge; PLACEHOLDER until the helmet is known
+
+    # --- Derived from geometry unless set > 0 ---
+    sensor_area_m2: 0.0             # 0 = work out each sensor's share of the shell:
+                                    #   on a radius-1 ball each lattice point covers 4 pi / P
+                                    #   [Gonzalez 2010]; stretching into the helmet shape scales
+                                    #   that by abc * sqrt((ux/a)^2 + (uy/b)^2 + (uz/c)^2)
+                                    #   (Nanson's formula) [Holzapfel 2000, Nonlinear Solid
+                                    #   Mechanics, Wiley, Ch. 2]. Force = sum(p * area)
+                                    #   Treating the sensors as a tactile array: force = integral
+                                    #   of pressure over contact area, contact location = centre
+                                    #   of pressure [Cutkosky, Howe & Provancher 2008, "Force and
+                                    #   Tactile Sensors", Springer Handbook of Robotics, Ch. 19,
+                                    #   pp. 455-476]
+    cluster_radius_m: 0.0           # <= 0: cluster_radius_factor * largest neighbour spacing
+    cluster_radius_factor: 1.05     # just over the spacing so neighbours always join
+
+    pressure_threshold_kpa: 20.0    # readings below this are treated as no contact
+    match_radius_m: 0.05            # max centroid shift between samples to keep an impact ID
+
+    imu_includes_gravity: true      # true if the simulated accelerometer includes +1 g
+    imu_buffer_s: 0.1               # IMU history for the metrics; 95% of football head impacts last
+                                    # 5.5-13.7 ms [Greenwald 2008], so 0.1 s holds a whole pulse
+    # SAE J211 channel frequency class (CFC) filters, applied (zero phase) to the IMU buffer
+    # before any metric or torque is computed. 0 = no filtering. Skipped automatically if
+    # the IMU sample rate is too low for the class.
+    accel_cfc: 1000.0               # head linear acceleration [SAE J211]
+    gyro_cfc: 0.0                   # angular velocity: TODO set the class from the SAE J211
+                                    # table; 0 (off) until then
+    hic_window_s: 0.015             # HIC15 [Greenwald 2008: HIC15 chosen because 95% of impacts
+                                    # are 5.5-13.7 ms long]
+
+    # ---------------- Severity thresholds --------------------------------------------
+    # Class = highest level reached by ANY metric (Dymek 2021: HIC alone misses brain
+    # pressure; Greenwald 2008: combined measures predict concussion better than one).
+    # Only sourced values are listed; a level with no source is simply not checked.
+    #
+    # 1 minor    = top 5% of all on-field football head impacts [Greenwald 2008, Table 1]
+    #              (16 of 17 diagnosed concussions were in this top 5%)
+    # 2 moderate = threshold that catches 75% of concussions [Greenwald 2008, Fig. 4]
+    # 3 severe   = serious-injury limits (values below still need approved citations)
+    #
+    # Greenwald notes no single-impact measure predicts concussion well (positive
+    # predictive value < 1%), so these classes flag exposure; they are not a diagnosis.
+    minor_g: 65.5                   # [Greenwald 2008, Table 1, top 5%]
+    minor_rot: 4368.3               # rad/s^2 [Greenwald 2008, Table 1, top 5%]
+    minor_hic: 67.9                 # [Greenwald 2008, Table 1, top 5%]
+    moderate_g: 96.0                # [Greenwald 2008, 75% correct prediction level]
+    moderate_rot: 7235.0            # rad/s^2 [Greenwald 2008, 75% correct prediction level]
+    moderate_hic: 160.0             # [Greenwald 2008, 75% correct prediction level]
+    severe_hic: 1000.0              # HIC threshold used by [Dymek et al. 2021]
+    severe_si: 1200.0               # helmet pass/fail limit [NOCSAE ND002]
+    severe_bric: 1.0                # spin at the critical level [Takhounts et al. 2013,
+                                    # SAE 2013-22-0010]
+    severe_icp: 237.0               # kPa, brain-pressure threshold used by [Dymek et al. 2021]
+
+    # Head model for the pressure estimate (icp_coup_kpa): ellipsoid centred on the head CG,
+    # semi-axes x (front-back), y (side), z (up) in m. Source: ANSUR II, Gordon et al.,
+    # "2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics",
+    # U.S. Army Natick, NATICK/TR-15/007, DTIC Accession No. ADA611869:
+    #   x = head length / 2  = 199.5 / 2 mm   (glabella to back of head; mean, SD 7.0)
+    #   y = head breadth / 2 = 154.3 / 2 mm   (max width above the ears; mean, SD 5.5)
+    #   z = tragion to top of head = 131.1 mm (ear canal to crown; SD 6.2)
+    # Assumptions: z uses the full tragion-to-top distance because the head CG sits at about
+    # ear-canal height, so it is a semi-axis from the CG up. These are external head sizes
+    # (scalp + skull included), so the brain chord L, and the pressure, are slightly
+    # overestimated. Values are the male means.
+    head_semi_axes_m: [0.09975, 0.07715, 0.1311]
+    # Brain density. Cala et al. 1981, "Brain density and cerebrospinal fluid space size: CT
+    # of normal volunteers", AJNR (PMID 6784549, PMC8331815): total brain CT density
+    # 33.6 +/- 2.6 HU (males), 33.9 +/- 2.7 HU (females), n = 93.
+    # Converted with the soft-tissue approximation rho ~ 1000 * (1 + HU/1000) kg/m^3
+    # (HU = 1000 (mu - mu_water) / mu_water; for soft tissue, X-ray attenuation scales
+    # roughly with mass density) -> about 1034 kg/m^3. This conversion is approximate and
+    # scanner dependent; a direct mass-density measurement would be a stronger source.
+    brain_density_kg_m3: 1034.0
+
+    # Moments of inertia for the torque used to get the tangential force (Fuss et al. 2024,
+    # Eq. 8). The torque acts on the head AND helmet together, so:
+    #   I_used = helmet_inertia_factor * head_inertia_kg_m2   (per axis)
+    # helmet_inertia_factor: Funk et al. 2018, "Inertial Properties of Football Helmets",
+    #   J. Biomech. Eng. 140(6), doi:10.1115/1.4039673: 37 helmets on a 50th percentile male
+    #   Hybrid III head; helmeted-head moment of inertia ~2.2 +/- 0.2 times the bare head
+    #   about all axes. (Helmet mass 1834 +/- 231 g; helmeted CG 10.3 mm above and 1.1 mm in
+    #   front of the bare-head CG, which is small next to the head size and is ignored here.)
+    # head_inertia_kg_m2: bare head moments of inertia about x (front-back), y (side),
+    #   z (up). Source: Yoganandan et al. 2009, "Physical properties of the human head:
+    #   Mass, center of gravity and moment of inertia", J. Biomech. 42(9):1177-1192,
+    #   Table 14, male means of 19 unpreserved cadaver heads (mean mass 4.32 kg):
+    #     I1 = 207.32, I2 = 226.05, I3 = 149.68 kg-cm^2   (/ 10000 -> kg-m^2)
+    #   Assumption: these are principal axes; we take I1 ~ x, I2 ~ y, I3 ~ z (the smallest
+    #   value is about the vertical axis, the largest about the side axis).
+    #   Check: the Hybrid III dummy specifies only the side axis, Iyy = 233 kg-cm^2
+    #   (Yoganandan 2009, Sec. 3), within 3% of I2, so these fit Funk's factor, which was
+    #   measured on a Hybrid III head. Must match the head used in the simulation.
+    head_inertia_kg_m2: [0.020732, 0.022605, 0.014968]
+    helmet_inertia_factor: 2.2

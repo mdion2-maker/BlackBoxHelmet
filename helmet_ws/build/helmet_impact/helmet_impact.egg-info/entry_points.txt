@@ -1,0 +1,2 @@
+[console_scripts]
+impact_estimator_node = helmet_impact.impact_estimator_node:main

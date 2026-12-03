@@ -1,0 +1,53 @@
+Start testing: Dec 02 00:51 UTC
+----------------------------------------------------------
+1/2 Testing: lint_cmake
+1/2 Test: lint_cmake
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/test_results/helmet_msgs/lint_cmake.xunit.xml" "--package-name" "helmet_msgs" "--output-file" "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/ament_lint_cmake/lint_cmake.txt" "--command" "/opt/ros/jazzy/bin/ament_lint_cmake" "--xunit-file" "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/test_results/helmet_msgs/lint_cmake.xunit.xml"
+Directory: /home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs
+"lint_cmake" start time: Dec 02 00:51 UTC
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs':
+ - /opt/ros/jazzy/bin/ament_lint_cmake --xunit-file /home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/test_results/helmet_msgs/lint_cmake.xunit.xml
+
+No problems found
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/test_results/helmet_msgs/lint_cmake.xunit.xml'
+<end of output>
+Test time =   0.13 sec
+----------------------------------------------------------
+Test Passed.
+"lint_cmake" end time: Dec 02 00:51 UTC
+"lint_cmake" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: xmllint
+2/2 Test: xmllint
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/test_results/helmet_msgs/xmllint.xunit.xml" "--package-name" "helmet_msgs" "--output-file" "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/ament_xmllint/xmllint.txt" "--command" "/opt/ros/jazzy/bin/ament_xmllint" "--xunit-file" "/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/test_results/helmet_msgs/xmllint.xunit.xml"
+Directory: /home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs
+"xmllint" start time: Dec 02 00:51 UTC
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs':
+ - /opt/ros/jazzy/bin/ament_xmllint --xunit-file /home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/test_results/helmet_msgs/xmllint.xunit.xml
+File 'package.xml' is valid
+
+No problems found
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs/test_results/helmet_msgs/xmllint.xunit.xml'
+<end of output>
+Test time =   0.46 sec
+----------------------------------------------------------
+Test Passed.
+"xmllint" end time: Dec 02 00:51 UTC
+"xmllint" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 02 00:51 UTC
+
+lint_cmake =   0.13 sec*proc
+
+linter =   0.59 sec*proc
+
+xmllint =   0.46 sec*proc
+

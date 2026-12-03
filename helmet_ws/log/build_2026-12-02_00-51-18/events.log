@@ -1,0 +1,517 @@
+[0.000000] (-) TimerEvent: {}
+[0.000082] (helmet_msgs) JobQueued: {'identifier': 'helmet_msgs', 'dependencies': OrderedDict()}
+[0.000099] (helmet_impact) JobQueued: {'identifier': 'helmet_impact', 'dependencies': OrderedDict({'helmet_msgs': '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs'})}
+[0.000111] (helmet_msgs) JobStarted: {'identifier': 'helmet_msgs'}
+[0.009363] (helmet_msgs) JobProgress: {'identifier': 'helmet_msgs', 'progress': 'cmake'}
+[0.009591] (helmet_msgs) Command: {'cmd': ['/usr/bin/cmake', '/home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs', '-DCMAKE_INSTALL_PREFIX=/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs'], 'cwd': '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs', 'env': OrderedDict({'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'maggied', 'XDG_SESSION_TYPE': 'wayland', 'SHLVL': '1', 'LIBGL_ALWAYS_SOFTWARE': '1', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/maggied', 'OLDPWD': '/home/maggied', 'DESKTOP_SESSION': 'ubuntu', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'SYSTEMD_EXEC_PID': '2131', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'GNOME_KEYRING_CONTROL': '/run/user/1000/keyring', '_colcon_cd_root': '/opt/ros/jazzy/', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'maggied', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.SettingsDaemon.MediaKeys.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'maggied', 'TERM': 'xterm-256color', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'PATH': '/opt/ros/jazzy/bin:/home/maggied/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/maggied:@/tmp/.ICE-unix/1961,unix/maggied:/tmp/.ICE-unix/1961', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_TERMINAL_SCREEN': '/org/gnome/Terminal/screen/88dc2eb0_2889_4b89_93e0_21086a33a72c', 'GNOME_SETUP_DISPLAY': ':1', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.EJJ8Y3', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'GNOME_TERMINAL_SERVICE': ':1.109', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/opt/ros/jazzy', 'SHELL': '/bin/bash', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'PYTHONPATH': '/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'VTE_VERSION': '7600', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy'}), 'shell': False}
+[0.049820] (helmet_msgs) StdoutLine: {'line': b'-- The C compiler identification is GNU 13.3.0\n'}
+[0.090323] (helmet_msgs) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 13.3.0\n'}
+[0.097662] (-) TimerEvent: {}
+[0.112116] (helmet_msgs) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.175850] (helmet_msgs) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.180694] (helmet_msgs) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.180789] (helmet_msgs) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.181083] (helmet_msgs) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.189460] (helmet_msgs) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.199486] (-) TimerEvent: {}
+[0.266450] (helmet_msgs) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.271401] (helmet_msgs) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.271470] (helmet_msgs) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.271779] (helmet_msgs) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.273081] (helmet_msgs) StdoutLine: {'line': b'-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)\n'}
+[0.307492] (-) TimerEvent: {}
+[0.372523] (helmet_msgs) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter \n'}
+[0.412748] (-) TimerEvent: {}
+[0.438551] (helmet_msgs) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.6.1 (/opt/ros/jazzy/share/rosidl_default_generators/cmake)\n'}
+[0.438653] (helmet_msgs) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.463477] (helmet_msgs) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.489286] (helmet_msgs) StdoutLine: {'line': b'-- Found rosidl_adapter: 4.6.9 (/opt/ros/jazzy/share/rosidl_adapter/cmake)\n'}
+[0.491061] (helmet_msgs) StdoutLine: {'line': b'-- Found std_msgs: 5.3.8 (/opt/ros/jazzy/share/std_msgs/cmake)\n'}
+[0.510180] (helmet_msgs) StdoutLine: {'line': b'-- Found geometry_msgs: 5.3.8 (/opt/ros/jazzy/share/geometry_msgs/cmake)\n'}
+[0.517086] (-) TimerEvent: {}
+[0.621176] (-) TimerEvent: {}
+[0.726781] (-) TimerEvent: {}
+[0.828221] (-) TimerEvent: {}
+[0.933457] (-) TimerEvent: {}
+[0.988039] (helmet_msgs) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.12.1 (/opt/ros/jazzy/share/ament_cmake_ros/cmake)\n'}
+[1.037410] (-) TimerEvent: {}
+[1.143200] (-) TimerEvent: {}
+[1.245167] (-) TimerEvent: {}
+[1.311618] (helmet_msgs) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[1.347100] (-) TimerEvent: {}
+[1.454246] (-) TimerEvent: {}
+[1.568195] (-) TimerEvent: {}
+[1.672188] (-) TimerEvent: {}
+[1.748545] (helmet_msgs) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[1.750054] (helmet_msgs) StdoutLine: {'line': b'-- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)\n'}
+[1.776709] (-) TimerEvent: {}
+[1.840269] (helmet_msgs) StdoutLine: {'line': b'-- Found PythonExtra: /usr/bin/python3  \n'}
+[1.880227] (-) TimerEvent: {}
+[1.984356] (-) TimerEvent: {}
+[2.088704] (-) TimerEvent: {}
+[2.137631] (helmet_msgs) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter Development NumPy Development.Module Development.Embed \n'}
+[2.192825] (-) TimerEvent: {}
+[2.214768] (helmet_msgs) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter \n'}
+[2.216311] (helmet_msgs) StdoutLine: {'line': b'-- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)\n'}
+[2.226484] (helmet_msgs) StdoutLine: {'line': b"-- Added test 'lint_cmake' to check CMake code style\n"}
+[2.227137] (helmet_msgs) StdoutLine: {'line': b"-- Added test 'xmllint' to check XML markup files\n"}
+[2.228404] (helmet_msgs) StdoutLine: {'line': b'-- Configuring done (2.2s)\n'}
+[2.256090] (helmet_msgs) StdoutLine: {'line': b'-- Generating done (0.0s)\n'}
+[2.263239] (helmet_msgs) StdoutLine: {'line': b'-- Build files have been written to: /home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs\n'}
+[2.277835] (helmet_msgs) CommandEnded: {'returncode': 0}
+[2.278136] (helmet_msgs) JobProgress: {'identifier': 'helmet_msgs', 'progress': 'build'}
+[2.278448] (helmet_msgs) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs', '--', '-j1', '-l1'], 'cwd': '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs', 'env': OrderedDict({'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'maggied', 'XDG_SESSION_TYPE': 'wayland', 'SHLVL': '1', 'LIBGL_ALWAYS_SOFTWARE': '1', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/maggied', 'OLDPWD': '/home/maggied', 'DESKTOP_SESSION': 'ubuntu', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'SYSTEMD_EXEC_PID': '2131', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'GNOME_KEYRING_CONTROL': '/run/user/1000/keyring', '_colcon_cd_root': '/opt/ros/jazzy/', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'maggied', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.SettingsDaemon.MediaKeys.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'maggied', 'TERM': 'xterm-256color', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'PATH': '/opt/ros/jazzy/bin:/home/maggied/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/maggied:@/tmp/.ICE-unix/1961,unix/maggied:/tmp/.ICE-unix/1961', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_TERMINAL_SCREEN': '/org/gnome/Terminal/screen/88dc2eb0_2889_4b89_93e0_21086a33a72c', 'GNOME_SETUP_DISPLAY': ':1', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.EJJ8Y3', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'GNOME_TERMINAL_SERVICE': ':1.109', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/opt/ros/jazzy', 'SHELL': '/bin/bash', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'PYTHONPATH': '/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'VTE_VERSION': '7600', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy'}), 'shell': False}
+[2.293201] (-) TimerEvent: {}
+[2.329681] (helmet_msgs) StdoutLine: {'line': b'[  1%] \x1b[34m\x1b[1mGenerating Rust code for ROS interfaces\x1b[0m\n'}
+[2.400065] (-) TimerEvent: {}
+[2.503438] (-) TimerEvent: {}
+[2.571448] (helmet_msgs) StdoutLine: {'line': b'[  1%] Built target helmet_msgs__rs\n'}
+[2.590063] (helmet_msgs) StdoutLine: {'line': b'[  3%] \x1b[34m\x1b[1mGenerating type hashes for ROS interfaces\x1b[0m\n'}
+[2.607469] (-) TimerEvent: {}
+[2.711137] (-) TimerEvent: {}
+[2.817326] (-) TimerEvent: {}
+[2.831768] (helmet_msgs) StdoutLine: {'line': b'[  3%] Built target helmet_msgs__rosidl_generator_type_description\n'}
+[2.840678] (helmet_msgs) StdoutLine: {'line': b'[  4%] \x1b[34m\x1b[1mGenerating C code for ROS interfaces\x1b[0m\n'}
+[2.920213] (-) TimerEvent: {}
+[3.023203] (-) TimerEvent: {}
+[3.137207] (-) TimerEvent: {}
+[3.171665] (helmet_msgs) StdoutLine: {'line': b'[  6%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/pressure_array__description.c.o\x1b[0m\n'}
+[3.199747] (helmet_msgs) StdoutLine: {'line': b'[  7%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/pressure_array__functions.c.o\x1b[0m\n'}
+[3.231993] (helmet_msgs) StdoutLine: {'line': b'[  9%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/pressure_array__type_support.c.o\x1b[0m\n'}
+[3.240545] (-) TimerEvent: {}
+[3.259806] (helmet_msgs) StdoutLine: {'line': b'[ 10%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact__description.c.o\x1b[0m\n'}
+[3.286168] (helmet_msgs) StdoutLine: {'line': b'[ 12%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact__functions.c.o\x1b[0m\n'}
+[3.320081] (helmet_msgs) StdoutLine: {'line': b'[ 13%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact__type_support.c.o\x1b[0m\n'}
+[3.340622] (-) TimerEvent: {}
+[3.350965] (helmet_msgs) StdoutLine: {'line': b'[ 15%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_array__description.c.o\x1b[0m\n'}
+[3.379191] (helmet_msgs) StdoutLine: {'line': b'[ 16%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_array__functions.c.o\x1b[0m\n'}
+[3.409962] (helmet_msgs) StdoutLine: {'line': b'[ 18%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_array__type_support.c.o\x1b[0m\n'}
+[3.430794] (helmet_msgs) StdoutLine: {'line': b'[ 20%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_severity__description.c.o\x1b[0m\n'}
+[3.448453] (-) TimerEvent: {}
+[3.462046] (helmet_msgs) StdoutLine: {'line': b'[ 21%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_severity__functions.c.o\x1b[0m\n'}
+[3.493100] (helmet_msgs) StdoutLine: {'line': b'[ 23%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_severity__type_support.c.o\x1b[0m\n'}
+[3.515861] (helmet_msgs) StdoutLine: {'line': b'[ 24%] \x1b[32m\x1b[1mLinking C shared library libhelmet_msgs__rosidl_generator_c.so\x1b[0m\n'}
+[3.545882] (helmet_msgs) StdoutLine: {'line': b'[ 24%] Built target helmet_msgs__rosidl_generator_c\n'}
+[3.548519] (-) TimerEvent: {}
+[3.558983] (helmet_msgs) StdoutLine: {'line': b'[ 26%] \x1b[34m\x1b[1mGenerating C type support for eProsima Fast-RTPS\x1b[0m\n'}
+[3.656453] (-) TimerEvent: {}
+[3.759880] (-) TimerEvent: {}
+[3.860429] (-) TimerEvent: {}
+[3.872387] (helmet_msgs) StdoutLine: {'line': b'[ 27%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/pressure_array__type_support_c.cpp.o\x1b[0m\n'}
+[3.967237] (-) TimerEvent: {}
+[4.071226] (-) TimerEvent: {}
+[4.129981] (helmet_msgs) StdoutLine: {'line': b'[ 29%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact__type_support_c.cpp.o\x1b[0m\n'}
+[4.174765] (-) TimerEvent: {}
+[4.289425] (-) TimerEvent: {}
+[4.385013] (helmet_msgs) StdoutLine: {'line': b'[ 30%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact_array__type_support_c.cpp.o\x1b[0m\n'}
+[4.392199] (-) TimerEvent: {}
+[4.508175] (-) TimerEvent: {}
+[4.613180] (-) TimerEvent: {}
+[4.640788] (helmet_msgs) StdoutLine: {'line': b'[ 32%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact_severity__type_support_c.cpp.o\x1b[0m\n'}
+[4.717246] (-) TimerEvent: {}
+[4.822186] (-) TimerEvent: {}
+[4.902552] (helmet_msgs) StdoutLine: {'line': b'[ 33%] \x1b[32m\x1b[1mLinking CXX shared library libhelmet_msgs__rosidl_typesupport_fastrtps_c.so\x1b[0m\n'}
+[4.926640] (-) TimerEvent: {}
+[4.947591] (helmet_msgs) StdoutLine: {'line': b'[ 33%] Built target helmet_msgs__rosidl_typesupport_fastrtps_c\n'}
+[4.956066] (helmet_msgs) StdoutLine: {'line': b'[ 35%] \x1b[34m\x1b[1mGenerating C introspection for ROS interfaces\x1b[0m\n'}
+[5.031190] (-) TimerEvent: {}
+[5.135198] (-) TimerEvent: {}
+[5.230074] (helmet_msgs) StdoutLine: {'line': b'[ 36%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/pressure_array__type_support.c.o\x1b[0m\n'}
+[5.237640] (-) TimerEvent: {}
+[5.262948] (helmet_msgs) StdoutLine: {'line': b'[ 38%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact__type_support.c.o\x1b[0m\n'}
+[5.288028] (helmet_msgs) StdoutLine: {'line': b'[ 40%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact_array__type_support.c.o\x1b[0m\n'}
+[5.314154] (helmet_msgs) StdoutLine: {'line': b'[ 41%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact_severity__type_support.c.o\x1b[0m\n'}
+[5.337761] (-) TimerEvent: {}
+[5.344075] (helmet_msgs) StdoutLine: {'line': b'[ 43%] \x1b[32m\x1b[1mLinking C shared library libhelmet_msgs__rosidl_typesupport_introspection_c.so\x1b[0m\n'}
+[5.367944] (helmet_msgs) StdoutLine: {'line': b'[ 43%] Built target helmet_msgs__rosidl_typesupport_introspection_c\n'}
+[5.379270] (helmet_msgs) StdoutLine: {'line': b'[ 44%] \x1b[34m\x1b[1mGenerating C type support dispatch for ROS interfaces\x1b[0m\n'}
+[5.447199] (-) TimerEvent: {}
+[5.550503] (-) TimerEvent: {}
+[5.628182] (helmet_msgs) StdoutLine: {'line': b'[ 46%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/pressure_array__type_support.cpp.o\x1b[0m\n'}
+[5.651843] (-) TimerEvent: {}
+[5.670133] (helmet_msgs) StdoutLine: {'line': b'[ 47%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact__type_support.cpp.o\x1b[0m\n'}
+[5.698012] (helmet_msgs) StdoutLine: {'line': b'[ 49%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact_array__type_support.cpp.o\x1b[0m\n'}
+[5.724704] (helmet_msgs) StdoutLine: {'line': b'[ 50%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact_severity__type_support.cpp.o\x1b[0m\n'}
+[5.752001] (-) TimerEvent: {}
+[5.762444] (helmet_msgs) StdoutLine: {'line': b'[ 52%] \x1b[32m\x1b[1mLinking CXX shared library libhelmet_msgs__rosidl_typesupport_c.so\x1b[0m\n'}
+[5.792730] (helmet_msgs) StdoutLine: {'line': b'[ 52%] Built target helmet_msgs__rosidl_typesupport_c\n'}
+[5.809021] (helmet_msgs) StdoutLine: {'line': b'[ 53%] \x1b[34m\x1b[1mGenerating C++ code for ROS interfaces\x1b[0m\n'}
+[5.862505] (-) TimerEvent: {}
+[5.975982] (-) TimerEvent: {}
+[6.076499] (-) TimerEvent: {}
+[6.133921] (helmet_msgs) StdoutLine: {'line': b'[ 53%] Built target helmet_msgs__cpp\n'}
+[6.142597] (helmet_msgs) StdoutLine: {'line': b'[ 55%] \x1b[34m\x1b[1mGenerating C++ type support for eProsima Fast-RTPS\x1b[0m\n'}
+[6.179645] (-) TimerEvent: {}
+[6.291681] (-) TimerEvent: {}
+[6.392186] (-) TimerEvent: {}
+[6.468054] (helmet_msgs) StdoutLine: {'line': b'[ 56%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/pressure_array__type_support.cpp.o\x1b[0m\n'}
+[6.495464] (-) TimerEvent: {}
+[6.600506] (-) TimerEvent: {}
+[6.704988] (-) TimerEvent: {}
+[6.745431] (helmet_msgs) StdoutLine: {'line': b'[ 58%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact__type_support.cpp.o\x1b[0m\n'}
+[6.807338] (-) TimerEvent: {}
+[6.923246] (-) TimerEvent: {}
+[7.023837] (-) TimerEvent: {}
+[7.041276] (helmet_msgs) StdoutLine: {'line': b'[ 60%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact_array__type_support.cpp.o\x1b[0m\n'}
+[7.130746] (-) TimerEvent: {}
+[7.234473] (-) TimerEvent: {}
+[7.334635] (helmet_msgs) StdoutLine: {'line': b'[ 61%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact_severity__type_support.cpp.o\x1b[0m\n'}
+[7.334744] (-) TimerEvent: {}
+[7.443480] (-) TimerEvent: {}
+[7.548788] (-) TimerEvent: {}
+[7.600949] (helmet_msgs) StdoutLine: {'line': b'[ 63%] \x1b[32m\x1b[1mLinking CXX shared library libhelmet_msgs__rosidl_typesupport_fastrtps_cpp.so\x1b[0m\n'}
+[7.649555] (-) TimerEvent: {}
+[7.658814] (helmet_msgs) StdoutLine: {'line': b'[ 63%] Built target helmet_msgs__rosidl_typesupport_fastrtps_cpp\n'}
+[7.668582] (helmet_msgs) StdoutLine: {'line': b'[ 64%] \x1b[34m\x1b[1mGenerating C++ introspection for ROS interfaces\x1b[0m\n'}
+[7.754679] (-) TimerEvent: {}
+[7.869208] (-) TimerEvent: {}
+[7.942860] (helmet_msgs) StdoutLine: {'line': b'[ 66%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/pressure_array__type_support.cpp.o\x1b[0m\n'}
+[7.972537] (-) TimerEvent: {}
+[8.086829] (-) TimerEvent: {}
+[8.134162] (helmet_msgs) StdoutLine: {'line': b'[ 67%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact__type_support.cpp.o\x1b[0m\n'}
+[8.190687] (-) TimerEvent: {}
+[8.295455] (-) TimerEvent: {}
+[8.332197] (helmet_msgs) StdoutLine: {'line': b'[ 69%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact_array__type_support.cpp.o\x1b[0m\n'}
+[8.398863] (-) TimerEvent: {}
+[8.503748] (-) TimerEvent: {}
+[8.548617] (helmet_msgs) StdoutLine: {'line': b'[ 70%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact_severity__type_support.cpp.o\x1b[0m\n'}
+[8.607206] (-) TimerEvent: {}
+[8.707440] (-) TimerEvent: {}
+[8.719350] (helmet_msgs) StdoutLine: {'line': b'[ 72%] \x1b[32m\x1b[1mLinking CXX shared library libhelmet_msgs__rosidl_typesupport_introspection_cpp.so\x1b[0m\n'}
+[8.775225] (helmet_msgs) StdoutLine: {'line': b'[ 72%] Built target helmet_msgs__rosidl_typesupport_introspection_cpp\n'}
+[8.784173] (helmet_msgs) StdoutLine: {'line': b'[ 73%] \x1b[34m\x1b[1mGenerating C++ type support dispatch for ROS interfaces\x1b[0m\n'}
+[8.814396] (-) TimerEvent: {}
+[8.929590] (-) TimerEvent: {}
+[9.029792] (-) TimerEvent: {}
+[9.048102] (helmet_msgs) StdoutLine: {'line': b'[ 75%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/pressure_array__type_support.cpp.o\x1b[0m\n'}
+[9.136377] (-) TimerEvent: {}
+[9.210983] (helmet_msgs) StdoutLine: {'line': b'[ 76%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact__type_support.cpp.o\x1b[0m\n'}
+[9.240191] (-) TimerEvent: {}
+[9.344104] (-) TimerEvent: {}
+[9.388060] (helmet_msgs) StdoutLine: {'line': b'[ 78%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact_array__type_support.cpp.o\x1b[0m\n'}
+[9.447755] (-) TimerEvent: {}
+[9.553195] (-) TimerEvent: {}
+[9.559068] (helmet_msgs) StdoutLine: {'line': b'[ 80%] \x1b[32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact_severity__type_support.cpp.o\x1b[0m\n'}
+[9.655277] (-) TimerEvent: {}
+[9.727358] (helmet_msgs) StdoutLine: {'line': b'[ 81%] \x1b[32m\x1b[1mLinking CXX shared library libhelmet_msgs__rosidl_typesupport_cpp.so\x1b[0m\n'}
+[9.755510] (-) TimerEvent: {}
+[9.761226] (helmet_msgs) StdoutLine: {'line': b'[ 81%] Built target helmet_msgs__rosidl_typesupport_cpp\n'}
+[9.779077] (helmet_msgs) StdoutLine: {'line': b'[ 81%] Built target helmet_msgs\n'}
+[9.799922] (helmet_msgs) StdoutLine: {'line': b'[ 81%] Built target ament_cmake_python_copy_helmet_msgs\n'}
+[9.863576] (-) TimerEvent: {}
+[9.926060] (helmet_msgs) StdoutLine: {'line': b'running egg_info\n'}
+[9.926737] (helmet_msgs) StdoutLine: {'line': b'creating helmet_msgs.egg-info\n'}
+[9.934593] (helmet_msgs) StdoutLine: {'line': b'writing helmet_msgs.egg-info/PKG-INFO\n'}
+[9.934781] (helmet_msgs) StdoutLine: {'line': b'writing dependency_links to helmet_msgs.egg-info/dependency_links.txt\n'}
+[9.934952] (helmet_msgs) StdoutLine: {'line': b'writing top-level names to helmet_msgs.egg-info/top_level.txt\n'}
+[9.936402] (helmet_msgs) StdoutLine: {'line': b"writing manifest file 'helmet_msgs.egg-info/SOURCES.txt'\n"}
+[9.971824] (-) TimerEvent: {}
+[9.979165] (helmet_msgs) StdoutLine: {'line': b"reading manifest file 'helmet_msgs.egg-info/SOURCES.txt'\n"}
+[9.979634] (helmet_msgs) StdoutLine: {'line': b"writing manifest file 'helmet_msgs.egg-info/SOURCES.txt'\n"}
+[9.999698] (helmet_msgs) StdoutLine: {'line': b'[ 81%] Built target ament_cmake_python_build_helmet_msgs_egg\n'}
+[10.017153] (helmet_msgs) StdoutLine: {'line': b'[ 83%] \x1b[34m\x1b[1mGenerating Python code for ROS interfaces\x1b[0m\n'}
+[10.081276] (-) TimerEvent: {}
+[10.184860] (-) TimerEvent: {}
+[10.288654] (-) TimerEvent: {}
+[10.403184] (-) TimerEvent: {}
+[10.503390] (-) TimerEvent: {}
+[10.523918] (helmet_msgs) StdoutLine: {'line': b'[ 83%] Built target helmet_msgs__py\n'}
+[10.539909] (helmet_msgs) StdoutLine: {'line': b'[ 84%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_pressure_array_s.c.o\x1b[0m\n'}
+[10.606807] (-) TimerEvent: {}
+[10.625113] (helmet_msgs) StdoutLine: {'line': b'[ 86%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_s.c.o\x1b[0m\n'}
+[10.704142] (helmet_msgs) StdoutLine: {'line': b'[ 87%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_array_s.c.o\x1b[0m\n'}
+[10.707163] (-) TimerEvent: {}
+[10.781988] (helmet_msgs) StdoutLine: {'line': b'[ 89%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_severity_s.c.o\x1b[0m\n'}
+[10.808200] (-) TimerEvent: {}
+[10.862024] (helmet_msgs) StdoutLine: {'line': b'[ 90%] \x1b[32m\x1b[1mLinking C shared library libhelmet_msgs__rosidl_generator_py.so\x1b[0m\n'}
+[10.898205] (helmet_msgs) StdoutLine: {'line': b'[ 90%] Built target helmet_msgs__rosidl_generator_py\n'}
+[10.908293] (-) TimerEvent: {}
+[10.920243] (helmet_msgs) StdoutLine: {'line': b'[ 92%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_fastrtps_c.c.o\x1b[0m\n'}
+[10.991158] (helmet_msgs) StdoutLine: {'line': b'[ 93%] \x1b[32m\x1b[1mLinking C shared module rosidl_generator_py/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so\x1b[0m\n'}
+[11.008641] (-) TimerEvent: {}
+[11.023432] (helmet_msgs) StdoutLine: {'line': b'[ 93%] Built target helmet_msgs_s__rosidl_typesupport_fastrtps_c\n'}
+[11.045345] (helmet_msgs) StdoutLine: {'line': b'[ 95%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_introspection_c.c.o\x1b[0m\n'}
+[11.108733] (-) TimerEvent: {}
+[11.125138] (helmet_msgs) StdoutLine: {'line': b'[ 96%] \x1b[32m\x1b[1mLinking C shared module rosidl_generator_py/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so\x1b[0m\n'}
+[11.153602] (helmet_msgs) StdoutLine: {'line': b'[ 96%] Built target helmet_msgs_s__rosidl_typesupport_introspection_c\n'}
+[11.176213] (helmet_msgs) StdoutLine: {'line': b'[ 98%] \x1b[32mBuilding C object CMakeFiles/helmet_msgs_s__rosidl_typesupport_c.dir/rosidl_generator_py/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_c.c.o\x1b[0m\n'}
+[11.212181] (-) TimerEvent: {}
+[11.251875] (helmet_msgs) StdoutLine: {'line': b'[100%] \x1b[32m\x1b[1mLinking C shared module rosidl_generator_py/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so\x1b[0m\n'}
+[11.277661] (helmet_msgs) StdoutLine: {'line': b'[100%] Built target helmet_msgs_s__rosidl_typesupport_c\n'}
+[11.285838] (helmet_msgs) CommandEnded: {'returncode': 0}
+[11.286345] (helmet_msgs) JobProgress: {'identifier': 'helmet_msgs', 'progress': 'install'}
+[11.308081] (helmet_msgs) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs'], 'cwd': '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs', 'env': OrderedDict({'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'maggied', 'XDG_SESSION_TYPE': 'wayland', 'SHLVL': '1', 'LIBGL_ALWAYS_SOFTWARE': '1', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/maggied', 'OLDPWD': '/home/maggied', 'DESKTOP_SESSION': 'ubuntu', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'SYSTEMD_EXEC_PID': '2131', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'GNOME_KEYRING_CONTROL': '/run/user/1000/keyring', '_colcon_cd_root': '/opt/ros/jazzy/', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'maggied', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.SettingsDaemon.MediaKeys.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'maggied', 'TERM': 'xterm-256color', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'PATH': '/opt/ros/jazzy/bin:/home/maggied/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/maggied:@/tmp/.ICE-unix/1961,unix/maggied:/tmp/.ICE-unix/1961', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_TERMINAL_SCREEN': '/org/gnome/Terminal/screen/88dc2eb0_2889_4b89_93e0_21086a33a72c', 'GNOME_SETUP_DISPLAY': ':1', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.EJJ8Y3', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'GNOME_TERMINAL_SERVICE': ':1.109', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/opt/ros/jazzy', 'SHELL': '/bin/bash', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'PYTHONPATH': '/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'VTE_VERSION': '7600', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy'}), 'shell': False}
+[11.313839] (-) TimerEvent: {}
+[11.320915] (helmet_msgs) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[11.321270] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/ament_index/resource_index/rosidl_interfaces/helmet_msgs\n'}
+[11.321952] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/PressureArray.json\n'}
+[11.322160] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/Impact.json\n'}
+[11.322287] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactArray.json\n'}
+[11.322448] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactSeverity.json\n'}
+[11.322500] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs\n'}
+[11.322598] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg\n'}
+[11.322673] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_generator_c__visibility_control.h\n'}
+[11.322758] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_array.h\n'}
+[11.322837] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact.h\n'}
+[11.322943] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_severity.h\n'}
+[11.322983] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/pressure_array.h\n'}
+[11.323053] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail\n'}
+[11.323171] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__functions.h\n'}
+[11.323324] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.c\n'}
+[11.323411] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.h\n'}
+[11.323533] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__description.c\n'}
+[11.323576] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__functions.c\n'}
+[11.323649] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__functions.h\n'}
+[11.323760] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__description.c\n'}
+[11.323797] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.h\n'}
+[11.323869] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__functions.h\n'}
+[11.323956] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.h\n'}
+[11.324034] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.h\n'}
+[11.324142] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__description.c\n'}
+[11.324220] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__struct.h\n'}
+[11.324259] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__struct.h\n'}
+[11.324333] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.c\n'}
+[11.324409] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__functions.c\n'}
+[11.324490] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__functions.c\n'}
+[11.324569] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__functions.h\n'}
+[11.324640] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__struct.h\n'}
+[11.324747] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__functions.c\n'}
+[11.324786] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.c\n'}
+[11.324855] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__struct.h\n'}
+[11.324925] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.c\n'}
+[11.324997] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__description.c\n'}
+[11.325133] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/library_path.sh\n'}
+[11.325242] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/library_path.dsv\n'}
+[11.325364] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_c.so\n'}
+[11.325577] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_c.so" to ""\n'}
+[11.325659] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs\n'}
+[11.325719] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg\n'}
+[11.325773] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[11.325853] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail\n'}
+[11.326064] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_fastrtps_c.h\n'}
+[11.328533] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_fastrtps_c.h\n'}
+[11.328609] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_fastrtps_c.h\n'}
+[11.328638] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_fastrtps_c.h\n'}
+[11.328664] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_c.so\n'}
+[11.328691] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_c.so" to ""\n'}
+[11.328718] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs\n'}
+[11.328744] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg\n'}
+[11.328769] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[11.328795] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail\n'}
+[11.328819] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_introspection_c.h\n'}
+[11.328845] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.c\n'}
+[11.328870] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_introspection_c.h\n'}
+[11.328898] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_introspection_c.h\n'}
+[11.328925] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.c\n'}
+[11.328951] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_introspection_c.h\n'}
+[11.328975] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.c\n'}
+[11.329000] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.c\n'}
+[11.329026] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_c.so\n'}
+[11.329051] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_c.so" to ""\n'}
+[11.329075] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_c.so\n'}
+[11.329099] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_c.so" to ""\n'}
+[11.329121] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs\n'}
+[11.329144] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg\n'}
+[11.329168] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/pressure_array.hpp\n'}
+[11.329966] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail\n'}
+[11.330018] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__traits.hpp\n'}
+[11.330045] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__traits.hpp\n'}
+[11.330071] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__builder.hpp\n'}
+[11.330096] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.hpp\n'}
+[11.330120] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__struct.hpp\n'}
+[11.330144] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.hpp\n'}
+[11.330168] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__traits.hpp\n'}
+[11.330193] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__builder.hpp\n'}
+[11.330219] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__struct.hpp\n'}
+[11.330241] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__traits.hpp\n'}
+[11.330265] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__struct.hpp\n'}
+[11.330288] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__builder.hpp\n'}
+[11.330311] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.hpp\n'}
+[11.330335] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__builder.hpp\n'}
+[11.330358] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.hpp\n'}
+[11.330381] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__struct.hpp\n'}
+[11.330404] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_generator_cpp__visibility_control.hpp\n'}
+[11.331106] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact.hpp\n'}
+[11.331161] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_severity.hpp\n'}
+[11.331192] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_array.hpp\n'}
+[11.331216] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs\n'}
+[11.331244] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg\n'}
+[11.331269] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail\n'}
+[11.331293] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[11.331317] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/dds_fastrtps\n'}
+[11.331340] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[11.331364] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[11.331388] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[11.331411] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[11.331434] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_cpp.so\n'}
+[11.331459] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_cpp.so" to ""\n'}
+[11.331797] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs\n'}
+[11.331836] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg\n'}
+[11.331863] (helmet_msgs) StdoutLine: {'line': b'-- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail\n'}
+[11.331889] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_introspection_cpp.hpp\n'}
+[11.331915] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_introspection_cpp.hpp\n'}
+[11.331960] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_introspection_cpp.hpp\n'}
+[11.331990] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.cpp\n'}
+[11.332016] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.cpp\n'}
+[11.332041] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_introspection_cpp.hpp\n'}
+[11.332406] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.cpp\n'}
+[11.332447] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.cpp\n'}
+[11.332474] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_cpp.so\n'}
+[11.332500] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_cpp.so" to ""\n'}
+[11.332690] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_cpp.so\n'}
+[11.332727] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_cpp.so" to ""\n'}
+[11.332806] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/pythonpath.sh\n'}
+[11.332906] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/pythonpath.dsv\n'}
+[11.333004] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info\n'}
+[11.333135] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/SOURCES.txt\n'}
+[11.333246] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/top_level.txt\n'}
+[11.333325] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/dependency_links.txt\n'}
+[11.333402] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/PKG-INFO\n'}
+[11.333550] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs\n'}
+[11.333586] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/__init__.py\n'}
+[11.333660] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so\n'}
+[11.333751] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so\n'}
+[11.333873] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg\n'}
+[11.333908] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_s.c\n'}
+[11.334006] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/__init__.py\n'}
+[11.334089] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact.py\n'}
+[11.334170] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_pressure_array_s.c\n'}
+[11.334290] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_array_s.c\n'}
+[11.334370] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_array.py\n'}
+[11.334444] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_severity_s.c\n'}
+[11.334522] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_severity.py\n'}
+[11.334559] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_pressure_array.py\n'}
+[11.334630] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_c.c\n'}
+[11.334714] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_fastrtps_c.c\n'}
+[11.334797] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so\n'}
+[11.334878] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_introspection_c.c\n'}
+[11.362426] (helmet_msgs) StdoutLine: {'line': b"Listing '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs'...\n"}
+[11.362523] (helmet_msgs) StdoutLine: {'line': b"Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/__init__.py'...\n"}
+[11.362553] (helmet_msgs) StdoutLine: {'line': b"Listing '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg'...\n"}
+[11.362579] (helmet_msgs) StdoutLine: {'line': b"Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/__init__.py'...\n"}
+[11.362603] (helmet_msgs) StdoutLine: {'line': b"Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact.py'...\n"}
+[11.362628] (helmet_msgs) StdoutLine: {'line': b"Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_array.py'...\n"}
+[11.362653] (helmet_msgs) StdoutLine: {'line': b"Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_severity.py'...\n"}
+[11.362676] (helmet_msgs) StdoutLine: {'line': b"Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_pressure_array.py'...\n"}
+[11.365588] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so\n'}
+[11.365666] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so" to ""\n'}
+[11.365811] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so\n'}
+[11.365978] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so" to ""\n'}
+[11.366147] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so\n'}
+[11.366335] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so" to ""\n'}
+[11.366434] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_py.so\n'}
+[11.366620] (helmet_msgs) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_py.so" to ""\n'}
+[11.366710] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust\n'}
+[11.366787] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/Cargo.toml\n'}
+[11.366863] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/src\n'}
+[11.366931] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/src/msg\n'}
+[11.366993] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/src/msg/rmw.rs\n'}
+[11.367070] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/src/msg.rs\n'}
+[11.367217] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/src/lib.rs\n'}
+[11.367324] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/build.rs\n'}
+[11.367421] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/PressureArray.idl\n'}
+[11.367461] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/Impact.idl\n'}
+[11.367544] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactArray.idl\n'}
+[11.369166] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactSeverity.idl\n'}
+[11.369317] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/PressureArray.msg\n'}
+[11.369420] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/Impact.msg\n'}
+[11.369510] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactArray.msg\n'}
+[11.369618] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactSeverity.msg\n'}
+[11.369736] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/ament_index/resource_index/package_run_dependencies/helmet_msgs\n'}
+[11.369842] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/ament_index/resource_index/parent_prefix_path/helmet_msgs\n'}
+[11.369937] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/ament_prefix_path.sh\n'}
+[11.370025] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/ament_prefix_path.dsv\n'}
+[11.370112] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/path.sh\n'}
+[11.370197] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/path.dsv\n'}
+[11.370283] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/local_setup.bash\n'}
+[11.370368] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/local_setup.sh\n'}
+[11.370456] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/local_setup.zsh\n'}
+[11.370560] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/local_setup.dsv\n'}
+[11.370672] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/package.dsv\n'}
+[11.370774] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/ament_index/resource_index/packages/helmet_msgs\n'}
+[11.370883] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_cExport.cmake\n'}
+[11.370986] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_cExport-noconfig.cmake\n'}
+[11.371085] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cExport.cmake\n'}
+[11.371180] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake\n'}
+[11.371276] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cExport.cmake\n'}
+[11.371367] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake\n'}
+[11.371464] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cExport.cmake\n'}
+[11.371589] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cExport-noconfig.cmake\n'}
+[11.371692] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_cppExport.cmake\n'}
+[11.371791] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cppExport.cmake\n'}
+[11.371890] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake\n'}
+[11.371988] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[11.372080] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake\n'}
+[11.372222] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cppExport.cmake\n'}
+[11.372357] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cppExport-noconfig.cmake\n'}
+[11.372460] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_pyExport.cmake\n'}
+[11.372672] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_pyExport-noconfig.cmake\n'}
+[11.372778] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake-extras.cmake\n'}
+[11.372864] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[11.372954] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[11.373039] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[11.373124] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[11.373216] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[11.373302] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[11.373390] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake_aggregate_target-extras.cmake\n'}
+[11.373516] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgsConfig.cmake\n'}
+[11.373660] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgsConfig-version.cmake\n'}
+[11.373766] (helmet_msgs) StdoutLine: {'line': b'-- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/package.xml\n'}
+[11.375059] (helmet_msgs) CommandEnded: {'returncode': 0}
+[11.391050] (helmet_msgs) JobEnded: {'identifier': 'helmet_msgs', 'rc': 0}
+[11.395366] (helmet_impact) JobStarted: {'identifier': 'helmet_impact'}
+[11.414687] (-) TimerEvent: {}
+[11.524611] (-) TimerEvent: {}
+[11.628700] (-) TimerEvent: {}
+[11.733282] (-) TimerEvent: {}
+[11.837479] (-) TimerEvent: {}
+[11.888175] (helmet_impact) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'egg_info', '--egg-base', '../../build/helmet_impact', 'build', '--build-base', '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/build', 'install', '--record', '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/install.log', '--install-scripts', '$base/lib/helmet_impact', '--single-version-externally-managed', 'install_data'], 'cwd': '/home/maggied/eece5554/BBH/helmet_ws/src/helmet_impact', 'env': OrderedDict({'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'maggied', 'XDG_SESSION_TYPE': 'wayland', 'SHLVL': '1', 'LIBGL_ALWAYS_SOFTWARE': '1', 'LD_LIBRARY_PATH': '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/maggied', 'OLDPWD': '/home/maggied', 'DESKTOP_SESSION': 'ubuntu', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'SYSTEMD_EXEC_PID': '2131', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'GNOME_KEYRING_CONTROL': '/run/user/1000/keyring', '_colcon_cd_root': '/opt/ros/jazzy/', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'maggied', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.SettingsDaemon.MediaKeys.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'maggied', 'TERM': 'xterm-256color', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'PATH': '/opt/ros/jazzy/bin:/home/maggied/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/maggied:@/tmp/.ICE-unix/1961,unix/maggied:/tmp/.ICE-unix/1961', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_TERMINAL_SCREEN': '/org/gnome/Terminal/screen/88dc2eb0_2889_4b89_93e0_21086a33a72c', 'GNOME_SETUP_DISPLAY': ':1', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.EJJ8Y3', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'GNOME_TERMINAL_SERVICE': ':1.109', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs:/opt/ros/jazzy', 'SHELL': '/bin/bash', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/lib/python3.12/site-packages:/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'VTE_VERSION': '7600', 'CMAKE_PREFIX_PATH': '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor'}), 'shell': False}
+[11.942163] (-) TimerEvent: {}
+[12.048358] (helmet_impact) StdoutLine: {'line': b'running egg_info\n'}
+[12.048478] (-) TimerEvent: {}
+[12.054169] (helmet_impact) StdoutLine: {'line': b'creating ../../build/helmet_impact/helmet_impact.egg-info\n'}
+[12.063845] (helmet_impact) StdoutLine: {'line': b'writing ../../build/helmet_impact/helmet_impact.egg-info/PKG-INFO\n'}
+[12.064135] (helmet_impact) StdoutLine: {'line': b'writing dependency_links to ../../build/helmet_impact/helmet_impact.egg-info/dependency_links.txt\n'}
+[12.064302] (helmet_impact) StdoutLine: {'line': b'writing entry points to ../../build/helmet_impact/helmet_impact.egg-info/entry_points.txt\n'}
+[12.064424] (helmet_impact) StdoutLine: {'line': b'writing requirements to ../../build/helmet_impact/helmet_impact.egg-info/requires.txt\n'}
+[12.064514] (helmet_impact) StdoutLine: {'line': b'writing top-level names to ../../build/helmet_impact/helmet_impact.egg-info/top_level.txt\n'}
+[12.064614] (helmet_impact) StdoutLine: {'line': b"writing manifest file '../../build/helmet_impact/helmet_impact.egg-info/SOURCES.txt'\n"}
+[12.085375] (helmet_impact) StdoutLine: {'line': b"reading manifest file '../../build/helmet_impact/helmet_impact.egg-info/SOURCES.txt'\n"}
+[12.085640] (helmet_impact) StdoutLine: {'line': b"adding license file 'LICENSE'\n"}
+[12.086600] (helmet_impact) StdoutLine: {'line': b"writing manifest file '../../build/helmet_impact/helmet_impact.egg-info/SOURCES.txt'\n"}
+[12.099216] (helmet_impact) StdoutLine: {'line': b'running build\n'}
+[12.099313] (helmet_impact) StdoutLine: {'line': b'running build_py\n'}
+[12.099347] (helmet_impact) StdoutLine: {'line': b'creating /home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/build\n'}
+[12.099375] (helmet_impact) StdoutLine: {'line': b'creating /home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/build/lib\n'}
+[12.099402] (helmet_impact) StdoutLine: {'line': b'creating /home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/build/lib/helmet_impact\n'}
+[12.099429] (helmet_impact) StdoutLine: {'line': b'copying helmet_impact/__init__.py -> /home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/build/lib/helmet_impact\n'}
+[12.099455] (helmet_impact) StdoutLine: {'line': b'copying helmet_impact/impact_estimator_node.py -> /home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/build/lib/helmet_impact\n'}
+[12.099481] (helmet_impact) StdoutLine: {'line': b'copying helmet_impact/impact_math.py -> /home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/build/lib/helmet_impact\n'}
+[12.099509] (helmet_impact) StdoutLine: {'line': b'running install\n'}
+[12.099542] (helmet_impact) StdoutLine: {'line': b'running install_lib\n'}
+[12.102381] (helmet_impact) StdoutLine: {'line': b'creating /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/lib/python3.12/site-packages/helmet_impact\n'}
+[12.102530] (helmet_impact) StdoutLine: {'line': b'copying /home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/build/lib/helmet_impact/__init__.py -> /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/lib/python3.12/site-packages/helmet_impact\n'}
+[12.102657] (helmet_impact) StdoutLine: {'line': b'copying /home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/build/lib/helmet_impact/impact_estimator_node.py -> /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/lib/python3.12/site-packages/helmet_impact\n'}
+[12.102786] (helmet_impact) StdoutLine: {'line': b'copying /home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/build/lib/helmet_impact/impact_math.py -> /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/lib/python3.12/site-packages/helmet_impact\n'}
+[12.103210] (helmet_impact) StdoutLine: {'line': b'byte-compiling /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/lib/python3.12/site-packages/helmet_impact/__init__.py to __init__.cpython-312.pyc\n'}
+[12.103429] (helmet_impact) StdoutLine: {'line': b'byte-compiling /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/lib/python3.12/site-packages/helmet_impact/impact_estimator_node.py to impact_estimator_node.cpython-312.pyc\n'}
+[12.105135] (helmet_impact) StdoutLine: {'line': b'byte-compiling /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/lib/python3.12/site-packages/helmet_impact/impact_math.py to impact_math.cpython-312.pyc\n'}
+[12.106850] (helmet_impact) StdoutLine: {'line': b'running install_data\n'}
+[12.106937] (helmet_impact) StdoutLine: {'line': b'creating /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/share/ament_index\n'}
+[12.118648] (helmet_impact) StdoutLine: {'line': b'creating /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/share/ament_index/resource_index\n'}
+[12.118716] (helmet_impact) StdoutLine: {'line': b'creating /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/share/ament_index/resource_index/packages\n'}
+[12.118747] (helmet_impact) StdoutLine: {'line': b'copying resource/helmet_impact -> /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/share/ament_index/resource_index/packages\n'}
+[12.118775] (helmet_impact) StdoutLine: {'line': b'copying package.xml -> /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/share/helmet_impact\n'}
+[12.118804] (helmet_impact) StdoutLine: {'line': b'creating /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/share/helmet_impact/launch\n'}
+[12.118829] (helmet_impact) StdoutLine: {'line': b'copying launch/impact_estimator.launch.py -> /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/share/helmet_impact/launch\n'}
+[12.118853] (helmet_impact) StdoutLine: {'line': b'creating /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/share/helmet_impact/config\n'}
+[12.118878] (helmet_impact) StdoutLine: {'line': b'copying config/sensor_layout.yaml -> /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/share/helmet_impact/config\n'}
+[12.118902] (helmet_impact) StdoutLine: {'line': b'running install_egg_info\n'}
+[12.119578] (helmet_impact) StdoutLine: {'line': b'Copying ../../build/helmet_impact/helmet_impact.egg-info to /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/lib/python3.12/site-packages/helmet_impact-0.0.0-py3.12.egg-info\n'}
+[12.120058] (helmet_impact) StdoutLine: {'line': b'running install_scripts\n'}
+[12.149198] (-) TimerEvent: {}
+[12.196345] (helmet_impact) StdoutLine: {'line': b'Installing impact_estimator_node script to /home/maggied/eece5554/BBH/helmet_ws/install/helmet_impact/lib/helmet_impact\n'}
+[12.202309] (helmet_impact) StdoutLine: {'line': b"writing list of installed files to '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_impact/install.log'\n"}
+[12.215114] (helmet_impact) CommandEnded: {'returncode': 0}
+[12.217867] (helmet_impact) JobEnded: {'identifier': 'helmet_impact', 'rc': 0}
+[12.222682] (-) EventReactorShutdown: {}

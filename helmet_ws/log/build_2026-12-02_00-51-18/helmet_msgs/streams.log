@@ -1,0 +1,345 @@
+[0.010s] Invoking command in '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs -DCMAKE_INSTALL_PREFIX=/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs
+[0.050s] -- The C compiler identification is GNU 13.3.0
+[0.090s] -- The CXX compiler identification is GNU 13.3.0
+[0.112s] -- Detecting C compiler ABI info
+[0.176s] -- Detecting C compiler ABI info - done
+[0.181s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.181s] -- Detecting C compile features
+[0.181s] -- Detecting C compile features - done
+[0.189s] -- Detecting CXX compiler ABI info
+[0.266s] -- Detecting CXX compiler ABI info - done
+[0.271s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.271s] -- Detecting CXX compile features
+[0.272s] -- Detecting CXX compile features - done
+[0.273s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.372s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.439s] -- Found rosidl_default_generators: 1.6.1 (/opt/ros/jazzy/share/rosidl_default_generators/cmake)
+[0.439s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.463s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.489s] -- Found rosidl_adapter: 4.6.9 (/opt/ros/jazzy/share/rosidl_adapter/cmake)
+[0.491s] -- Found std_msgs: 5.3.8 (/opt/ros/jazzy/share/std_msgs/cmake)
+[0.510s] -- Found geometry_msgs: 5.3.8 (/opt/ros/jazzy/share/geometry_msgs/cmake)
+[0.988s] -- Found ament_cmake_ros: 0.12.1 (/opt/ros/jazzy/share/ament_cmake_ros/cmake)
+[1.312s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.749s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.750s] -- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)
+[1.840s] -- Found PythonExtra: /usr/bin/python3  
+[2.138s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter Development NumPy Development.Module Development.Embed 
+[2.215s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[2.216s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[2.226s] -- Added test 'lint_cmake' to check CMake code style
+[2.227s] -- Added test 'xmllint' to check XML markup files
+[2.228s] -- Configuring done (2.2s)
+[2.256s] -- Generating done (0.0s)
+[2.263s] -- Build files have been written to: /home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs
+[2.278s] Invoked command in '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/maggied/eece5554/BBH/helmet_ws/src/helmet_msgs -DCMAKE_INSTALL_PREFIX=/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs
+[2.278s] Invoking command in '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs -- -j1 -l1
+[2.330s] [  1%] [34m[1mGenerating Rust code for ROS interfaces[0m
+[2.571s] [  1%] Built target helmet_msgs__rs
+[2.590s] [  3%] [34m[1mGenerating type hashes for ROS interfaces[0m
+[2.832s] [  3%] Built target helmet_msgs__rosidl_generator_type_description
+[2.841s] [  4%] [34m[1mGenerating C code for ROS interfaces[0m
+[3.172s] [  6%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/pressure_array__description.c.o[0m
+[3.200s] [  7%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/pressure_array__functions.c.o[0m
+[3.232s] [  9%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/pressure_array__type_support.c.o[0m
+[3.260s] [ 10%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact__description.c.o[0m
+[3.286s] [ 12%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact__functions.c.o[0m
+[3.320s] [ 13%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact__type_support.c.o[0m
+[3.351s] [ 15%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_array__description.c.o[0m
+[3.379s] [ 16%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_array__functions.c.o[0m
+[3.410s] [ 18%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_array__type_support.c.o[0m
+[3.431s] [ 20%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_severity__description.c.o[0m
+[3.462s] [ 21%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_severity__functions.c.o[0m
+[3.493s] [ 23%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_severity__type_support.c.o[0m
+[3.516s] [ 24%] [32m[1mLinking C shared library libhelmet_msgs__rosidl_generator_c.so[0m
+[3.546s] [ 24%] Built target helmet_msgs__rosidl_generator_c
+[3.559s] [ 26%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[3.872s] [ 27%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/pressure_array__type_support_c.cpp.o[0m
+[4.130s] [ 29%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact__type_support_c.cpp.o[0m
+[4.385s] [ 30%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact_array__type_support_c.cpp.o[0m
+[4.641s] [ 32%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact_severity__type_support_c.cpp.o[0m
+[4.903s] [ 33%] [32m[1mLinking CXX shared library libhelmet_msgs__rosidl_typesupport_fastrtps_c.so[0m
+[4.948s] [ 33%] Built target helmet_msgs__rosidl_typesupport_fastrtps_c
+[4.956s] [ 35%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[5.230s] [ 36%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/pressure_array__type_support.c.o[0m
+[5.263s] [ 38%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact__type_support.c.o[0m
+[5.288s] [ 40%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact_array__type_support.c.o[0m
+[5.314s] [ 41%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact_severity__type_support.c.o[0m
+[5.344s] [ 43%] [32m[1mLinking C shared library libhelmet_msgs__rosidl_typesupport_introspection_c.so[0m
+[5.368s] [ 43%] Built target helmet_msgs__rosidl_typesupport_introspection_c
+[5.379s] [ 44%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[5.628s] [ 46%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/pressure_array__type_support.cpp.o[0m
+[5.670s] [ 47%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact__type_support.cpp.o[0m
+[5.698s] [ 49%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact_array__type_support.cpp.o[0m
+[5.725s] [ 50%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact_severity__type_support.cpp.o[0m
+[5.762s] [ 52%] [32m[1mLinking CXX shared library libhelmet_msgs__rosidl_typesupport_c.so[0m
+[5.793s] [ 52%] Built target helmet_msgs__rosidl_typesupport_c
+[5.809s] [ 53%] [34m[1mGenerating C++ code for ROS interfaces[0m
+[6.134s] [ 53%] Built target helmet_msgs__cpp
+[6.143s] [ 55%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[6.468s] [ 56%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/pressure_array__type_support.cpp.o[0m
+[6.745s] [ 58%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact__type_support.cpp.o[0m
+[7.041s] [ 60%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact_array__type_support.cpp.o[0m
+[7.335s] [ 61%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact_severity__type_support.cpp.o[0m
+[7.601s] [ 63%] [32m[1mLinking CXX shared library libhelmet_msgs__rosidl_typesupport_fastrtps_cpp.so[0m
+[7.659s] [ 63%] Built target helmet_msgs__rosidl_typesupport_fastrtps_cpp
+[7.669s] [ 64%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[7.943s] [ 66%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/pressure_array__type_support.cpp.o[0m
+[8.134s] [ 67%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact__type_support.cpp.o[0m
+[8.332s] [ 69%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact_array__type_support.cpp.o[0m
+[8.549s] [ 70%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact_severity__type_support.cpp.o[0m
+[8.719s] [ 72%] [32m[1mLinking CXX shared library libhelmet_msgs__rosidl_typesupport_introspection_cpp.so[0m
+[8.775s] [ 72%] Built target helmet_msgs__rosidl_typesupport_introspection_cpp
+[8.784s] [ 73%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[9.048s] [ 75%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/pressure_array__type_support.cpp.o[0m
+[9.211s] [ 76%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact__type_support.cpp.o[0m
+[9.388s] [ 78%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact_array__type_support.cpp.o[0m
+[9.559s] [ 80%] [32mBuilding CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact_severity__type_support.cpp.o[0m
+[9.727s] [ 81%] [32m[1mLinking CXX shared library libhelmet_msgs__rosidl_typesupport_cpp.so[0m
+[9.761s] [ 81%] Built target helmet_msgs__rosidl_typesupport_cpp
+[9.779s] [ 81%] Built target helmet_msgs
+[9.800s] [ 81%] Built target ament_cmake_python_copy_helmet_msgs
+[9.926s] running egg_info
+[9.927s] creating helmet_msgs.egg-info
+[9.935s] writing helmet_msgs.egg-info/PKG-INFO
+[9.935s] writing dependency_links to helmet_msgs.egg-info/dependency_links.txt
+[9.935s] writing top-level names to helmet_msgs.egg-info/top_level.txt
+[9.936s] writing manifest file 'helmet_msgs.egg-info/SOURCES.txt'
+[9.979s] reading manifest file 'helmet_msgs.egg-info/SOURCES.txt'
+[9.980s] writing manifest file 'helmet_msgs.egg-info/SOURCES.txt'
+[10.000s] [ 81%] Built target ament_cmake_python_build_helmet_msgs_egg
+[10.017s] [ 83%] [34m[1mGenerating Python code for ROS interfaces[0m
+[10.524s] [ 83%] Built target helmet_msgs__py
+[10.540s] [ 84%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_pressure_array_s.c.o[0m
+[10.625s] [ 86%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_s.c.o[0m
+[10.704s] [ 87%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_array_s.c.o[0m
+[10.782s] [ 89%] [32mBuilding C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_severity_s.c.o[0m
+[10.862s] [ 90%] [32m[1mLinking C shared library libhelmet_msgs__rosidl_generator_py.so[0m
+[10.898s] [ 90%] Built target helmet_msgs__rosidl_generator_py
+[10.920s] [ 92%] [32mBuilding C object CMakeFiles/helmet_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_fastrtps_c.c.o[0m
+[10.991s] [ 93%] [32m[1mLinking C shared module rosidl_generator_py/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so[0m
+[11.023s] [ 93%] Built target helmet_msgs_s__rosidl_typesupport_fastrtps_c
+[11.045s] [ 95%] [32mBuilding C object CMakeFiles/helmet_msgs_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_introspection_c.c.o[0m
+[11.125s] [ 96%] [32m[1mLinking C shared module rosidl_generator_py/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so[0m
+[11.154s] [ 96%] Built target helmet_msgs_s__rosidl_typesupport_introspection_c
+[11.176s] [ 98%] [32mBuilding C object CMakeFiles/helmet_msgs_s__rosidl_typesupport_c.dir/rosidl_generator_py/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_c.c.o[0m
+[11.252s] [100%] [32m[1mLinking C shared module rosidl_generator_py/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so[0m
+[11.278s] [100%] Built target helmet_msgs_s__rosidl_typesupport_c
+[11.286s] Invoked command in '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs -- -j1 -l1
+[11.308s] Invoking command in '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs
+[11.321s] -- Install configuration: ""
+[11.321s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/ament_index/resource_index/rosidl_interfaces/helmet_msgs
+[11.322s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/PressureArray.json
+[11.322s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/Impact.json
+[11.322s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactArray.json
+[11.322s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactSeverity.json
+[11.322s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_generator_c__visibility_control.h
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_array.h
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact.h
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_severity.h
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/pressure_array.h
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__functions.h
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.c
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.h
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__description.c
+[11.323s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__functions.c
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__functions.h
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__description.c
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.h
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__functions.h
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.h
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.h
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__description.c
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__struct.h
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__struct.h
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.c
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__functions.c
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__functions.c
+[11.324s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__functions.h
+[11.325s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__struct.h
+[11.325s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__functions.c
+[11.325s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.c
+[11.325s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__struct.h
+[11.325s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.c
+[11.325s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__description.c
+[11.325s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/library_path.sh
+[11.325s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/library_path.dsv
+[11.325s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_c.so
+[11.325s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_c.so" to ""
+[11.326s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[11.326s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[11.326s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[11.326s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[11.326s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_fastrtps_c.h
+[11.328s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_fastrtps_c.h
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_fastrtps_c.h
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_fastrtps_c.h
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_c.so
+[11.329s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_c.so" to ""
+[11.329s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[11.329s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[11.329s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_introspection_c.h
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.c
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_introspection_c.h
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_introspection_c.h
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.c
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_introspection_c.h
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.c
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.c
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_c.so
+[11.329s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_c.so" to ""
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_c.so
+[11.329s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_c.so" to ""
+[11.329s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[11.329s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[11.329s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/pressure_array.hpp
+[11.330s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__traits.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__traits.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__builder.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__struct.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__traits.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__builder.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__struct.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__traits.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__struct.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__builder.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__builder.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__struct.hpp
+[11.330s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_generator_cpp__visibility_control.hpp
+[11.331s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact.hpp
+[11.331s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_severity.hpp
+[11.331s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_array.hpp
+[11.331s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[11.331s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[11.331s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[11.331s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_fastrtps_cpp.hpp
+[11.331s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/dds_fastrtps
+[11.331s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_fastrtps_cpp.hpp
+[11.331s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_fastrtps_cpp.hpp
+[11.331s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_fastrtps_cpp.hpp
+[11.331s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[11.331s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_cpp.so
+[11.331s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_cpp.so" to ""
+[11.332s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[11.332s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[11.332s] -- Up-to-date: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[11.332s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_introspection_cpp.hpp
+[11.332s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_introspection_cpp.hpp
+[11.332s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_introspection_cpp.hpp
+[11.332s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.cpp
+[11.332s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.cpp
+[11.332s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_introspection_cpp.hpp
+[11.332s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.cpp
+[11.332s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.cpp
+[11.332s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_cpp.so
+[11.332s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_cpp.so" to ""
+[11.333s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_cpp.so
+[11.333s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_cpp.so" to ""
+[11.333s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/pythonpath.sh
+[11.333s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/pythonpath.dsv
+[11.333s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info
+[11.333s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/SOURCES.txt
+[11.333s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/top_level.txt
+[11.333s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/dependency_links.txt
+[11.333s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/PKG-INFO
+[11.333s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs
+[11.333s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/__init__.py
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_s.c
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/__init__.py
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact.py
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_pressure_array_s.c
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_array_s.c
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_array.py
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_severity_s.c
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_severity.py
+[11.334s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_pressure_array.py
+[11.335s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_c.c
+[11.335s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_fastrtps_c.c
+[11.335s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so
+[11.335s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_introspection_c.c
+[11.362s] Listing '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs'...
+[11.362s] Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/__init__.py'...
+[11.362s] Listing '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg'...
+[11.362s] Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/__init__.py'...
+[11.363s] Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact.py'...
+[11.363s] Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_array.py'...
+[11.363s] Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_severity.py'...
+[11.363s] Compiling '/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_pressure_array.py'...
+[11.366s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so
+[11.366s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so" to ""
+[11.366s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so
+[11.366s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so" to ""
+[11.366s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so
+[11.366s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so" to ""
+[11.366s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_py.so
+[11.367s] -- Set non-toolchain portion of runtime path of "/home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_py.so" to ""
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/Cargo.toml
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/src
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/src/msg
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/src/msg/rmw.rs
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/src/msg.rs
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/src/lib.rs
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/rust/build.rs
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/PressureArray.idl
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/Impact.idl
+[11.367s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactArray.idl
+[11.369s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactSeverity.idl
+[11.369s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/PressureArray.msg
+[11.369s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/Impact.msg
+[11.369s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactArray.msg
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/msg/ImpactSeverity.msg
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/ament_index/resource_index/package_run_dependencies/helmet_msgs
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/ament_index/resource_index/parent_prefix_path/helmet_msgs
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/ament_prefix_path.sh
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/ament_prefix_path.dsv
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/path.sh
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/environment/path.dsv
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/local_setup.bash
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/local_setup.sh
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/local_setup.zsh
+[11.370s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/local_setup.dsv
+[11.371s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/package.dsv
+[11.371s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/ament_index/resource_index/packages/helmet_msgs
+[11.371s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_cExport.cmake
+[11.371s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_cExport-noconfig.cmake
+[11.371s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cExport.cmake
+[11.371s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[11.371s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cExport.cmake
+[11.371s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[11.371s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cExport.cmake
+[11.372s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cExport-noconfig.cmake
+[11.372s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_cppExport.cmake
+[11.372s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cppExport.cmake
+[11.372s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[11.372s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cppExport.cmake
+[11.372s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[11.372s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cppExport.cmake
+[11.372s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cppExport-noconfig.cmake
+[11.372s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_pyExport.cmake
+[11.373s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_pyExport-noconfig.cmake
+[11.373s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake-extras.cmake
+[11.373s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_dependencies-extras.cmake
+[11.373s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_include_directories-extras.cmake
+[11.373s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_libraries-extras.cmake
+[11.373s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_targets-extras.cmake
+[11.373s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[11.373s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[11.373s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake_aggregate_target-extras.cmake
+[11.373s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgsConfig.cmake
+[11.374s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgsConfig-version.cmake
+[11.374s] -- Installing: /home/maggied/eece5554/BBH/helmet_ws/install/helmet_msgs/share/helmet_msgs/package.xml
+[11.375s] Invoked command in '/home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/maggied/eece5554/BBH/helmet_ws/build/helmet_msgs

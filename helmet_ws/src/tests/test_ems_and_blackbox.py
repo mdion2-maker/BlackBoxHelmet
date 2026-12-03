@@ -72,7 +72,7 @@ def test_blackbox_writes_atomic_verified_log(tmp_path):
     streams = {"/imu/data_raw": (["t", "linear_acceleration.x", "linear_acceleration.y", "linear_acceleration.z",
                                   "angular_velocity.x", "angular_velocity.y", "angular_velocity.z"],
                                  np.column_stack([s["t"][m], s["accel"][m], s["gyro"][m]])),
-               "/fsr/array": (["t"] + [f"force.{i}" for i in range(16)], np.column_stack([s["t"][m], s["fsr"][m]]))}
+               "/fsr/array": (["t"] + [f"force.{i}" for i in range(s["fsr"].shape[1])], np.column_stack([s["t"][m], s["fsr"][m]]))}
     out = write_crash_log(tmp_path, ev, streams, {"team": {"/impact/location": {"value": {"x": 1}}}})
     names = {p.name for p in out.iterdir()}
     assert {"summary.json", "report.md", "manifest.json", "imu_data_raw.csv", "fsr_array.csv", "plot.png"} <= names

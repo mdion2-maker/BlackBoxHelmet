@@ -68,9 +68,11 @@ def test_gyro_bias_random_walk_grows_like_sqrt_time():
 
 def test_fsr_baseline_worn_vs_unworn_and_force_conservation():
     lay = fsr_layout(FsrConfig())
-    assert len(lay["names"]) == 16
+    assert len(lay["names"]) == 10  # Maggie's Fibonacci layout
     w = fsr_weights(lay, [0, 0, 1], 25.0)
-    assert w.sum() == pytest.approx(1.0) and np.argmax(w) == 15  # crown sensor
+    assert w.sum() == pytest.approx(1.0) and np.argmax(w) == 0  # sensor 0 is the top one
+    rings = fsr_layout(FsrConfig(layout="rings"))
+    assert len(rings["names"]) == 16 and np.argmax(fsr_weights(rings, [0, 0, 1], 25.0)) == 15
     s_worn = SensorSuite(quiet_cfg(), np.random.default_rng(0)).measure(static_truth([1, 0, 0, 0]), 4)
     s_off = SensorSuite(quiet_cfg(), np.random.default_rng(0)).measure(static_truth([1, 0, 0, 0], worn=False), 4)
     assert s_worn["fsr"].sum(1).min() > 2.0 and np.all(s_off["fsr"] == 0)
@@ -84,3 +86,14 @@ def test_noise_scale_zero_is_deterministic_truth():
     cfg = quiet_cfg(noise_scale=0.0)
     a = SensorSuite(cfg, np.random.default_rng(0)).measure(static_truth([1, 0, 0, 0]), 4)["accel"]
     assert np.allclose(a, [0, 0, G])
+
+
+def test_fsr_layout_matches_maggies_impact_estimator():
+    """IDs, positions and areas must equal helmet_impact's, or /helmet/pressure is misread."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "helmet_impact"))
+    im = pytest.importorskip("helmet_impact.impact_math")
+    pts, _, areas = im.fibonacci_layout(15, [0.12, 0.12, 0.12], -20.0)
+    lay = fsr_layout(FsrConfig())
+    assert np.allclose(lay["shell_points_m"], pts) and np.allclose(lay["area_m2"], areas)

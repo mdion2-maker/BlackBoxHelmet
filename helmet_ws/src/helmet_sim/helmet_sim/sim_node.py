@@ -20,7 +20,7 @@ from sensor_msgs.msg import Imu, MagneticField
 from std_msgs.msg import String
 from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
 
-from helmet_msgs.msg import FsrArray, FsrLayout, GroundTruth, ImpactLabelArray
+from helmet_msgs.msg import FsrArray, FsrLayout, GroundTruth, ImpactLabelArray, PressureArray
 
 from impact_detection.ros_util import spin
 
@@ -45,6 +45,7 @@ class HelmetSim(Node):
         # live ground truth is decimated to keep Python subscribers real-time; bags from
         # `ros2 run helmet_sim generate` always contain full-rate truth
         gt_rate = float(p("ground_truth_rate_hz", 100.0).value)
+        self.pub_maggie = bool(p("publish_helmet_topics", True).value)  # /helmet/pressure, /helmet/imu
         overrides_s = p("overrides", "").value
         overrides = yaml.safe_load(overrides_s) if overrides_s else None
         if self.get_parameter("use_sim_time").value:
@@ -53,7 +54,8 @@ class HelmetSim(Node):
         t0 = time.time()
         self.res = simulate(self.scenario, self.seed, overrides)
         self.offset = time.time() if start_time < 0 else start_time
-        self.f = MessageFactory(self.res, self.offset)
+        fused = bool(self.declare_parameter("helmet_imu_fused", True).value)
+        self.f = MessageFactory(self.res, self.offset, helmet_imu_fused=fused)
         self.get_logger().info(
             f"scenario '{self.scenario}' seed {self.seed}: {self.f.n} samples "
             f"({self.res.scenario.get('duration_s')} s) generated in {time.time() - t0:.2f} s; "
@@ -69,6 +71,9 @@ class HelmetSim(Node):
         self.p_hg = self.create_publisher(Imu, "/imu/high_g", sensor_qos)
         self.p_mag = self.create_publisher(MagneticField, "/imu/mag", sensor_qos)
         self.p_fsr = self.create_publisher(FsrArray, "/fsr/array", sensor_qos)
+        if self.pub_maggie:
+            self.p_kpa = self.create_publisher(PressureArray, "/helmet/pressure", sensor_qos)
+            self.p_himu = self.create_publisher(Imu, "/helmet/imu", sensor_qos)
         self.p_layout = self.create_publisher(FsrLayout, "/fsr/layout", latched)
         self.p_labels = self.create_publisher(ImpactLabelArray, "/sim/labels", latched)
         self.p_scn = self.create_publisher(String, "/sim/scenario", latched)
@@ -104,6 +109,8 @@ class HelmetSim(Node):
         self.q_imu = [ser(f.imu(k)) for k in range(n)]
         self.q_hg = [ser(f.high_g(k)) for k in range(n)] if "high_g" in s else None
         self.q_fsr = [ser(f.fsr(k)) for k in range(n)] if "fsr" in s else None
+        self.q_kpa = [ser(f.pressure(k)) for k in range(n)] if (self.pub_maggie and "fsr" in s) else None
+        self.q_himu = [ser(f.helmet_imu(k)) for k in range(n)] if self.pub_maggie else None
         # sample index at/after which each mag message is due
         self.mag_at = {}
         for j, tm in enumerate(f.mag_t):
@@ -126,6 +133,10 @@ class HelmetSim(Node):
                 self.p_hg.publish(self.q_hg[k])
             if self.q_fsr is not None:
                 self.p_fsr.publish(self.q_fsr[k])
+            if self.q_himu is not None:
+                self.p_himu.publish(self.q_himu[k])
+            if self.q_kpa is not None:  # after the IMU sample, so Maggie's IMU buffer is current
+                self.p_kpa.publish(self.q_kpa[k])
             for b in self.mag_at.get(k, ()):
                 self.p_mag.publish(b)
             g = self.q_gt.get(k)

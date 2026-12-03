@@ -8,7 +8,7 @@ from geometry_msgs.msg import Point, PoseStamped, TransformStamped
 from sensor_msgs.msg import Imu, MagneticField
 from std_msgs.msg import String
 
-from helmet_msgs.msg import FsrArray, FsrLayout, GroundTruth, ImpactLabel, ImpactLabelArray
+from helmet_msgs.msg import FsrArray, FsrLayout, GroundTruth, ImpactLabel, ImpactLabelArray, PressureArray
 from impact_detection.ros_util import sec_to_stamp, to_json
 
 # Topic name -> ROS type string, the Level-1 interface.
@@ -22,6 +22,9 @@ TOPICS = {
     "/ground_truth/pose": "geometry_msgs/msg/PoseStamped",
     "/sim/labels": "helmet_msgs/msg/ImpactLabelArray",
     "/sim/scenario": "std_msgs/msg/String",
+    # Maggie's impact_estimator inputs (helmet_impact)
+    "/helmet/pressure": "helmet_msgs/msg/PressureArray",
+    "/helmet/imu": "sensor_msgs/msg/Imu",
 }
 LATCHED = {"/fsr/layout", "/sim/labels", "/sim/scenario"}
 
@@ -31,7 +34,8 @@ def _imu_cov(var):
 
 
 class MessageFactory:
-    def __init__(self, res, t_offset: float, world_frame="world", head_frame="head", imu_frame="helmet_imu"):
+    def __init__(self, res, t_offset: float, world_frame="world", head_frame="head", imu_frame="helmet_imu",
+                 helmet_imu_fused: bool = True):
         self.res = res
         self.off = float(t_offset)
         self.world_frame, self.head_frame, self.imu_frame = world_frame, head_frame, imu_frame
@@ -51,6 +55,17 @@ class MessageFactory:
         self._gyr = s["gyro"].tolist()
         self._hg = s["high_g"].tolist() if "high_g" in s else None
         self._fsr = s["fsr"].astype(np.float32) if "fsr" in s else None
+        # pressure (kPa) = force on a sensor / shell area it stands for (Maggie's convention)
+        self._kpa = (s["fsr"] / s["layout"]["area_m2"][None, :] / 1000.0).astype(np.float32) if "fsr" in s else None
+        self._q = res.truth_out["q"].tolist()
+        # /helmet/imu accel: low-g, but samples where the low-g part clips (>= 98 % of range) are
+        # replaced by the high-g reading -- what a dual-range IMU (e.g. ST LSM6DSV320X) does
+        self._acc_helmet = self._acc
+        if helmet_imu_fused and "high_g" in s:
+            rng = cfg.accel.range_g * G * 0.98
+            clip = np.any(np.abs(s["accel"]) >= rng, axis=1)
+            fused = np.where(clip[:, None], s["high_g"], s["accel"])
+            self._acc_helmet = fused.tolist()
         self.mag_t = s.get("mag_t", np.zeros(0))
 
     def stamp(self, t_rel):
@@ -81,6 +96,26 @@ class MessageFactory:
         la = m.linear_acceleration
         la.x, la.y, la.z = a
         m.linear_acceleration_covariance = self._hg_cov
+        return m
+
+    def pressure(self, k) -> PressureArray:
+        m = PressureArray()
+        m.header.stamp = self.stamp(self.t[k])
+        m.header.frame_id = "helmet_link"
+        m.pressure_kpa = self._kpa[k]
+        return m
+
+    def helmet_imu(self, k) -> Imu:
+        """/imu/data_raw plus orientation, for Maggie's node (helmet_link frame). Orientation is
+        GROUND TRUTH until Mack's EKF provides it."""
+        m = self.imu(k)
+        m.header.frame_id = "helmet_link"
+        la = m.linear_acceleration
+        la.x, la.y, la.z = self._acc_helmet[k]
+        w, x, y, z = self._q[k]
+        o = m.orientation
+        o.x, o.y, o.z, o.w = x, y, z, w
+        m.orientation_covariance[0] = 0.0
         return m
 
     def mag(self, j) -> MagneticField:

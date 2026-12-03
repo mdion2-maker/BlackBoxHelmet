@@ -74,11 +74,18 @@ class MagConfig:
 
 @dataclass
 class FsrConfig:
-    # rings of sensors on the shell: [elevation_deg, count, azimuth_offset_deg]
+    # "fibonacci": Maggie's layout (helmet_impact/config/sensor_layout.yaml) -- same algorithm,
+    #   sensor IDs, order and per-sensor areas, so /helmet/pressure feeds her node directly.
+    #   Keep lattice_n / min_elevation_deg / shell_semi_axes_m in sync with her yaml.
+    # "rings": rings of sensors, [elevation_deg, count, azimuth_offset_deg] each.
+    layout: str = "fibonacci"
+    lattice_n: int = 15
+    min_elevation_deg: float = -20.0
+    shell_semi_axes_m: list = field(default_factory=lambda: [0.12, 0.12, 0.12])
     rings: list = field(default_factory=lambda: [[10.0, 8, 0.0], [40.0, 5, 36.0], [70.0, 2, 90.0], [90.0, 1, 0.0]])
-    shell_radius_m: float = 0.13
+    shell_radius_m: float = 0.12
     spread_sigma_deg: float = 25.0
-    max_force_n: float = 4000.0
+    max_force_n: float = 50000.0     # per sensor; effectively unclipped (set lower to study saturation)
     noise_rel: float = 0.03
     noise_n: float = 0.05
     baseline_n: list = field(default_factory=lambda: [0.2, 1.5])  # per-sensor U(lo, hi) when worn
@@ -111,7 +118,39 @@ class SensorConfig:
         )
 
 
+def fibonacci_layout(n_lattice: int, semi_axes, min_elevation_deg: float):
+    """Same as helmet_impact.impact_math.fibonacci_layout (Gonzalez 2010 lattice stretched onto
+    an ellipsoid shell, points below the rim cut, numbered top down). Returns shell points (m)
+    and the shell area each sensor stands for (m^2, Nanson's formula)."""
+    if n_lattice % 2 == 0:
+        raise ValueError("Fibonacci lattice needs an odd number of points (2n + 1)")
+    a, b, c = (float(v) for v in semi_axes)
+    n = (n_lattice - 1) // 2
+    phi = (1 + math.sqrt(5)) / 2
+    pts, areas = [], []
+    for i in range(n, -n - 1, -1):
+        lat = math.asin(2 * i / n_lattice)
+        lon = 2 * math.pi * i / phi
+        ux, uy, uz = math.cos(lat) * math.cos(lon), math.cos(lat) * math.sin(lon), math.sin(lat)
+        x, y, z = a * ux, b * uy, c * uz
+        if math.degrees(math.atan2(z, math.hypot(x, y))) < min_elevation_deg:
+            continue
+        stretch = a * b * c * math.sqrt((ux / a) ** 2 + (uy / b) ** 2 + (uz / c) ** 2)
+        pts.append([x, y, z])
+        areas.append(4 * math.pi / n_lattice * stretch)
+    return np.array(pts), np.array(areas)
+
+
 def fsr_layout(cfg: FsrConfig) -> dict:
+    if cfg.layout == "fibonacci":
+        pts, areas = fibonacci_layout(cfg.lattice_n, cfg.shell_semi_axes_m, cfg.min_elevation_deg)
+        pos = pts / np.linalg.norm(pts, axis=1, keepdims=True)
+        az = np.degrees(np.arctan2(pos[:, 1], pos[:, 0]))
+        el = np.degrees(np.arcsin(np.clip(pos[:, 2], -1, 1)))
+        names = [f"fsr_{i:02d}_az{a:+04.0f}_el{e:+03.0f}" for i, (a, e) in enumerate(zip(az, el))]
+        return dict(names=names, azimuth_deg=az, elevation_deg=el, position=pos, shell_points_m=pts,
+                    area_m2=areas, shell_radius_m=float(np.mean(cfg.shell_semi_axes_m)),
+                    spread_sigma_deg=cfg.spread_sigma_deg)
     az, el = [], []
     for ring in cfg.rings:
         e, cnt, off = float(ring[0]), int(ring[1]), float(ring[2]) if len(ring) > 2 else 0.0
@@ -121,8 +160,12 @@ def fsr_layout(cfg: FsrConfig) -> dict:
             el.append(e if cnt > 1 or e < 89.9 else 90.0)
     pos = np.array([unit_from_az_el(a, e) for a, e in zip(az, el)])
     names = [f"fsr_{i:02d}_az{a:+04.0f}_el{e:02.0f}" for i, (a, e) in enumerate(zip(az, el))]
+    r = cfg.shell_radius_m
+    # equal share of the covered cap (from the lowest ring's elevation up to the crown)
+    cap = 2 * math.pi * r * r * (1 - math.sin(math.radians(min(el) - 15.0)))
     return dict(names=names, azimuth_deg=np.array(az), elevation_deg=np.array(el), position=pos,
-                shell_radius_m=cfg.shell_radius_m, spread_sigma_deg=cfg.spread_sigma_deg)
+                shell_points_m=pos * r, area_m2=np.full(len(az), cap / len(az)),
+                shell_radius_m=r, spread_sigma_deg=cfg.spread_sigma_deg)
 
 
 def fsr_weights(layout: dict, location, sigma_deg: float) -> np.ndarray:

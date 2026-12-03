@@ -7,45 +7,47 @@
 
 ---
 
-## Open questions
+## Decided / answered
 
-### Adhi: Maggie needs to know...
+- **Everyone uses ROS 2.** Each part is its own node, and data is passed between them on topics.
+- **Sample rate:** 1000 samples per second for everyone.
+- **Pressure sensors:** Maggie's Fibonacci lattice, N = 15, bottom edge at -20° → **10 sensors**. Sensor IDs are numbered 0–9 from the top down. Maggie's node prints every sensor's position when it starts.
+- **Pressure readings:** read 0 when nobody is wearing the helmet (gauge, not absolute). They read a little when it is worn and the most near a hit.
+- **Accelerometer:** includes gravity.
+- **IMU errors in the sim:** noise, bias and gyro drift. The normal IMU cuts off at 16 g, and a separate high-g sensor reads up to 200 g.
+- **True values:** the sim publishes the true motion and hit labels so everyone can check their results.
+- **Data export:** rosbags, plus a script that turns them into CSV for MATLAB/Python.
+- **Scenarios:** sitting still, walking/riding, light hit, hard hit, hits from different sides, several hits close together, a full motorcycle crash, and a helmet dropped while nobody is wearing it.
+- **Drop tests:** no physical drops anymore. The sim's drop scenario replaces the drop-speed comparison in the proposal.
 
-**Must answer first**
-1. Is the pressure gauge or absolute?
-2. Can you fill in the orientation in the IMU message? (Send `0, 0, 0, 1` if you're not simulating it.)
+---
 
-**Connecting MATLAB to ROS 2**
+## Team: needs to be agreed
 
-3. How are you connecting MATLAB to ROS 2, and which version and domain ID?
-4. Can you build my `PressureArray` message in MATLAB?
-5. What topic names are you publishing on?
-6. Do both topics use the same clock for their timestamps?
-7. How fast are the pressure and IMU readings?
-8. Can you send me a rosbag of a few hits?
+1. **Topic names:** what each data channel is called.
+2. **Units:** m/s² or g? (Maggie's node expects m/s², rad/s and kPa.)
+3. **Axes:** is x forward, y left, z up, with the origin at the head's centre of gravity?
+4. **World frame:** is it z-up, and is it called `world`?
+5. **Who calculates severity?** Adhi's detector and Maggie's `ImpactSeverity` both calculate peak g, HIC, GSI and BrIC. Keep one, or keep both as a cross-check?
+6. **"Severe" limit:** HIC 700 (Adhi) or 1000 (Maggie)?
+7. **Orientation and gravity:** should Maggie use Mack's filtered orientation and gravity-free acceleration instead of the raw IMU?
+8. **Hard hits over 16 g:** what is the high-g sensor's topic, and who reads it?
+9. **Shared messages:** who owns the shared message package (`helmet_msgs`)? Which messages does the crash report need, for example Maggie's `ImpactArray`?
+10. **Clock:** are timestamps sim time (`use_sim_time`) or wall-clock time?
+11. **ROS 2 version and domain ID.**
+12. **Head and helmet model:** which head everyone uses (mass, inertia, size), and whether the helmet's mass and inertia are modelled. Maggie and Mike both need these.
+13. **Helmet shape:** shell size (front-back, side, up), where the shell centre sits relative to the head centre, and where the bottom edge is.
+14. **Repo:** put every package in `helmet_ws/src`, and don't commit `build/`, `install/` or `log/`.
 
-**Helmet and sensors**
+---
 
-9. What size is the helmet shell (front-back, side, up)?
-10. Where is the shell centre compared to the head centre?
-11. Where is the helmet's bottom edge?
-12. Is each sensor a single point or a patch, and how big is the patch?
-13. How noisy are the pressure readings?
+## Adhi: Maggie needs to know...
 
-**IMU**
-
-14. Where is the IMU on the head?
-15. Do the IMU axes match mine (x forward, y left, z up)?
-16. Are the units m/s² and rad/s?
-17. Is the world frame z-up, and is it called `world`?
-18. Does the IMU have noise?
-
-**Head model**
-
-19. What head model are you using (mass, inertia, size)?
-20. Do you model the helmet's mass and inertia?
-
-**Testing**
-
-21. What hits will you test (location, speed, angle, two at once)?
-22. Can you export the true contact point, force and head motion so I can check my results?
+1. **What do the pressure sensors read when someone is wearing the helmet (kPa)?** It needs to stay below Maggie's 20 kPa contact threshold.
+2. **Can you fill in the orientation in the IMU message?** (Send `0, 0, 0, 1` if you're not simulating it.)
+3. Will you publish pressure as Maggie's `helmet_msgs/PressureArray` message, with 10 values in sensor-ID order?
+4. Is each pressure sensor a single point or a patch, and how big is the patch?
+5. How noisy are the pressure readings?
+6. Where is the IMU on the head?
+7. Do the true values include the contact point and force for each hit, so Maggie can check her location and force results?
+8. In the "several hits close together" scenario, how far apart are the hits in time and in distance?

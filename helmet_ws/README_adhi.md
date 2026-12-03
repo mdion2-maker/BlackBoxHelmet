@@ -50,6 +50,24 @@ ros2 service call /alert/cancel std_srvs/srv/Trigger     # the rider's "I'm OK" 
 
 Crash logs land in `~/helmet_logs/crash_<id>_<time>_<severity>/`.
 
+**Demo (RViz, half speed):** shows the helmet coloured by status, FSRs glowing with pressure,
+my detector's impact arrow (red), Maggie's pressure-array estimate (blue), the head's path,
+and the EMS countdown.
+
+```bash
+ros2 launch impact_detection demo.launch.py                       # motorcycle crash -> EMS dispatch
+ros2 launch impact_detection demo.launch.py scenario:=helmet_drop  # dropped helmet -> rejected (grey)
+ros2 service call /alert/cancel std_srvs/srv/Trigger              # cancel during the countdown
+```
+
+![demo](results_adhi/demo_rviz.png)
+
+Every crash log's `report.md` now also has a **pressure-array impact estimate** section. For
+each hit it lines up Maggie's `/helmet/impacts` and `/helmet/severity` against the detector:
+her location, force and peak pressure; angle to the IMU-based and the true contact point; her
+HIC and severity class; and whether her severity agrees with mine. Her raw impact rows and
+severity stream are saved as `helmet_impacts.csv` and `helmet_severity.csv`.
+
 **Only the detection stack** (against a bag, the teammates' sim, or hardware):
 
 ```bash

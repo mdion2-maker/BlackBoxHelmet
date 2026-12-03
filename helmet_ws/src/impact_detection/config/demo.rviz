@@ -1,0 +1,46 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Ground
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 40
+      Reference Frame: world
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Marker Scale: 0.3
+      Show Names: false
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Helmet demo
+      Enabled: true
+      Topic:
+        Value: /demo/markers
+        Depth: 5
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+  Enabled: true
+  Global Options:
+    Background Color: 30; 30; 36
+    Fixed Frame: world
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Follow head
+      Target Frame: head
+      Distance: 1.2
+      Focal Point: {X: 0, Y: 0, Z: 0}
+      Pitch: 0.45
+      Yaw: 0.8
+      Near Clip Distance: 0.01
+Window Geometry:
+  Width: 1280
+  Height: 800

@@ -18,13 +18,14 @@ from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from rosidl_runtime_py.utilities import get_message
 from std_msgs.msg import String
 
-from .blackbox import write_crash_log
+from .blackbox import summarize_impact_estimator, write_crash_log
 from .ros_util import msg_time, msg_to_dict, rows_from_messages, spin
 
 DEFAULT_TOPICS = [
     "/imu/data_raw", "/imu/high_g", "/imu/mag", "/fsr/array",
     "/ekf/orientation", "/ekf/linear_accel",
     "/impact/location", "/impact/force", "/head_motion/metrics",
+    "/helmet/impacts", "/helmet/severity",   # Maggie's helmet_impact estimator
 ]  # add "/ground_truth/state" to also keep truth in each crash log (simulation only)
 TEAM_TOPICS = ["/ekf/orientation", "/ekf/linear_accel", "/impact/location", "/impact/force",
                "/head_motion/metrics"]
@@ -110,10 +111,26 @@ class BlackBoxLogger(Node):
             except Exception as exc:  # never let one bad event kill the black box
                 self.get_logger().error(f"failed to write event {ev.get('event_id')}: {exc!r}")
 
+    def _estimator_summary(self, ev, labels):
+        imp, sev = self.buf.get("/helmet/impacts"), self.buf.get("/helmet/severity")
+        if not imp and not sev:
+            return None
+        lo = ev["t_onset"] - 0.05
+        hi = max(h["t_end"] for h in ev["hits"]) + 0.3
+        try:
+            impacts = [(t, _impacts_of(m)) for t, m in (imp or []) if lo <= t <= hi and len(m.impacts)]
+            severities = [(t, _severity_of(m)) for t, m in (sev or []) if lo <= t <= hi]
+        except AttributeError as exc:  # message layout changed: keep the raw CSVs, skip the summary
+            self.get_logger().warn(f"cannot read helmet_impact messages ({exc}); summary skipped")
+            return None
+        return summarize_impact_estimator(ev, impacts, severities, labels)
+
     def _write(self, ev):
         t0, t1 = ev["window_start"], ev["window_end"]
         streams = {}
         for topic, d in self.buf.items():
+            if topic == "/helmet/impacts":  # handled below (impact rows only)
+                continue
             items = [(t, msg) for t, msg in d if t0 <= t <= t1]
             if items:
                 streams[topic] = rows_from_messages(items)
@@ -141,16 +158,41 @@ class BlackBoxLogger(Node):
             if na > 0 and nb > 0:
                 c = max(-1.0, min(1.0, sum(x * y for x, y in zip(a, b)) / (na * nb)))
                 ctx["imu_vs_fsr_location_deg"] = math.degrees(math.acos(c))
+        labels = (self.sim_info.get("labels") or {}).get("labels", []) if self.sim_info else []
+        est = self._estimator_summary(ev, labels)
+        if est:
+            ctx["impact_estimator"] = est
         if self.sim_info:
-            labels = (self.sim_info.get("labels") or {}).get("labels", [])
             ctx["simulation"] = {
                 "scenario": (self.sim_info.get("scenario") or {}).get("scenario", {}).get("name"),
                 "seed": (self.sim_info.get("scenario") or {}).get("scenario", {}).get("seed"),
                 "labels_in_window": [L for L in labels if t0 <= L.get("t_onset_abs", -1) <= t1],
             }
+        # Maggie's per-sample arrays are mostly empty: keep the rows with an impact only
+        if "/helmet/impacts" in self.buf:
+            items = [(t, m) for t, m in self.buf["/helmet/impacts"] if t0 <= t <= t1 and len(m.impacts)]
+            if items:
+                streams["/helmet/impacts"] = rows_from_messages(items)
+            else:
+                streams.pop("/helmet/impacts", None)
         path = write_crash_log(self.out_dir, ev, streams, ctx, self.make_plot, self.max_events)
         self.p_saved.publish(String(data=str(path)))
         self.get_logger().info(f"crash log written: {path} ({sum(len(r) for _, r in streams.values())} samples)")
+
+
+def _impacts_of(msg) -> list:
+    out = []
+    for i in getattr(msg, "impacts", []):
+        p = i.location
+        out.append(dict(location=[p.x, p.y, p.z], magnitude_n=float(i.magnitude_n),
+                        normal_n=float(i.normal_n), tangential_n=float(i.tangential_n),
+                        peak_pressure_kpa=float(i.peak_pressure_kpa), n_sensors=len(i.sensor_ids)))
+    return out
+
+
+def _severity_of(msg) -> dict:
+    return {k: float(getattr(msg, k, 0.0)) for k in
+            ("peak_linear_g", "hic15", "severity_index", "bric", "icp_coup_kpa", "severity_class")}
 
 
 def main(args=None):

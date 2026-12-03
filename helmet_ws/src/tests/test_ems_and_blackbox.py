@@ -82,3 +82,27 @@ def test_blackbox_writes_atomic_verified_log(tmp_path):
     assert not any(p.name.startswith(".tmp") for p in tmp_path.iterdir())
     (out / "imu_data_raw.csv").write_text("tampered")
     assert verify_crash_log(out)["imu_data_raw.csv"] is False
+
+
+def test_estimator_summary_lines_up_hits_and_compares():
+    from impact_detection.blackbox import ems_report, summarize_impact_estimator
+    ev = dict(event_id=1, severity_label="severe", hits=[
+        dict(t_onset=10.0, t_end=10.01, peak_linear_accel_g=150.0, hic15=900.0, direction=[-1, 0, 0]),
+        dict(t_onset=11.0, t_end=11.01, peak_linear_accel_g=30.0, hic15=20.0, direction=[0, 0, -1])])
+    imp = lambda loc, f: dict(location=loc, magnitude_n=f, normal_n=f, tangential_n=0.0,
+                              peak_pressure_kpa=200.0, n_sensors=3)
+    impacts = [(10.002, [imp([0.12, 0, 0], 3000.0)]), (10.004, [imp([0.12, 0.01, 0], 5000.0)])]
+    sev = lambda c, h: dict(peak_linear_g=100.0, hic15=h, severity_index=0.0, bric=0.3, icp_coup_kpa=50.0,
+                            severity_class=c)
+    severities = [(10.003, sev(2, 300.0)), (10.05, sev(3, 1100.0)), (11.02, sev(1, 15.0))]
+    labels = [dict(t_onset_abs=10.0, contact=True, location=[1.0, 0, 0], contact_force_n=6000.0)]
+    s = summarize_impact_estimator(ev, impacts, severities, labels)
+    h1, h2 = s["hits"]
+    assert h1["seen_by_estimator"] and h1["force_n"] == 5000.0 and h1["n_sensors"] == 3
+    assert h1["vs_imu_location_deg"] < 6 and h1["vs_true_location_deg"] < 6 and h1["true_force_n"] == 6000.0
+    assert h1["estimator_class"] == "severe" and h1["estimator_hic15"] == 1100.0
+    assert not h2["seen_by_estimator"] and h2["estimator_class"] == "minor"
+    assert s["estimator_severity"] == "severe" and s["severity_agrees"] is True and s["hits_seen"] == 1
+    ev.update(peak_linear_accel_g=150.0, rejected=False)
+    md = ems_report(ev, {"impact_estimator": s})
+    assert "Maggie" in md and "not seen" in md

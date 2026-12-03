@@ -358,32 +358,40 @@ def hic(times_s, accel_g, max_window_s=0.015):
 
     # running area under the curve from the start up to each sample
     # (trapezoids: average height x width)
-    running_area = np.zeros(len(t))
-    for k in range(1, len(t)):
-        running_area[k] = running_area[k - 1] + (a[k] + a[k - 1]) / 2 * (t[k] - t[k - 1])
+    running_area = np.concatenate(([0.0], np.cumsum((a[1:] + a[:-1]) / 2 * np.diff(t))))
 
-    best = 0.0
-    for i in range(len(t) - 1):
-        for j in range(i + 1, len(t)):
-            width = t[j] - t[i]
-            if width > max_window_s + 1e-12:
-                break
-            average = (running_area[j] - running_area[i]) / width
-            if average > 0:
-                best = max(best, width * average ** 2.5)
-    return best
+    # Try every window. Instead of a loop over every start and end sample (too slow
+    # at 1000 readings per second), build a table with one row per start sample and
+    # one column per window length (in samples), and check the whole table at once
+    # with numpy. Same answer, many times faster.
+    longest = int(np.max(np.searchsorted(t, t + max_window_s + 1e-12, side='right')
+                         - 1 - np.arange(len(t))))
+    if longest < 1:
+        return 0.0
+    start = np.arange(len(t))[:, None]                   # rows: start sample
+    end = start + np.arange(1, longest + 1)[None, :]     # columns: end sample
+    inside = end < len(t)
+    end = np.minimum(end, len(t) - 1)
+    width = t[end] - t[start]
+    ok = inside & (width > 0) & (width <= max_window_s + 1e-12)
+    if not np.any(ok):
+        return 0.0
+    average = (running_area[end] - running_area[start])[ok] / width[ok]
+    positive = average > 0
+    if not np.any(positive):
+        return 0.0
+    return float(np.max(width[ok][positive] * average[positive] ** 2.5))
 
 
 def severity_index(times_s, accel_g):
     # Gadd Severity Index (formula as given by Greenwald et al. 2008):
     #   SI = area under the curve of accel^2.5   (accel in g, time in s)
     # Unlike HIC there is no window: the whole hit counts.
-    si = 0.0
-    for k in range(1, len(times_s)):
-        a_now = max(accel_g[k], 0.0) ** 2.5
-        a_before = max(accel_g[k - 1], 0.0) ** 2.5
-        si = si + (a_now + a_before) / 2 * (times_s[k] - times_s[k - 1])
-    return si
+    t = np.array(times_s, dtype=float)
+    if len(t) < 2:
+        return 0.0
+    a25 = np.maximum(np.array(accel_g, dtype=float), 0.0) ** 2.5
+    return float(np.sum((a25[1:] + a25[:-1]) / 2 * np.diff(t)))   # trapezoids
 
 
 def icp_coup_kpa(accel_helmet_mps2, head_semi_axes_m, brain_density=1034.0,
@@ -446,15 +454,16 @@ def bric(peak_omega_rad_s, critical_omega_rad_s=(66.25, 56.45, 42.87)):
 def peak_rot_accel(times_s, omegas_rad_s):
     # Biggest angular acceleration (rad/s^2): change in spin speed / time between
     # gyro readings. Greenwald et al. (2008) use it in their concussion score.
-    best = 0.0
-    for k in range(1, len(times_s)):
-        dt = times_s[k] - times_s[k - 1]
-        if dt <= 0:
-            continue
-        change = np.array(omegas_rad_s[k]) - np.array(omegas_rad_s[k - 1])
-        alpha = np.linalg.norm(change) / dt
-        best = max(best, alpha)
-    return best
+    t = np.array(times_s, dtype=float)
+    w = np.array(omegas_rad_s, dtype=float)
+    if len(t) < 2:
+        return 0.0
+    dt = np.diff(t)
+    change = np.linalg.norm(np.diff(w, axis=0), axis=1)   # size of each change in spin
+    ok = dt > 0
+    if not np.any(ok):
+        return 0.0
+    return float(np.max(change[ok] / dt[ok]))
 
 
 def severity_class(metrics, thresholds):

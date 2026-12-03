@@ -16,9 +16,10 @@ from geometry_msgs.msg import Point, TransformStamped, Vector3
 from helmet_msgs.msg import Impact, ImpactArray, ImpactSeverity, PressureArray
 import numpy as np
 import rclpy
+import rclpy.executors
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import Imu
 from tf2_ros import TransformBroadcaster
 
@@ -159,10 +160,13 @@ class ImpactEstimator(Node):
         # ---------------- publishers and subscribers ----------------
         self.impact_pub = self.create_publisher(ImpactArray, 'helmet/impacts', 10)
         self.severity_pub = self.create_publisher(ImpactSeverity, 'helmet/severity', 10)
+        # Reliable with a deep queue: at 1 kHz per topic, best-effort with depth 5 dropped
+        # IMU samples, which made HIC read low (found in Adhi's live test). Matches the
+        # simulator's publishers (reliable, depth 5000).
+        sensor_qos = QoSProfile(depth=5000, reliability=ReliabilityPolicy.RELIABLE)
         self.create_subscription(PressureArray, 'helmet/pressure', self.pressure_callback,
-                                 qos_profile_sensor_data)
-        self.create_subscription(Imu, 'helmet/imu', self.imu_callback,
-                                 qos_profile_sensor_data)
+                                 sensor_qos)
+        self.create_subscription(Imu, 'helmet/imu', self.imu_callback, sensor_qos)
         self.tf_broadcaster = TransformBroadcaster(self)
 
     def imu_callback(self, msg):
@@ -319,11 +323,21 @@ class ImpactEstimator(Node):
 def main(args=None):
     rclpy.init(args=args)
     impact_node = ImpactEstimator()
+    # EventsExecutor has much less overhead per callback than the default executor, which
+    # is what keeps up with 1 kHz pressure + 1 kHz IMU in Python. Fall back if unavailable.
     try:
-        rclpy.spin(impact_node)
+        from rclpy.experimental import EventsExecutor
+        executor = EventsExecutor()
+    except ImportError:
+        impact_node.get_logger().warn('EventsExecutor unavailable; using the default executor')
+        executor = rclpy.executors.SingleThreadedExecutor()
+    executor.add_node(impact_node)
+    try:
+        executor.spin()
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
+        executor.remove_node(impact_node)
         impact_node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()

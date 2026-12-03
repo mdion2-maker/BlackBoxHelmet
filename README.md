@@ -7,35 +7,64 @@
 
 ---
 
-## Team: needs to be agreed
+## Decided
 
-1. **Topic names:** what each data channel is called.
-2. **Units:** m/s² or g? (Maggie's node expects m/s², rad/s and kPa.)
-3. **Axes:** is x forward, y left, z up, with the origin at the head's centre of gravity?
-4. **World frame:** is it z-up, and is it called `world`?
-5. **Who calculates severity?** Adhi's detector and Maggie's `ImpactSeverity` both calculate peak g, HIC, GSI and BrIC. Keep one, or keep both as a cross-check?
-6. **"Severe" limit:** HIC 700 (Adhi) or 1000 (Maggie)?
-7. **Orientation and gravity:** should Maggie use Mack's filtered orientation and gravity-free acceleration instead of the raw IMU?
-8. **Hard hits over 16 g:** what is the high-g sensor's topic, and who reads it?
-9. **Shared messages:** who owns the shared message package (`helmet_msgs`)? Which messages does the crash report need, for example Maggie's `ImpactArray`?
-10. **Clock:** are timestamps sim time (`use_sim_time`) or wall-clock time?
-11. **ROS 2 version and domain ID.**
-12. **Head and helmet model:** which head everyone uses (mass, inertia, size), and whether the helmet's mass and inertia are modelled. Maggie and Mike both need these.
-13. **Helmet shape:** shell size (front-back, side, up), where the shell centre sits relative to the head centre, and where the bottom edge is.
-14. **Repo:** put every package in `helmet_ws/src`, and don't commit `build/`, `install/` or `log/`.
+Proposed by Adhi in `helmet_ws/docs/INTERFACES.md`. Shout if you disagree.
+
+- **ROS 2 Jazzy.** Every part is its own node.
+- **Units:** SI on every topic (m/s², rad/s, N, kPa). The detector uses g only internally.
+- **Head frame:** x forward, y left, z up, origin at the head's centre of gravity. **World frame:** `world`, z up.
+- **Accelerometer:** includes gravity.
+- **Rate:** 1000 samples per second (IMU, high-g, pressure). The magnetometer runs at 100 Hz.
+- **Clock:** sim time (`use_sim_time:=true`). Nodes use the header timestamps, not arrival time.
+- **QoS:** reliable, deep queue (depth 5000) on the 1 kHz sensor topics.
+- **Pressure sensors:** Maggie's Fibonacci layout, 10 sensors, 0.12 m shell centred on the head, rim at −20°. A test fails if the sim and Maggie's node ever disagree.
+- **Hard hits over 16 g:** `/imu/high_g` (±200 g). `/helmet/imu` already switches to the high-g reading when the normal IMU clips.
+- **Drop tests:** no physical drops. The sim's drop scenario replaces them.
 
 ---
 
-## Adhi: Maggie needs to know...
+## Team: needs to be agreed
 
-1. **What do the pressure sensors read when someone is wearing the helmet (kPa)?** It needs to stay below Maggie's 20 kPa contact threshold.
-2. **Can you fill in the orientation in the IMU message?** (Send `0, 0, 0, 1` if you're not simulating it.)
-3. Will you publish pressure as Maggie's `helmet_msgs/PressureArray` message, with 10 values in sensor-ID order?
-4. Is each pressure sensor a single point or a patch, and how big is the patch?
-5. How noisy are the pressure readings?
-6. Where is the IMU on the head?
-7. Do the true values include the contact point and force for each hit, so Maggie can check her location and force results?
-8. In the "several hits close together" scenario, how far apart are the hits in time and in distance?
+1. **Topic types for Mack, Maggie and Michael:** confirm or change Adhi's proposals in `INTERFACES.md` (for example `/impact/location` and `/impact/force` for Maggie, `/head_motion/metrics` for Michael). Maggie currently publishes `/helmet/impacts` (`ImpactArray`).
+2. **Who calculates severity?** Adhi's detector and Maggie's `/helmet/severity` both calculate peak g, HIC, GSI and BrIC. Keep one, or keep Maggie's as a cross-check?
+3. **Severity limits:** Adhi uses severe = HIC ≥ 700 or BrIC ≥ 1.0, and moderate = HIC ≥ 235, BrIC ≥ 0.5, ≥ 82 g or ≥ 5900 rad/s². Maggie uses Greenwald 2008 limits and severe HIC = 1000. Pick one set.
+4. **Gyro filter:** Adhi filters the gyro with CFC 180 before BrIC. Maggie's gyro filter is off. Use the same one.
+5. **Orientation:** `/helmet/imu` uses the true orientation for now. Switch to Mack's `/ekf/orientation` once it's ready?
+6. **Michael's part:**
+   - Which topic and format does Michael publish (head rotation over time, jerk, body orientation at intervals)?
+   - What intervals?
+   - Does he use Mack's orientation?
+   - Who reports head rotation? Maggie and Adhi already calculate peak rotation (rad/s²) and BrIC.
+7. **Head and helmet model:** which head everyone uses (mass, inertia, size), and whether the helmet's mass and inertia are included. Maggie and Michael both need these.
+8. **ROS domain ID.**
+9. **Repo:** don't commit `build/`, `install/` or `log/`. They're still in git.
+
+---
+
+## Answered by Adhi
+
+Full answers in `helmet_ws/README_adhi.md`.
+
+1. **Pressure when worn:** about 0.1 kPa per sensor, well below the 20 kPa contact threshold. A 13 g hit reads about 27 kPa.
+2. **IMU orientation:** yes, on `/helmet/imu` (true orientation until Mack's EKF is ready).
+3. **PressureArray:** yes, on `/helmet/pressure`: 10 values in kPa, in sensor-ID order.
+4. **Point or patch:** each reading = force on that sensor's share of the shell ÷ its area. The hit force is spread as a Gaussian (σ = 25°) that adds up to the true force.
+5. **Pressure noise:** 3 % + 0.05 N per sensor.
+6. **IMU position:** at the head's centre of gravity.
+7. **True values:** contact point, direction and force for each hit are in `/sim/labels` and `labels.json`.
+8. **Repeated hits:** 2–4 hits 0.08–1.0 s apart at random places, then one more 7–8 s later.
+
+**Adhi asks Maggie:** should the pressure spread be "normalised" (adds up to the hit force, current) or "local pressure"? *Maggie's force = sum of pressure × area, so normalised (current) fits.*
+
+---
+
+## Maggie's notes
+
+- `helmet_impact` now uses reliable QoS (depth 5000), the `EventsExecutor`, and a `use_sim_time` launch argument (default true).
+- HIC, GSI and peak rotation are now calculated 80× faster, with the same results. Before, the node took about 8 ms per reading at 1000 readings per second and fell behind.
+- Live test against the sim: crash HIC 733 vs 793 true, 491 vs 503 true. Single hard hit: 120 vs 140 true.
+- The CFC 1000 accelerometer filter needs readings faster than about 4.2 kHz, so it is skipped at 1 kHz.
 
 ---
 

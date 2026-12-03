@@ -1,12 +1,13 @@
 # Parameters for impact_estimator_node.
-# The MATLAB simulation must use the same sensor IDs, positions, and order.
+# helmet_sim uses the same sensor IDs, positions, order and areas (agreed with Adhi; a test in
+# helmet_ws/src/tests/test_sensor_models.py fails if they ever differ). If you change
+# lattice_n, min_elevation_deg or shell_semi_axes_m here, change helmet_sim's FsrConfig too.
 #
 # Helmet frame (helmet_link): origin = head centre of gravity (CG), x forward, y left, z up.
 #
-# ---------------- Helmet geometry: SET THESE FROM THE SIMULATION ----------------------
-# Placeholder values below (a 0.12 m sphere centred on the head CG) until the simulation's
-# helmet is known. Everything else (sensor positions, sensor areas, clustering distance)
-# is derived from these at startup, so only this block needs to change.
+# ---------------- Helmet geometry (agreed with the simulation) -------------------------
+# A 0.12 m sphere centred on the head CG, 10 sensors. Everything else (sensor positions,
+# sensor areas, clustering distance) is derived from these at startup.
 #
 # Shell = ellipsoid with semi-axes (a, b, c) along x, y, z, centred at shell_center_m.
 # Sensor layout:
@@ -18,10 +19,9 @@
 #   3. Points with elevation (above the shell centre's horizontal plane) below
 #      min_elevation_deg are cut. Kept points are numbered 0, 1, 2, ... from the top
 #      down = sensor IDs.
-# At startup the node logs every sensor's ID and position: send that list to whoever
-# builds the simulation.
+# At startup the node logs every sensor's ID and position.
 #
-# Reference: with the placeholder 0.12 m sphere, lattice_n = 15, min_elevation_deg = -20
+# Reference: with the 0.12 m sphere, lattice_n = 15, min_elevation_deg = -20
 # -> 10 sensors (i = 7 .. -2):
 #   ID    i      x        y        z      elev    azim
 #    0    7  -0.0199   0.0382   0.1120   69.0   117.4
@@ -40,17 +40,18 @@ impact_estimator:
     helmet_frame: helmet_link
     world_frame: world
 
-    # --- Helmet geometry (from the simulation) ---
-    shell_semi_axes_m: [0.12, 0.12, 0.12]   # a (front-back), b (side), c (up); PLACEHOLDER
-    shell_center_m: [0.0, 0.0, 0.0]         # shell centre relative to head CG; PLACEHOLDER
-    imu_position_m: [0.0, 0.0, 0.0]         # IMU location relative to head CG; PLACEHOLDER
+    # --- Helmet geometry (agreed with helmet_sim) ---
+    shell_semi_axes_m: [0.12, 0.12, 0.12]   # a (front-back), b (side), c (up)
+    shell_center_m: [0.0, 0.0, 0.0]         # shell centre relative to head CG
+    imu_position_m: [0.0, 0.0, 0.0]         # IMU location relative to head CG; sim default is
+                                            # at the CG (must match helmet_sim's imu_lever_arm_m)
                                             # (accel is moved to the CG by rigid-body
                                             # kinematics: a_CG = a + alpha x r + w x (w x r),
                                             # r = IMU -> CG [Meriam & Kraige, Engineering
                                             # Mechanics: Dynamics, 3D rigid-body kinematics,
                                             # relative motion using rotating axes])
     lattice_n: 15                   # points in the full-sphere Fibonacci lattice (odd)
-    min_elevation_deg: -20.0        # shell edge; PLACEHOLDER until the helmet is known
+    min_elevation_deg: -20.0        # shell edge (rim); -20 with lattice_n 15 gives 10 sensors
 
     # --- Derived from geometry unless set > 0 ---
     sensor_area_m2: 0.0             # 0 = work out each sensor's share of the shell:
@@ -68,15 +69,17 @@ impact_estimator:
     cluster_radius_factor: 1.05     # just over the spacing so neighbours always join
 
     pressure_threshold_kpa: 20.0    # readings below this are treated as no contact
+                                    # (sim: ~0.1 kPa when worn, ~27 kPa at a 13 g hit)
     match_radius_m: 0.05            # max centroid shift between samples to keep an impact ID
 
-    imu_includes_gravity: true      # true if the simulated accelerometer includes +1 g
+    imu_includes_gravity: true      # the simulated accelerometer includes +1 g (confirmed)
     imu_buffer_s: 0.1               # IMU history for the metrics; 95% of football head impacts last
                                     # 5.5-13.7 ms [Greenwald 2008], so 0.1 s holds a whole pulse
     # SAE J211 channel frequency class (CFC) filters, applied (zero phase) to the IMU buffer
     # before any metric or torque is computed. 0 = no filtering. Skipped automatically if
     # the IMU sample rate is too low for the class.
-    accel_cfc: 1000.0               # head linear acceleration [SAE J211]
+    accel_cfc: 1000.0               # head linear acceleration [SAE J211]; needs > ~4.2 kHz, so
+                                    # it is skipped at the sim's 1 kHz
     gyro_cfc: 0.0                   # angular velocity: TODO set the class from the SAE J211
                                     # table; 0 (off) until then
     hic_window_s: 0.015             # HIC15 [Greenwald 2008: HIC15 chosen because 95% of impacts

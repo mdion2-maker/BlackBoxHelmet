@@ -10,6 +10,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(builtin_interfaces REQUIRED)
 
 # Generate C++/Python code for the custom messages in msg/
 rosidl_generate_interfaces(${PROJECT_NAME}
@@ -17,7 +18,15 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Impact.msg"
   "msg/ImpactArray.msg"
   "msg/ImpactSeverity.msg"
-  DEPENDENCIES std_msgs geometry_msgs
+  # Adhi: simulator, detector, black box, EMS
+  "msg/FsrArray.msg"
+  "msg/FsrLayout.msg"
+  "msg/GroundTruth.msg"
+  "msg/ImpactLabel.msg"
+  "msg/ImpactLabelArray.msg"
+  "msg/ImpactEvent.msg"
+  "msg/EmsAlert.msg"
+  DEPENDENCIES std_msgs geometry_msgs builtin_interfaces
 )
 
 ament_export_dependencies(rosidl_default_runtime)

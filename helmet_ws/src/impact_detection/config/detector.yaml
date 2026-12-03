@@ -1,0 +1,41 @@
+# Parameters for impact_detector (every DetectorConfig field is settable here).
+impact_detector:
+  ros__parameters:
+    sample_rate_hz: 1000.0
+    pre_s: 2.0
+    post_s: 2.0
+    max_event_s: 10.0
+    floor_g: 10.0            # absolute trigger floor
+    k_sigma: 6.0             # dynamic part: mean + k*std of |a - g| over the baseline window
+    baseline_window_s: 1.0
+    baseline_guard_s: 0.05
+    lowg_range_g: 16.0
+    highg_range_g: 200.0
+    gyro_range_rad_s: 69.8   # 4000 dps
+    imu_lever_arm_m: [0.0, 0.0, 0.0]
+    min_pulse_ms: 3.0
+    max_pulse_ms: 60.0
+    freefall_g: 0.35
+    freefall_min_s: 0.10
+    worn_min_force_n: 1.0
+    reject_unworn: true
+    reject_freefall_if_worn_unknown: true
+    reject_freefall_if_worn: false
+    freefall_unknown_max_pulse_ms: 5.0
+    severity.hic_severe: 700.0
+    severity.bric_severe: 1.0
+    severity.hic_moderate: 235.0
+    severity.bric_moderate: 0.5
+    severity.peak_g_moderate: 82.0
+    severity.peak_alpha_moderate: 5900.0
+black_box_logger:
+  ros__parameters:
+    output_dir: ~/helmet_logs
+    make_plot: true
+    max_events: 200
+    log_rejected: true
+ems_alert:
+  ros__parameters:
+    output_dir: ~/helmet_logs
+    cancel_window_s: 15.0
+    immobility_s: 5.0

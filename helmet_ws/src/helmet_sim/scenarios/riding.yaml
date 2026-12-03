@@ -1,0 +1,10 @@
+description: Motorcycle riding, road and engine vibration, head turns. No impacts.
+duration_s: 15.0
+initial: {yaw_deg: {uniform: [-180, 180]}, height_m: 1.25, speed_mps: 15.0}
+phases:
+  - type: ride
+    speed_mps: {uniform: [8, 28]}
+    vib_rms_mps2: {uniform: [0.3, 1.5]}
+    engine_hz: {uniform: [40, 110]}
+    engine_mps2: {uniform: [0.05, 0.4]}
+    head_turn_rad_s: {uniform: [0.2, 0.8]}

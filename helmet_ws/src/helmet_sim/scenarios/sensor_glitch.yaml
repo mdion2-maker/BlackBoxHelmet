@@ -1,0 +1,7 @@
+description: EMI / ESD spike on the low-g accelerometer only (1-2 samples), no real motion. Must be REJECTED.
+duration_s: 8.0
+initial: {yaw_deg: {uniform: [-180, 180]}, height_m: 1.25, speed_mps: 12.0}
+phases:
+  - {type: ride, speed_mps: 12.0}
+sensor_glitches:
+  - {t_s: {uniform: [3.0, 5.0]}, peak_g: {uniform: [15, 60]}, axis: {randint: [0, 2]}, samples: {randint: [1, 2]}, sign: {choice: [-1, 1]}, channels: [accel]}

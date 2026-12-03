@@ -36,3 +36,20 @@
 6. Where is the IMU on the head?
 7. Do the true values include the contact point and force for each hit, so Maggie can check her location and force results?
 8. In the "several hits close together" scenario, how far apart are the hits in time and in distance?
+
+---
+
+## Adhi's part: simulator, impact detection, black box, EMS stub
+
+| Path | What it is |
+|---|---|
+| `helmet_ws/src/helmet_sim/` | Simulator: ground truth, IMU / high-g / mag / FSR sensor models, 16 scenarios, bag/CSV/MAT export |
+| `helmet_ws/src/impact_detection/` | Impact detector, HIC15 / GSI / BrIC, severity, false-impact rejection, black-box logger, EMS alert stub |
+| `helmet_ws/src/team_stubs/` | **Placeholder** EKF / localization / dead-reckoning nodes (ground-truth based) for integration testing; to be replaced by the real nodes |
+| `helmet_ws/src/helmet_msgs/` | Shared package: Adhi's messages added (`FsrArray`, `FsrLayout`, `GroundTruth`, `ImpactLabel(Array)`, `ImpactEvent`, `EmsAlert`) alongside Maggie's, which are unchanged |
+| `helmet_ws/src/tools/`, `helmet_ws/src/tests/` | Batch evaluation, sweeps, bag_to_csv, MATLAB loader; 98 pytest tests |
+| `helmet_ws/docs/INTERFACES.md` | Proposed topics, units and frames |
+| `helmet_ws/README_adhi.md` | Full documentation, design notes and results |
+| `helmet_ws/results_adhi/` | Evaluation report and parameter sweeps (plots) |
+
+Quick data for everyone: `ros2 run helmet_sim generate --all --seeds 0 1 2 --out data --csv --mat`

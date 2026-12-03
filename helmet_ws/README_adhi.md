@@ -1,0 +1,207 @@
+# Black Box Crash Detection Helmet: simulation, detection, black box (Adhi)
+
+ROS 2 Jazzy workspace covering Adhi's part of the team project:
+**Level 1** simulator + sensor models + scenarios + export, **Level 2** detection, HIC15/GSI/BrIC,
+severity, black-box crash log, **Level 3** false-impact rejection + EMS alert stub. It also
+includes batch evaluation, parameter sweeps, and placeholder teammate nodes so the whole chain
+runs end to end today.
+
+```
+helmet_ws/src/
+  helmet_msgs/        FsrArray, FsrLayout, GroundTruth, ImpactLabel(Array), ImpactEvent, EmsAlert
+  helmet_sim/         engine.py (truth), sensor_models.py, scenario.py, simulator.py   <- pure Python
+                      sim_node.py, export.py (generate), bag_export.py (bag_to_csv)     <- ROS
+                      scenarios/*.yaml (16)
+  impact_detection/   metrics.py, severity.py, detector.py, ems.py, blackbox.py,
+                      offline.py, evaluation.py                                         <- pure Python
+                      detector_node.py, logger_node.py, ems_node.py                     <- thin ROS wrappers
+  team_stubs/         PLACEHOLDER ekf / localization / dead-reckoning (ground-truth based)
+  tools/              run_batch.py, evaluate.py, sweep.py, bag_to_csv.py, load_helmet_run.m
+  tests/              98 pytest tests (metrics first: fast HIC == brute-force HIC)
+docs/INTERFACES.md    topic/units/frames contract to confirm with the team on Nov 19
+```
+
+## Quick start
+
+```bash
+cd helmet_ws
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install
+source install/setup.bash
+```
+
+**Give teammates data now (Level 1).** This writes deterministic bags + CSV + .mat with no
+real-time playback:
+
+```bash
+ros2 run helmet_sim generate --all --seeds 0 1 2 --out data --csv --mat
+```
+
+Each run folder contains `bag/` (mcap; replay with `ros2 bag play data/<run>/bag --clock`),
+`csv/<topic>.csv`, `<run>.mat`, `labels.json` (true impacts) and `scenario.json` (every random
+draw, so the run is reproducible). In MATLAB: `run = load_helmet_run('data/motorcycle_crash_s0')`.
+
+**Live system: sim + detector + black box + EMS stub + placeholder teammates:**
+
+```bash
+ros2 launch impact_detection full_system.launch.py scenario:=motorcycle_crash seed:=0 output_dir:=$HOME/helmet_logs
+ros2 service call /alert/cancel std_srvs/srv/Trigger     # the rider's "I'm OK" button, within 15 s
+```
+
+Crash logs land in `~/helmet_logs/crash_<id>_<time>_<severity>/`.
+
+**Only the detection stack** (against a bag, the teammates' sim, or hardware):
+
+```bash
+ros2 launch impact_detection detection.launch.py use_sim_time:=true
+ros2 bag play data/motorcycle_crash_s0/bag --clock
+```
+
+**Tests and evaluation.** These need no ROS and run from the source tree:
+
+```bash
+python3 -m pytest src/tests -q
+python3 src/tools/run_batch.py --n 40 --out results/baseline.jsonl      # 15 scenarios x 40 seeds
+python3 src/tools/evaluate.py results/baseline.jsonl --out results/eval_baseline
+python3 src/tools/sweep.py --n 12 --out results/sweeps
+```
+
+## Scenarios
+
+| Scenario | What it is | Expected |
+|---|---|---|
+| idle, walking, riding | normal wear, gait bob, road/engine vibration, head turns | no event |
+| pothole_ride, head_shake | 2–7 g body-transmitted bumps; 5–12 rad/s head shaking | no event |
+| offroad_ride | 0.3–1 g RMS vibration, many 3–8 g bumps, plus one 12–60 g hit | hit only |
+| single_low_hit / single_high_hit | 12–40 g / 80–250 g half-sine, 5–16 ms, random location | detect, low / up to severe |
+| oblique_hit | 35–65° glancing hit: modest g, big rotation | detect; BrIC drives severity |
+| repeated_hits | 2–4 hits within ~3 s, then a lone hit 7 s later | **2** events (burst merged) |
+| motorcycle_crash | ride → brake → pitch-over → airborne (worn free fall) → head–ground impact (severity from speed, height, friction) → tumble with secondary hits → slide → lying still | 1 merged severe/moderate event → EMS |
+| fall_from_height_worn | 2.5–3.5 m fall *with the helmet on* | **detect** (free fall must not cause rejection) |
+| helmet_drop | unworn, 1–2 m drop, bounce, rest; ~0 g free fall then 200–350 g, 2–5 ms | **reject** (dropped helmet) |
+| helmet_toss | unworn helmet tossed onto a bench | **reject** |
+| helmet_tap | knuckle tap on the shell, 0.3–1.2 ms | **reject** (too short) |
+| sensor_glitch | 1–2 sample EMI spike on the low-g accel only | **reject** (channel disagreement) |
+
+Values in a scenario can be random (`{uniform: [lo, hi]}`, `normal`, `loguniform`, `randint`,
+`choice`, and `count:` for repeated hits). Every value is drawn from the seed, so runs are
+reproducible. Drop and crash severities are **derived from the physics**: a landing pulse's
+amplitude comes from the impact velocity, restitution and friction (A = πΔv / 2T), not picked
+by hand.
+
+## Design notes (the choices that aren't obvious)
+
+**Simulator**
+* Truth is generated first at 4 kHz (sample rate × oversample). Each sensor sample averages the
+  4 truth samples behind it, like an integrating ADC, so a 3 ms pulse is sampled the way a real
+  1 kHz part would see it. "HIC from truth" is computed at 4 kHz with no noise.
+* Held phases (idle/walk/ride) keep the head on its path with a soft 1 Hz tracking loop
+  saturated at 3 g (neck/torso), so position and velocity stay physical after hits.
+  Acceleration, velocity and position are integrated together, so they're mutually consistent
+  for Mike.
+* Phase boundaries blend angular velocity over 80 ms. There are no step changes a body couldn't make.
+* Sensor realism: per-axis bias, scale error, quantisation, clipping (±16 g / ±200 g / ±4000 dps),
+  gyro random-walk bias (true value published for Mack), mag hard/soft iron, FSR baseline
+  pressure when worn (0 when unworn), static ground-contact force while lying still, optional
+  IMU lever arm, global `noise_scale`, sensor glitches, dead FSRs.
+
+**Detector** (`detector.py`, the same object in the ROS node and in batch evaluation)
+* *Gravity tracker:* the gravity vector is propagated with the gyro and pulled toward the
+  accelerometer only while |a| ≈ 1 g. It coasts through impacts and free fall, so the trigger
+  signal |a − g| is gravity-free without depending on the EKF (an EKF can diverge exactly
+  when it matters).
+* *Trigger:* `s ≥ max(floor, mean + k·std)` of s over a 1 s baseline that ends 50 ms before
+  the current sample, so the impact itself can't inflate its own threshold.
+* *Two-stage output:* a preliminary event about 50 ms after the first pulse (feeds EMS with
+  ~0.1 s latency) and a final event after the 2 s post window. Hits inside the window merge;
+  events are capped at 10 s.
+* *Channel selection:* if the low-g accel clips anywhere in a hit, that hit's metrics use the
+  high-g channel.
+* *Out-of-order delivery:* separate ROS topics can arrive late (this happened in the live
+  test). The detector waits, up to 0.5 s, until high-g and FSR data cover the window before
+  computing metrics.
+* *Metrics:* HIC15 by cumulative integral, O(n·w), tested equal to brute force and to the
+  closed-form optimum. GSI over the pulse. BrIC from per-axis peak ω after an SAE J211 CFC-180
+  filter. Angular acceleration by Savitzky–Golay differentiation. Optional rigid-body transfer
+  from the IMU to the head CG. HIC-based AIS risk curves.
+* *False-impact rejection:* not worn (FSR baseline), pulse too short (taps, below 3 ms) or too
+  long (body motion, above 60 ms), low-g/high-g **channel disagreement** (EMI/ESD glitch).
+  Free fall alone does **not** reject when the helmet is worn: a person falling off a ladder is
+  in free fall too. It only rejects when wear is unknown (FSR failed).
+* *Severity:* severe = HIC15 ≥ 700 or BrIC ≥ 1.0. Moderate = HIC15 ≥ 235, BrIC ≥ 0.5,
+  ≥ 82 g, or ≥ 5900 rad/s². The thresholds are parameters, and every event lists the reasons
+  that fired.
+
+**Black box** (`blackbox.py` + `logger_node.py`)
+* The logger subscribes to topics by **runtime type discovery**, so teammates' messages are
+  recorded whatever types they pick. The teammate values closest to the impact go into
+  `summary.json`, along with the angle between the IMU-based and FSR-based impact locations
+  (a cross-check).
+* Each crash folder holds `summary.json`, `report.md` (EMS hand-off sheet), one CSV per stream,
+  `plot.png` and `manifest.json` (SHA-256 of every file, checked by `verify_crash_log`). Logs
+  are written atomically (temp folder + rename) and the oldest are pruned past `max_events`.
+
+**EMS stub:** severe → PENDING immediately, using the preliminary event. Moderate becomes
+PENDING if the rider doesn't move for 5 s (possible unconsciousness). A 15 s cancel window
+leads to DISPATCHED (logged only). The alert includes posture derived from gravity at rest
+("lying on left side").
+
+**Real-time ROS in Python:** at 1 kHz × 3 topics, rclpy's default executor couldn't keep up:
+the first live test ran at 0.2× real time and **missed** the primary crash impact. The fixes
+were pre-serialised raw publishing in the sim, `EventsExecutor` in every node, 5 s QoS queues,
+and decimated live ground truth. The system now holds 1.00× real time on 4 cores, and the sim
+logs its effective real-time factor every 5 s so overload is never silent.
+
+## Results
+
+### Baseline: 640 randomized runs (16 scenarios × 40 seeds), nominal sensors
+Full report: `results/eval_baseline/report.md` (confusion matrices, HIC scatter, latency, example crash).
+
+| Metric | Value |
+|---|---|
+| Precision / recall (real head impacts ≥ 10 g) | **1.000 / 1.000** (320 TP events, 0 FP, 0 FN) |
+| False impacts correctly rejected (drops, tosses, taps, glitches that triggered) | **144 / 144** |
+| Severity accuracy (low / moderate / severe vs ground truth) | 0.972 (errors sit at class boundaries) |
+| HIC15 error vs 4 kHz noise-free truth: median / p95 / bias | 3.6 % / 9.6 % / **−3.6 %** |
+| Peak-g error / BrIC error (median) | 0.9 % / 0.3 % |
+| Trigger latency after true onset: median / p95 | 1.5 ms / 3.3 ms |
+| EMS: PENDING alert after impact (live ROS run) | ~0.2 s (from the preliminary event) |
+
+The baseline is in-distribution, so perfect detection is the expected result, not the
+interesting one. The sweeps below show where the system breaks.
+
+### Parameter sweeps (`results/sweeps/sweeps.md`, `sweeps.png`)
+
+| Sweep | Finding | Recommendation |
+|---|---|---|
+| Sensor noise ×1…×100 | Clean up to **×10**. At ×30 a few taps pass; at ×100 drops and glitches start getting through (precision 0.76). An early version failed at ×10 because clipped FSR noise looked like "worn". Fixed with a per-sensor median. | Current design has a ~10× noise margin. |
+| Trigger floor 4…30 g | Below 8 g, off-road bumps cause false positives (precision 0.61 at 4 g). Above 13 g, low hits are missed (recall 0.80 at 20 g). | Keep **8–10 g**. |
+| Dynamic k·σ (floor 4 g, off-road) | Helps only a little (precision 0.44 → 0.57 at k = 12). Discrete bumps aren't part of the vibration σ. | The floor does the real work; k·σ only guards against extreme broadband vibration. |
+| Min pulse 1…6 ms | 1–2 ms lets taps through. **3–5 ms is clean.** At 6 ms the first real hits are lost. | 3 ms default (headroom both ways). |
+| Sample rate 1/2/4 kHz | Median HIC15 error 5.2 % → 1.8 % → 1.5 %. The −3.6 % bias comes from sampling and averaging shaving peaks, amplified by HIC's a^2.5. | **Sample the high-g channel at ≥ 2 kHz** if the hardware allows (ADXL375-class parts do 3.2 kHz). |
+| High-g range 100/200/400 g | 100 g clips severe hits: HIC error 11 %. 200 g and up are fine. | ≥ 200 g. |
+| Gyro range 1000/2000/4000 dps | **1000 dps saturates and underestimates BrIC by 21 %.** 2000 dps gives 0.5 %. | ≥ 2000 dps; 4000 dps for margin on oblique hits. |
+| IMU lever arm 10 cm | Uncompensated HIC error **64 %**, compensated 4.7 %. | Measure the IMU offset from the head CG and set `imu_lever_arm_m`. |
+| FSR array failed | Wear check unavailable. With pure free-fall rejection, recall fell to 0.21 (real crashes and falls rejected). The current rule (free fall + unknown wear → reject only "empty-shell" pulses ≤ 5 ms) keeps **recall at 1.00**, still rejects 8 of 12 hard-floor drops, and accepts soft tosses. | Missing a crash is worse than a cancellable false alarm. Monitor FSR health. |
+
+### Bugs found by testing the real ROS pipeline (all fixed)
+1. The first live run hit 0.2× real time and **missed the 182 g crash impact** (queue overflow).
+   Fixed with EventsExecutor, pre-serialised publishing, and 5 s queues.
+2. High-g data arriving after the IMU sample made the detector call a real hit a "glitch".
+   The detector now waits for the auxiliary streams (tested with a 40 ms lag).
+3. A one-sample EMI spike was accepted as a low impact. Fixed with the pointwise low-g/high-g
+   consistency check.
+4. Simulator phase changes stepped angular velocity in one sample, which on a lever arm
+   produced fake 100 g events. Every phase boundary is now blended.
+
+## Known limitations / next steps
+* Severity thresholds and the HIC/BrIC risk curves are literature values flagged "verify"
+  in the code (Takhounts 2013, Zhang 2004, NHTSA). Check them before citing in the report.
+* The simulated head is a rigid body with a soft "neck" tracking loop. There is no
+  head–neck–torso model, and the resting pose after a crash comes from free tumbling (it can
+  end "upright").
+* Tosses onto soft surfaces can't be distinguished from head impacts without the FSR wear check.
+* Teammate topic types are proposals (`docs/INTERFACES.md`). `team_stubs` uses ground truth
+  and must be replaced by the real nodes.
+* Python at 1 kHz × 3 topics holds real time on 4 cores with EventsExecutor. Moving the
+  detector to C++ would add headroom on embedded hardware.

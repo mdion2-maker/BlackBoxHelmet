@@ -1,0 +1,12 @@
+description: Oblique (glancing) impact - moderate linear accel but strong rotation (high BrIC).
+duration_s: 8.0
+initial: {yaw_deg: {uniform: [-180, 180]}, height_m: 1.6}
+phases:
+  - {type: idle}
+impacts:
+  - t_s: {uniform: [3.0, 4.0]}
+    peak_g: {uniform: [30, 150]}
+    duration_ms: {uniform: [6, 14]}
+    location: random
+    obliquity_deg: {uniform: [35, 65]}
+    rotation: {per_g: {uniform: [0.35, 0.6]}, duration_factor: {uniform: [1.5, 3.0]}}

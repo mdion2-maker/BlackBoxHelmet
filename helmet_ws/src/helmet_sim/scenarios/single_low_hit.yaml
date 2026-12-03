@@ -1,0 +1,12 @@
+description: One low-severity head impact while standing (bump on a door frame, light fall).
+duration_s: 8.0
+initial: {yaw_deg: {uniform: [-180, 180]}, height_m: 1.6}
+phases:
+  - {type: idle}
+impacts:
+  - t_s: {uniform: [3.0, 4.0]}
+    peak_g: {uniform: [12, 40]}
+    duration_ms: {uniform: [8, 16]}
+    location: random
+    obliquity_deg: {uniform: [0, 20]}
+    rotation: {per_g: {uniform: [0.2, 0.4]}, duration_factor: {uniform: [1.5, 3.0]}}

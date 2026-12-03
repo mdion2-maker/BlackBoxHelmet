@@ -1,0 +1,5 @@
+description: Rider standing or sitting still, helmet worn. No impacts (false-positive baseline).
+duration_s: 10.0
+initial: {yaw_deg: {uniform: [-180, 180]}, pitch_deg: {uniform: [-8, 8]}, roll_deg: {uniform: [-4, 4]}, height_m: 1.6}
+phases:
+  - {type: idle, sway_rad_s: {uniform: [0.03, 0.15]}}

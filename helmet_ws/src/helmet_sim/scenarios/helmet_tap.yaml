@@ -1,0 +1,14 @@
+description: Knuckle tap / sharp knock on the shell while worn. Very short, non-injurious; must be REJECTED.
+duration_s: 8.0
+initial: {yaw_deg: {uniform: [-180, 180]}, height_m: 1.6}
+phases:
+  - {type: idle}
+impacts:
+  - count: {randint: [1, 3]}
+    t_s: {uniform: [2.5, 3.5]}
+    spacing_s: {uniform: [0.15, 0.4]}
+    kind: tap
+    peak_g: {uniform: [12, 30]}
+    duration_ms: {uniform: [0.3, 1.2]}
+    location: random
+    rotation: {per_g: 0.02}

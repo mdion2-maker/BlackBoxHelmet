@@ -5,13 +5,6 @@
 1. Add your files, and note whose part they are.
 2. Add any notes the rest of the team needs to know.
 
-## Team parts
-
-| Person | Part | Location |
-|--------|------|----------|
-| Maggie | Impact estimator (ROS 2 node: impact location, force, severity) | `helmet_ws/src/helmet_impact`, `helmet_ws/src/helmet_msgs` |
-| Adhi   | MATLAB simulation | _TBD_ |
-
 ---
 
 ## Open questions
@@ -36,25 +29,23 @@
 9. What size is the helmet shell (front-back, side, up)?
 10. Where is the shell centre compared to the head centre?
 11. Where is the helmet's bottom edge?
-12. Are you using my sensor layout, or your own?
-13. Is each sensor a single point or a patch, and how big is the patch?
-14. How noisy are the pressure readings?
+12. Is each sensor a single point or a patch, and how big is the patch?
+13. How noisy are the pressure readings?
 
 **IMU**
 
-15. Where is the IMU on the head?
-16. Do the IMU axes match mine (x forward, y left, z up)?
-17. Does the accelerometer include gravity?
-18. Are the units m/s² and rad/s?
-19. Is the world frame z-up, and is it called `world`?
-20. Does the IMU have noise?
+14. Where is the IMU on the head?
+15. Do the IMU axes match mine (x forward, y left, z up)?
+16. Are the units m/s² and rad/s?
+17. Is the world frame z-up, and is it called `world`?
+18. Does the IMU have noise?
 
 **Head model**
 
-21. What head model are you using (mass, inertia, size)?
-22. Do you model the helmet's mass and inertia?
+19. What head model are you using (mass, inertia, size)?
+20. Do you model the helmet's mass and inertia?
 
 **Testing**
 
-23. What hits will you test (location, speed, angle, two at once)?
-24. Can you export the true contact point, force and head motion so I can check my results?
+21. What hits will you test (location, speed, angle, two at once)?
+22. Can you export the true contact point, force and head motion so I can check my results?

@@ -1,0 +1,21 @@
+helmet_ekf:
+  ros__parameters:
+    # Tuning (see report: R inflation for unmodelled head motion, norm gate for impacts)
+    accel_motion_mps2: 0.05     # added to accel noise in R (independent sources add in variance)
+    gate_threshold_g: 0.1       # skip accel updates when | |a| - 1 g | > this
+    accel_every: 10             # accel update every N IMU samples (1 kHz -> 100 Hz)
+    publish_rate_hz: 100.0
+
+    # Initialisation
+    init_samples: 200           # gate-accepted accel samples averaged for the initial tilt
+    init_yaw_deg: 0.0           # no magnetometer: world yaw = rider's initial heading
+
+    # Set-down calibration results (fill in from the pre-ride procedure)
+    calibrated: false
+    accel_bias: [0.0, 0.0, 0.0]   # m/s^2
+    gyro_bias: [0.0, 0.0, 0.0]    # rad/s
+
+    # SIM ONLY: run the set-down calibration on the simulator's own sensor errors
+    # (from /sim/scenario), like tools/evaluate_ekf.py does
+    sim_calibration: true
+    sim_calibration_seed: 0

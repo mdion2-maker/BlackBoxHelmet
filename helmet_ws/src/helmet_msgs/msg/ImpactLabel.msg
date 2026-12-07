@@ -21,4 +21,6 @@ geometry_msgs/Point location      # head-frame unit vector of the contact point
 float64 azimuth_deg
 float64 elevation_deg
 float64 contact_force_n
+float64 contact_normal_force_n      # part pushing into the shell (along -location), N
+float64 contact_tangential_force_n  # sliding / friction part along the shell, N
 float64 delta_v_mps

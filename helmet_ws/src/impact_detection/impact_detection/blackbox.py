@@ -79,7 +79,10 @@ def write_crash_log(root, event: dict, streams: dict, context: dict | None = Non
             w = csv.writer(f)
             w.writerow(list(cols))
             for r in rows:
-                w.writerow([f"{v:.9g}" if isinstance(v, (float, np.floating)) else v for v in r])
+                # column 0 is absolute time (~1.8e9 s): fixed-point, or 9 significant digits
+                # would round it to 10 s
+                w.writerow([(f"{v:.6f}" if i == 0 else f"{v:.9g}") if isinstance(v, (float, np.floating)) else v
+                            for i, v in enumerate(r)])
 
     summary = dict(
         schema_version=SCHEMA_VERSION,
@@ -165,6 +168,9 @@ def ems_report(ev: dict, ctx: dict) -> str:
     if d:
         lines += [f"**Impact direction (head frame, x fwd / y left / z up):** "
                   f"[{d[0]:+.2f}, {d[1]:+.2f}, {d[2]:+.2f}]", ""]
+    if ctx.get("incomplete_topics"):
+        lines += [f"> **Incomplete:** these topics had not caught up with the event window when the log "
+                  f"was written: {', '.join('`' + t + '`' for t in ctx['incomplete_topics'])}.", ""]
     est = ctx.get("impact_estimator")
     if est and est.get("hits"):
         def g(r, k, fmt):
@@ -174,6 +180,8 @@ def ems_report(ev: dict, ctx: dict) -> str:
                   f"Hits seen: {est['hits_seen']} / {est['n_hits']}. Severity: estimator "
                   f"**{est['estimator_severity'] or 'n/a'}**, detector **{est['detector_severity']}** "
                   f"({'agree' if est['severity_agrees'] else 'DISAGREE' if est['severity_agrees'] is False else 'n/a'}).", "",
+                  "Location and force are the per-hit fit (`/impact/location`, `/impact/force`) when published, "
+                  "else the strongest per-sample centroid (`/helmet/impacts`).", "",
                   "| Hit | Location az / el (deg) | Force (N) | Peak pressure (kPa) | vs IMU location | vs true location | HIC15 det / est | Est. class |",
                   "|---|---|---|---|---|---|---|---|"]
         for i, r in enumerate(est["hits"], 1):
@@ -182,7 +190,7 @@ def ems_report(ev: dict, ctx: dict) -> str:
                 continue
             lines.append(f"| {i} | {r['azimuth_deg']:+.0f} / {r['elevation_deg']:+.0f} | {r['force_n']:.0f}"
                          f"{' (true ' + format(r['true_force_n'], '.0f') + ')' if r.get('true_force_n') else ''} | "
-                         f"{r['peak_pressure_kpa']:.0f} | {g(r, 'vs_imu_location_deg', '{:.0f}°')} | "
+                         f"{g(r, 'peak_pressure_kpa', '{:.0f}') if r.get('peak_pressure_kpa') == r.get('peak_pressure_kpa') else '–'} | {g(r, 'vs_imu_location_deg', '{:.0f}°')} | "
                          f"{g(r, 'vs_true_location_deg', '{:.0f}°')} | {r['detector_hic15']:.0f} / "
                          f"{g(r, 'estimator_hic15', '{:.0f}')} | {r.get('estimator_class', '–')} |")
         lines.append("")
@@ -257,13 +265,15 @@ def _angle_deg(a, b):
 
 
 def summarize_impact_estimator(ev: dict, impacts: list, severities: list, labels: list | None = None,
-                               sev_lag_s: float = 0.15) -> dict:
+                               sev_lag_s: float = 0.15, per_hit: list | None = None) -> dict:
     """Line up Maggie's helmet_impact output with each hit of a detector event.
 
     impacts:    [(t, [dict(location=[x,y,z] m, magnitude_n, normal_n, tangential_n,
                            peak_pressure_kpa, n_sensors), ...]), ...]   one per non-empty ImpactArray
     severities: [(t, dict(peak_linear_g, hic15, severity_index, bric, icp_coup_kpa, severity_class))]
     labels:     simulation labels with absolute onset (t_onset_abs) and true contact `location`.
+    per_hit:    [(t, unit_location, force_n)] from /impact/location + /impact/force (one per hit,
+                least-squares fit). Preferred over the per-sample centroid when present.
     Her severity is recomputed over a trailing IMU window, so the worst value in the
     `sev_lag_s` after each hit is used.
     """
@@ -274,6 +284,9 @@ def summarize_impact_estimator(ev: dict, impacts: list, severities: list, labels
         sev = [s for t, s in severities if h["t_onset"] - 0.005 <= t <= h["t_end"] + sev_lag_s]
         row = dict(t_onset=h["t_onset"], detector_peak_g=h["peak_linear_accel_g"], detector_hic15=h["hic15"],
                    seen_by_estimator=bool(cands))
+        fits = [(t, u, f) for t, u, f in (per_hit or []) if t0 <= t <= h["t_end"] + 0.03]
+        if cands or fits:
+            row["seen_by_estimator"] = True
         if cands:
             t_b, best = max(cands, key=lambda x: x[1]["magnitude_n"])
             loc = best["location"]
@@ -289,6 +302,21 @@ def summarize_impact_estimator(ev: dict, impacts: list, severities: list, labels
                 if near:
                     row["vs_true_location_deg"] = _angle_deg(loc, near[0]["location"])
                     row["true_force_n"] = near[0].get("contact_force_n")
+        if fits:  # per-hit fitted location / force replaces the centroid numbers
+            _, u, f = max(fits, key=lambda x: x[2] if x[2] == x[2] else -1.0)
+            row.update(location_source="fit", azimuth_deg=float(np.degrees(np.arctan2(u[1], u[0]))),
+                       elevation_deg=float(np.degrees(np.arcsin(np.clip(u[2], -1, 1)))), force_n=float(f),
+                       vs_imu_location_deg=_angle_deg(u, -np.asarray(h.get("direction", [0, 0, 0]))))
+            row.setdefault("normal_n", float(f))
+            row.setdefault("peak_pressure_kpa", float("nan"))
+            row.setdefault("n_sensors", 0)
+            if labels:
+                near = [L for L in labels if abs(L.get("t_onset_abs", -1e9) - h["t_onset"]) < 0.01 and L.get("contact")]
+                if near:
+                    row["vs_true_location_deg"] = _angle_deg(u, near[0]["location"])
+                    row["true_force_n"] = near[0].get("contact_force_n")
+        elif cands:
+            row["location_source"] = "centroid"
         if sev:
             worst = max(sev, key=lambda s: (s["severity_class"], s["hic15"]))
             row.update(estimator_peak_g=max(s["peak_linear_g"] for s in sev),

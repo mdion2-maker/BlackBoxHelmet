@@ -17,34 +17,34 @@
   "false_impact_rejection_rate": 1.0,
   "severity_confusion": [
     [
-      120,
+      122,
       0,
       0,
-      63
+      112
     ],
     [
-      2,
+      1,
       117,
       0,
-      50
+      1
     ],
     [
       0,
       7,
-      74,
+      73,
       40
     ]
   ],
-  "severity_accuracy": 0.971875,
+  "severity_accuracy": 0.975,
   "fp_causes": {},
   "rejection_reasons": {
     "helmet_not_worn": 80,
-    "pulse_too_short": 27,
+    "pulse_too_short": 28,
     "channel_disagreement": 40,
-    "pulse_too_long": 22
+    "pulse_too_long": 20
   },
   "alerts": {
-    "PENDING": 145,
+    "PENDING": 143,
     "DISPATCHED": 5
   },
   "per_scenario": {
@@ -87,7 +87,7 @@
       "runs": 40,
       "ev_TP": 40,
       "lab_pos_detected": 40,
-      "alert_PENDING": 14
+      "alert_PENDING": 13
     },
     "offroad_ride": {
       "runs": 40,
@@ -103,7 +103,7 @@
       "runs": 40,
       "ev_TP": 80,
       "lab_pos_detected": 165,
-      "alert_PENDING": 25
+      "alert_PENDING": 24
     },
     "riding": {
       "runs": 40
@@ -130,37 +130,37 @@
   },
   "hic_pct": {
     "n": 294,
-    "median": -3.577778223035266,
-    "median_abs": 3.5951334247297186,
-    "p95_abs": 9.577133421266288,
-    "mean": -3.9407498943810144
+    "median": -3.7491860350621247,
+    "median_abs": 3.803253982804612,
+    "p95_abs": 9.855207060409404,
+    "mean": -3.920604428673963
   },
   "peak_pct": {
     "n": 320,
-    "median": -0.707984308298344,
-    "median_abs": 0.8703216923597277,
-    "p95_abs": 2.8260071277167804,
-    "mean": -0.8653613230261111
+    "median": -0.739089233454687,
+    "median_abs": 0.8998784398637129,
+    "p95_abs": 2.8466850522726848,
+    "mean": -0.8711368790063494
   },
   "bric_pct": {
-    "n": 308,
-    "median": -0.1332290727148726,
-    "median_abs": 0.29615672409118216,
-    "p95_abs": 0.932454769138082,
-    "mean": -0.13820941965677497
+    "n": 307,
+    "median": -0.143966643079767,
+    "median_abs": 0.30138994011891046,
+    "p95_abs": 0.9390530490336692,
+    "mean": -0.1374347910693875
   },
   "latency_ms": {
     "n": 320,
     "median": 1.4999999999991687,
     "median_abs": 1.4999999999991687,
     "p95_abs": 3.2499999999995532,
-    "mean": 1.5226562499999237
+    "mean": 1.5195312499999254
   },
   "onset_err_ms": {
     "n": 320,
-    "median": 0.5784559678521095,
-    "median_abs": 0.5802266225374275,
-    "p95_abs": 0.7766083368023757,
-    "mean": 0.5527351404353038
+    "median": 0.5778035750141353,
+    "median_abs": 0.5794456918228885,
+    "p95_abs": 0.7746648606297146,
+    "mean": 0.5527148031373482
   }
 }

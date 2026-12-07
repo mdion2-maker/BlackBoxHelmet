@@ -40,6 +40,9 @@ class BlackBoxLogger(Node):
         self.out_dir = Path(os.path.expanduser(p("output_dir", "~/helmet_logs").value))
         self.buffer_s = float(p("buffer_s", 16.0).value)  # >= pre + max_event + post
         self.settle_s = float(p("settle_s", 1.0).value)
+        # slower nodes (e.g. helmet_impact) can run behind real time: before writing, wait until
+        # every continuously publishing topic has data up to the window end, at most this long
+        self.max_wait_s = float(p("max_wait_s", 15.0).value)
         self.make_plot = bool(p("make_plot", True).value)
         self.max_events = int(p("max_events", 200).value)
         self.log_rejected = bool(p("log_rejected", True).value)
@@ -101,13 +104,31 @@ class BlackBoxLogger(Node):
             return
         self.pending.append((self._now() + self.settle_s, ev))
 
+    def _lagging(self, t_needed: float) -> list:
+        """Continuous topics (>= 5 msgs buffered) whose newest sample is still before t_needed."""
+        return [tp for tp, d in self.buf.items() if len(d) >= 5 and d[-1][0] < t_needed]
+
     def _flush_pending(self):
         now = self._now()
-        ready = [e for due, e in self.pending if due <= now]
-        self.pending = [(due, e) for due, e in self.pending if due > now]
+        ready, keep = [], []
+        for due, ev in self.pending:
+            if due > now:
+                keep.append((due, ev))
+                continue
+            lag = self._lagging(ev["window_end"])
+            if lag and now < due + self.max_wait_s:
+                keep.append((due, ev))
+                continue
+            ev["_incomplete_topics"] = lag
+            ready.append(ev)
+        self.pending = keep
         for ev in ready:
+            lag = ev.pop("_incomplete_topics")
+            if lag:
+                self.get_logger().warn(f"event {ev['event_id']}: writing after {self.max_wait_s:.0f} s wait; "
+                                       f"still behind: {', '.join(lag)}")
             try:
-                self._write(ev)
+                self._write(ev, lag)
             except Exception as exc:  # never let one bad event kill the black box
                 self.get_logger().error(f"failed to write event {ev.get('event_id')}: {exc!r}")
 
@@ -123,9 +144,18 @@ class BlackBoxLogger(Node):
         except AttributeError as exc:  # message layout changed: keep the raw CSVs, skip the summary
             self.get_logger().warn(f"cannot read helmet_impact messages ({exc}); summary skipped")
             return None
-        return summarize_impact_estimator(ev, impacts, severities, labels)
+        per_hit = []
+        locs, forces = self.buf.get("/impact/location"), self.buf.get("/impact/force")
+        if locs:
+            fmap = {round(t, 6): m for t, m in (forces or [])}
+            for t, m in locs:
+                if lo <= t <= hi and hasattr(m, "point"):
+                    fm = fmap.get(round(t, 6))
+                    f = float(fm.vector.x) if fm is not None and hasattr(fm, "vector") else float("nan")
+                    per_hit.append((t, [m.point.x, m.point.y, m.point.z], f))
+        return summarize_impact_estimator(ev, impacts, severities, labels, per_hit=per_hit)
 
-    def _write(self, ev):
+    def _write(self, ev, incomplete=()):
         t0, t1 = ev["window_start"], ev["window_end"]
         streams = {}
         for topic, d in self.buf.items():
@@ -149,6 +179,8 @@ class BlackBoxLogger(Node):
                 t, msg = min(cand, key=lambda x: abs(x[0] - ev["t_onset"]))
             team[topic] = {"t": t, "dt_from_onset": t - ev["t_onset"], "value": msg_to_dict(msg)}
         ctx = {"team": team}
+        if incomplete:
+            ctx["incomplete_topics"] = list(incomplete)
         loc = (team.get("/impact/location") or {}).get("value", {}).get("point")
         if loc and ev.get("location_estimate"):
             import math

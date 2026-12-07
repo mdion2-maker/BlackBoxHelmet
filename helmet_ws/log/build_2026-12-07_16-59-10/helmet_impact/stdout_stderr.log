@@ -1,0 +1,43 @@
+running egg_info
+creating ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/helmet_impact.egg-info
+writing ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/helmet_impact.egg-info/PKG-INFO
+writing dependency_links to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/helmet_impact.egg-info/dependency_links.txt
+writing entry points to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/helmet_impact.egg-info/entry_points.txt
+writing requirements to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/helmet_impact.egg-info/requires.txt
+writing top-level names to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/helmet_impact.egg-info/top_level.txt
+writing manifest file '../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/helmet_impact.egg-info/SOURCES.txt'
+reading manifest file '../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/helmet_impact.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file '../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/helmet_impact.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/build
+creating /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/build/lib
+creating /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/build/lib/helmet_impact
+copying helmet_impact/__init__.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/build/lib/helmet_impact
+copying helmet_impact/impact_estimator_node.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/build/lib/helmet_impact
+copying helmet_impact/impact_math.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/build/lib/helmet_impact
+running install
+running install_lib
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/lib/python3.12/site-packages/helmet_impact
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/build/lib/helmet_impact/__init__.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/lib/python3.12/site-packages/helmet_impact
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/build/lib/helmet_impact/impact_estimator_node.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/lib/python3.12/site-packages/helmet_impact
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/build/lib/helmet_impact/impact_math.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/lib/python3.12/site-packages/helmet_impact
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/lib/python3.12/site-packages/helmet_impact/__init__.py to __init__.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/lib/python3.12/site-packages/helmet_impact/impact_estimator_node.py to impact_estimator_node.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/lib/python3.12/site-packages/helmet_impact/impact_math.py to impact_math.cpython-312.pyc
+running install_data
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/share/ament_index
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/share/ament_index/resource_index
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/share/ament_index/resource_index/packages
+copying resource/helmet_impact -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/share/ament_index/resource_index/packages
+copying package.xml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/share/helmet_impact
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/share/helmet_impact/launch
+copying launch/impact_estimator.launch.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/share/helmet_impact/launch
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/share/helmet_impact/config
+copying config/sensor_layout.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/share/helmet_impact/config
+running install_egg_info
+Copying ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/helmet_impact.egg-info to /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/lib/python3.12/site-packages/helmet_impact-0.0.0-py3.12.egg-info
+running install_scripts
+Installing impact_estimator_node script to /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_impact/lib/helmet_impact
+writing list of installed files to '/tmp/claude-1000/s/839111095711/scratchpad/build/helmet_impact/install.log'

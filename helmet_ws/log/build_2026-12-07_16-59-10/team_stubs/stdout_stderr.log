@@ -1,0 +1,35 @@
+running egg_info
+creating ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/team_stubs.egg-info
+writing ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/team_stubs.egg-info/PKG-INFO
+writing dependency_links to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/team_stubs.egg-info/dependency_links.txt
+writing entry points to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/team_stubs.egg-info/entry_points.txt
+writing requirements to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/team_stubs.egg-info/requires.txt
+writing top-level names to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/team_stubs.egg-info/top_level.txt
+writing manifest file '../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/team_stubs.egg-info/SOURCES.txt'
+reading manifest file '../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/team_stubs.egg-info/SOURCES.txt'
+writing manifest file '../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/team_stubs.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/build
+creating /tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/build/lib
+creating /tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/build/lib/team_stubs
+copying team_stubs/__init__.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/build/lib/team_stubs
+copying team_stubs/stubs_node.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/build/lib/team_stubs
+running install
+running install_lib
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/lib/python3.12/site-packages/team_stubs
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/build/lib/team_stubs/__init__.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/lib/python3.12/site-packages/team_stubs
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/build/lib/team_stubs/stubs_node.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/lib/python3.12/site-packages/team_stubs
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/lib/python3.12/site-packages/team_stubs/__init__.py to __init__.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/lib/python3.12/site-packages/team_stubs/stubs_node.py to stubs_node.cpython-312.pyc
+running install_data
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/share/ament_index
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/share/ament_index/resource_index
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/share/ament_index/resource_index/packages
+copying resource/team_stubs -> /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/share/ament_index/resource_index/packages
+copying package.xml -> /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/share/team_stubs
+running install_egg_info
+Copying ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/team_stubs.egg-info to /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/lib/python3.12/site-packages/team_stubs-0.1.0-py3.12.egg-info
+running install_scripts
+Installing stubs_node script to /tmp/claude-1000/s/839111095711/scratchpad/install/team_stubs/lib/team_stubs
+writing list of installed files to '/tmp/claude-1000/s/839111095711/scratchpad/build/team_stubs/install.log'

@@ -33,7 +33,7 @@ Proposed by Adhi in `helmet_ws/docs/INTERFACES.md`. Shout if you disagree.
 1. **Topic types for Mack and Michael:** confirm or change Adhi's proposals in `INTERFACES.md` (`/ekf/orientation`, `/ekf/linear_accel`, `/head_motion/metrics`).
 2. **Who calculates severity?** *(on hold)* Adhi's detector and Maggie's `/helmet/severity` both calculate peak g, HIC, GSI and BrIC. Keep one, or keep Maggie's as a cross-check?
 3. **Severity limits:** *(on hold)* Adhi uses severe = HIC ≥ 700 or BrIC ≥ 1.0, and moderate = HIC ≥ 235, BrIC ≥ 0.5, ≥ 82 g or ≥ 5900 rad/s². Maggie uses Greenwald 2008 limits and severe HIC = 1000. Pick one set.
-4. **Orientation:** `/helmet/imu` uses the true orientation for now. Switch to Mack's `/ekf/orientation` once it's ready?
+4. **Orientation:** Mack's EKF is merged (`helmet_ekf`). Maggie's node can now use it with `orientation_topic:=/ekf/orientation` (tested live). Make that the default once `full_system.launch.py` runs the EKF (see 9)?
 5. **Michael's part:**
    - Which topic and format does Michael publish (head rotation over time, jerk, body orientation at intervals)?
    - What intervals?
@@ -41,7 +41,8 @@ Proposed by Adhi in `helmet_ws/docs/INTERFACES.md`. Shout if you disagree.
    - Who reports head rotation? Maggie and Adhi already calculate peak rotation (rad/s²) and BrIC.
 6. **Head and helmet model:** Maggie is keeping her current one: 4.32 kg adult male head (Yoganandan 2009) × 2.2 for the helmet (Funk 2018), ANSUR II head sizes. Michael and Adhi (sim: 4.5 kg head, 1.4 kg helmet): use the same?
 7. **ROS domain ID.**
-8. **Repo:** don't commit `build/`, `install/` or `log/`. They're still in git.
+8. **Repo:** don't commit `build/`, `install/` or `log/`. Maggie has removed hers from git; they also need adding to `.gitignore` (Adhi's file).
+9. **Run Mack's EKF in the full system:** `full_system.launch.py` doesn't start `helmet_ekf` yet, and `team_stubs` still publishes `/ekf/*`. Mack's README has the change (an `ekf:=` switch, like `maggie:=`).
 
 ---
 
@@ -72,6 +73,8 @@ Full answers in `helmet_ws/README_adhi.md`.
 - **More precise location:** fits a smooth pressure bump to every sensor near the hit (least squares) instead of averaging the pressed ones. If several patches are pressed but one bump explains them, they count as one hit (for example a hit between or below sensors).
 - **Force:** uses every sensor around the hit, minus the resting head pressure, not just the ones over 20 kPa.
 - **Sensor grouping:** sensors up to 0.127 m apart count as one hit (was 0.111 m, which split single hits in two).
+- **Orientation from Mack's EKF (optional):** `orientation_topic:=/ekf/orientation` takes the orientation from the EKF. Acceleration still comes from `/helmet/imu`, because it switches to the ±200 g reading when the normal IMU clips and `/ekf/imu` doesn't. Default `''` = orientation from `/helmet/imu`, as before.
+- **Tests:** `python3 -m pytest helmet_ws/src/helmet_impact/test/test_impact_math.py` now runs from any folder without a colcon build.
 - **Evaluation:** `src/helmet_impact/tools/evaluate_impact.py` runs the node on the sim's scenarios and writes error tables and plots to `helmet_ws/results_maggie/`.
 
 ---

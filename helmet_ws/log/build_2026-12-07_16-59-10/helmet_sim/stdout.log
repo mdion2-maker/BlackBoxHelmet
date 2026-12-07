@@ -1,0 +1,81 @@
+running egg_info
+creating ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/helmet_sim.egg-info
+writing ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/helmet_sim.egg-info/PKG-INFO
+writing dependency_links to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/helmet_sim.egg-info/dependency_links.txt
+writing entry points to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/helmet_sim.egg-info/entry_points.txt
+writing requirements to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/helmet_sim.egg-info/requires.txt
+writing top-level names to ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/helmet_sim.egg-info/top_level.txt
+writing manifest file '../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/helmet_sim.egg-info/SOURCES.txt'
+reading manifest file '../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/helmet_sim.egg-info/SOURCES.txt'
+writing manifest file '../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/helmet_sim.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build
+creating /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib
+creating /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+copying helmet_sim/__init__.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+copying helmet_sim/sensor_models.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+copying helmet_sim/geometry.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+copying helmet_sim/ros_io.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+copying helmet_sim/engine.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+copying helmet_sim/scenario.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+copying helmet_sim/export.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+copying helmet_sim/simulator.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+copying helmet_sim/sim_node.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+copying helmet_sim/bag_export.py -> /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim
+running install
+running install_lib
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim/__init__.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim/sensor_models.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim/geometry.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim/ros_io.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim/engine.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim/scenario.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim/export.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim/simulator.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim/sim_node.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+copying /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/build/lib/helmet_sim/bag_export.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim/__init__.py to __init__.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim/sensor_models.py to sensor_models.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim/geometry.py to geometry.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim/ros_io.py to ros_io.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim/engine.py to engine.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim/scenario.py to scenario.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim/export.py to export.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim/simulator.py to simulator.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim/sim_node.py to sim_node.cpython-312.pyc
+byte-compiling /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim/bag_export.py to bag_export.cpython-312.pyc
+running install_data
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/ament_index
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/ament_index/resource_index
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/ament_index/resource_index/packages
+copying resource/helmet_sim -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/ament_index/resource_index/packages
+copying package.xml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/helmet_drop.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/oblique_hit.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/helmet_toss.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/riding.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/single_low_hit.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/head_shake.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/single_high_hit.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/fall_from_height_worn.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/sensor_glitch.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/idle.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/repeated_hits.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/offroad_ride.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/helmet_tap.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/walking.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/pothole_ride.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+copying scenarios/motorcycle_crash.yaml -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/scenarios
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/launch
+copying launch/sim.launch.py -> /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/launch
+creating /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/share/helmet_sim/config
+running install_egg_info
+Copying ../../../../../../../tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/helmet_sim.egg-info to /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/python3.12/site-packages/helmet_sim-0.1.0-py3.12.egg-info
+running install_scripts
+Installing bag_to_csv script to /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/helmet_sim
+Installing generate script to /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/helmet_sim
+Installing sim_node script to /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_sim/lib/helmet_sim
+writing list of installed files to '/tmp/claude-1000/s/839111095711/scratchpad/build/helmet_sim/install.log'

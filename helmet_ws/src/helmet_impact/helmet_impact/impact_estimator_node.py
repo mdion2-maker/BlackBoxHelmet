@@ -6,6 +6,8 @@
 # Listens to:
 #   /helmet/pressure   helmet_msgs/PressureArray   (from the simulation)
 #   /helmet/imu        sensor_msgs/Imu             (from the simulation)
+#   orientation_topic  geometry_msgs/QuaternionStamped, optional (e.g. /ekf/orientation from
+#                      helmet_ekf); empty = take the orientation from /helmet/imu
 # Publishes:
 #   /helmet/impacts    helmet_msgs/ImpactArray     one per pressure reading
 #   /helmet/severity   helmet_msgs/ImpactSeverity  one per pressure reading
@@ -15,7 +17,8 @@
 #   TF                 world -> helmet_link, from the IMU orientation
 # All the math lives in impact_math.py. Settings live in config/sensor_layout.yaml.
 
-from geometry_msgs.msg import Point, PointStamped, TransformStamped, Vector3, Vector3Stamped
+from geometry_msgs.msg import (Point, PointStamped, QuaternionStamped, TransformStamped, Vector3,
+                               Vector3Stamped)
 from helmet_msgs.msg import Impact, ImpactArray, ImpactSeverity, PressureArray
 import numpy as np
 import rclpy
@@ -73,6 +76,9 @@ class ImpactEstimator(Node):
 
         # IMU
         self.declare_parameter('imu_includes_gravity', True)
+        # '' = orientation from /helmet/imu; '/ekf/orientation' = Mack's EKF. Acceleration
+        # always comes from /helmet/imu (it switches to the high-g part when the IMU clips)
+        self.declare_parameter('orientation_topic', '')
         self.declare_parameter('imu_buffer_s', 0.1)
         self.declare_parameter('hic_window_s', 0.015)
         self.declare_parameter('accel_cfc', 1000.0)        # SAE J211 filter class
@@ -192,11 +198,21 @@ class ImpactEstimator(Node):
         self.create_subscription(PressureArray, 'helmet/pressure', self.pressure_callback,
                                  sensor_qos)
         self.create_subscription(Imu, 'helmet/imu', self.imu_callback, sensor_qos)
+        self.orientation_topic = self.get_parameter('orientation_topic').value
+        if self.orientation_topic:
+            self.create_subscription(QuaternionStamped, self.orientation_topic,
+                                     self.orientation_callback, sensor_qos)
+            self.get_logger().info(f'orientation from {self.orientation_topic}')
         self.tf_broadcaster = TransformBroadcaster(self)
 
-    def imu_callback(self, msg):
-        o = msg.orientation
+    def orientation_callback(self, msg):
+        o = msg.quaternion
         self.q_world_helmet = [o.x, o.y, o.z, o.w]
+
+    def imu_callback(self, msg):
+        if not self.orientation_topic:
+            o = msg.orientation
+            self.q_world_helmet = [o.x, o.y, o.z, o.w]
 
         t = stamp_to_sec(msg.header.stamp)
         a = msg.linear_acceleration
@@ -227,7 +243,8 @@ class ImpactEstimator(Node):
         tf.header.stamp = msg.header.stamp
         tf.header.frame_id = self.world_frame
         tf.child_frame_id = self.helmet_frame
-        tf.transform.rotation = msg.orientation
+        (tf.transform.rotation.x, tf.transform.rotation.y,
+         tf.transform.rotation.z, tf.transform.rotation.w) = self.q_world_helmet
         self.tf_broadcaster.sendTransform(tf)
 
     def filtered_imu(self):

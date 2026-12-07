@@ -1,0 +1,583 @@
+[0.021s] Invoking command in '/tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/maggied/BBH/BlackBoxHelmet/helmet_ws/src/helmet_msgs -DCMAKE_INSTALL_PREFIX=/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs
+[0.336s] -- The C compiler identification is GNU 13.3.0
+[0.504s] -- The CXX compiler identification is GNU 13.3.0
+[0.566s] -- Detecting C compiler ABI info
+[0.832s] -- Detecting C compiler ABI info - done
+[0.847s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.847s] -- Detecting C compile features
+[0.847s] -- Detecting C compile features - done
+[0.883s] -- Detecting CXX compiler ABI info
+[1.130s] -- Detecting CXX compiler ABI info - done
+[1.165s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[1.165s] -- Detecting CXX compile features
+[1.165s] -- Detecting CXX compile features - done
+[1.170s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[1.456s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.600s] -- Found rosidl_default_generators: 1.6.1 (/opt/ros/jazzy/share/rosidl_default_generators/cmake)
+[1.607s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.692s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.780s] -- Found rosidl_adapter: 4.6.9 (/opt/ros/jazzy/share/rosidl_adapter/cmake)
+[1.780s] -- Found std_msgs: 5.3.8 (/opt/ros/jazzy/share/std_msgs/cmake)
+[1.835s] -- Found geometry_msgs: 5.3.8 (/opt/ros/jazzy/share/geometry_msgs/cmake)
+[3.210s] -- Found ament_cmake_ros: 0.12.1 (/opt/ros/jazzy/share/ament_cmake_ros/cmake)
+[4.198s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[5.533s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[5.536s] -- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)
+[5.825s] -- Found PythonExtra: /usr/bin/python3  
+[6.743s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter Development NumPy Development.Module Development.Embed 
+[6.980s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[6.984s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[7.058s] -- Added test 'lint_cmake' to check CMake code style
+[7.065s] -- Added test 'xmllint' to check XML markup files
+[7.065s] -- Configuring done (7.0s)
+[7.186s] -- Generating done (0.1s)
+[7.228s] -- Build files have been written to: /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs
+[7.283s] Invoked command in '/tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/maggied/BBH/BlackBoxHelmet/helmet_ws/src/helmet_msgs -DCMAKE_INSTALL_PREFIX=/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs
+[7.287s] Invoking command in '/tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs -- -j1 -l1
+[7.447s] [  1%] Generating Rust code for ROS interfaces
+[9.563s] [  1%] Built target helmet_msgs__rs
+[9.627s] [  2%] Generating type hashes for ROS interfaces
+[11.398s] [  2%] Built target helmet_msgs__rosidl_generator_type_description
+[11.422s] [  3%] Generating C code for ROS interfaces
+[13.879s] [  3%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/pressure_array__description.c.o
+[14.006s] [  4%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/pressure_array__functions.c.o
+[14.158s] [  5%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/pressure_array__type_support.c.o
+[14.233s] [  6%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact__description.c.o
+[14.321s] [  6%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact__functions.c.o
+[14.430s] [  7%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact__type_support.c.o
+[14.489s] [  8%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_array__description.c.o
+[14.591s] [  9%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_array__functions.c.o
+[14.699s] [  9%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_array__type_support.c.o
+[14.814s] [ 10%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_severity__description.c.o
+[14.912s] [ 11%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_severity__functions.c.o
+[15.021s] [ 12%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_severity__type_support.c.o
+[15.158s] [ 12%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/fsr_array__description.c.o
+[15.264s] [ 13%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/fsr_array__functions.c.o
+[15.372s] [ 14%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/fsr_array__type_support.c.o
+[15.446s] [ 15%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/fsr_layout__description.c.o
+[15.524s] [ 15%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/fsr_layout__functions.c.o
+[15.610s] [ 16%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/fsr_layout__type_support.c.o
+[15.721s] [ 17%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/ground_truth__description.c.o
+[15.812s] [ 18%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/ground_truth__functions.c.o
+[15.957s] [ 18%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/ground_truth__type_support.c.o
+[16.068s] [ 19%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_label__description.c.o
+[16.158s] [ 20%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_label__functions.c.o
+[16.265s] [ 21%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_label__type_support.c.o
+[16.340s] [ 21%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_label_array__description.c.o
+[16.432s] [ 22%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_label_array__functions.c.o
+[16.516s] [ 23%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_label_array__type_support.c.o
+[16.587s] [ 23%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_event__description.c.o
+[16.705s] [ 24%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_event__functions.c.o
+[16.835s] [ 25%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/impact_event__type_support.c.o
+[16.949s] [ 26%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/ems_alert__description.c.o
+[17.111s] [ 26%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/ems_alert__functions.c.o
+[17.164s] [ 27%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_c.dir/rosidl_generator_c/helmet_msgs/msg/detail/ems_alert__type_support.c.o
+[17.189s] [ 28%] Linking C shared library libhelmet_msgs__rosidl_generator_c.so
+[17.304s] [ 28%] Built target helmet_msgs__rosidl_generator_c
+[17.353s] [ 29%] Generating C type support for eProsima Fast-RTPS
+[18.866s] [ 29%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/pressure_array__type_support_c.cpp.o
+[19.657s] [ 30%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact__type_support_c.cpp.o
+[20.587s] [ 31%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact_array__type_support_c.cpp.o
+[21.333s] [ 32%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact_severity__type_support_c.cpp.o
+[22.422s] [ 32%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/fsr_array__type_support_c.cpp.o
+[23.433s] [ 33%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/fsr_layout__type_support_c.cpp.o
+[24.349s] [ 34%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/ground_truth__type_support_c.cpp.o
+[25.306s] [ 34%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact_label__type_support_c.cpp.o
+[26.203s] [ 35%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact_label_array__type_support_c.cpp.o
+[27.119s] [ 36%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/impact_event__type_support_c.cpp.o
+[28.251s] [ 37%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/helmet_msgs/msg/detail/ems_alert__type_support_c.cpp.o
+[29.186s] [ 37%] Linking CXX shared library libhelmet_msgs__rosidl_typesupport_fastrtps_c.so
+[29.391s] [ 37%] Built target helmet_msgs__rosidl_typesupport_fastrtps_c
+[29.448s] [ 38%] Generating C introspection for ROS interfaces
+[31.306s] [ 39%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/pressure_array__type_support.c.o
+[31.394s] [ 39%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact__type_support.c.o
+[31.497s] [ 40%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact_array__type_support.c.o
+[31.593s] [ 41%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact_severity__type_support.c.o
+[31.685s] [ 42%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/fsr_array__type_support.c.o
+[31.791s] [ 42%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/fsr_layout__type_support.c.o
+[31.886s] [ 43%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/ground_truth__type_support.c.o
+[31.951s] [ 44%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact_label__type_support.c.o
+[32.154s] [ 44%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact_label_array__type_support.c.o
+[32.338s] [ 45%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/impact_event__type_support.c.o
+[32.465s] [ 46%] Building C object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/helmet_msgs/msg/detail/ems_alert__type_support.c.o
+[32.565s] [ 47%] Linking C shared library libhelmet_msgs__rosidl_typesupport_introspection_c.so
+[32.692s] [ 47%] Built target helmet_msgs__rosidl_typesupport_introspection_c
+[32.720s] [ 47%] Generating C type support dispatch for ROS interfaces
+[34.496s] [ 48%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/pressure_array__type_support.cpp.o
+[34.593s] [ 49%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact__type_support.cpp.o
+[34.668s] [ 50%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact_array__type_support.cpp.o
+[34.760s] [ 50%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact_severity__type_support.cpp.o
+[34.865s] [ 51%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/fsr_array__type_support.cpp.o
+[34.957s] [ 52%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/fsr_layout__type_support.cpp.o
+[35.044s] [ 52%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/ground_truth__type_support.cpp.o
+[35.174s] [ 53%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact_label__type_support.cpp.o
+[35.266s] [ 54%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact_label_array__type_support.cpp.o
+[35.385s] [ 55%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/impact_event__type_support.cpp.o
+[35.506s] [ 55%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/helmet_msgs/msg/ems_alert__type_support.cpp.o
+[35.606s] [ 56%] Linking CXX shared library libhelmet_msgs__rosidl_typesupport_c.so
+[35.727s] [ 56%] Built target helmet_msgs__rosidl_typesupport_c
+[35.776s] [ 56%] Generating C++ code for ROS interfaces
+[38.054s] [ 56%] Built target helmet_msgs__cpp
+[38.083s] [ 57%] Generating C++ type support for eProsima Fast-RTPS
+[40.480s] [ 58%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/pressure_array__type_support.cpp.o
+[41.437s] [ 59%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact__type_support.cpp.o
+[42.455s] [ 59%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact_array__type_support.cpp.o
+[43.454s] [ 60%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact_severity__type_support.cpp.o
+[44.390s] [ 61%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/fsr_array__type_support.cpp.o
+[45.364s] [ 62%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/fsr_layout__type_support.cpp.o
+[46.448s] [ 62%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/ground_truth__type_support.cpp.o
+[47.398s] [ 63%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact_label__type_support.cpp.o
+[48.371s] [ 64%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact_label_array__type_support.cpp.o
+[49.433s] [ 65%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/impact_event__type_support.cpp.o
+[51.344s] [ 65%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/helmet_msgs/msg/detail/dds_fastrtps/ems_alert__type_support.cpp.o
+[51.978s] [ 66%] Linking CXX shared library libhelmet_msgs__rosidl_typesupport_fastrtps_cpp.so
+[52.224s] [ 66%] Built target helmet_msgs__rosidl_typesupport_fastrtps_cpp
+[52.251s] [ 66%] Generating C++ introspection for ROS interfaces
+[54.277s] [ 67%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/pressure_array__type_support.cpp.o
+[54.970s] [ 68%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact__type_support.cpp.o
+[55.781s] [ 69%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact_array__type_support.cpp.o
+[56.585s] [ 69%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact_severity__type_support.cpp.o
+[57.246s] [ 70%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/fsr_array__type_support.cpp.o
+[57.879s] [ 71%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/fsr_layout__type_support.cpp.o
+[58.712s] [ 72%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/ground_truth__type_support.cpp.o
+[59.344s] [ 72%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact_label__type_support.cpp.o
+[59.955s] [ 73%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact_label_array__type_support.cpp.o
+[60.712s] [ 74%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/impact_event__type_support.cpp.o
+[61.509s] [ 75%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/helmet_msgs/msg/detail/ems_alert__type_support.cpp.o
+[62.296s] [ 75%] Linking CXX shared library libhelmet_msgs__rosidl_typesupport_introspection_cpp.so
+[62.525s] [ 75%] Built target helmet_msgs__rosidl_typesupport_introspection_cpp
+[62.556s] [ 76%] Generating C++ type support dispatch for ROS interfaces
+[64.294s] [ 77%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/pressure_array__type_support.cpp.o
+[64.875s] [ 77%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact__type_support.cpp.o
+[65.493s] [ 78%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact_array__type_support.cpp.o
+[66.108s] [ 79%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact_severity__type_support.cpp.o
+[66.753s] [ 80%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/fsr_array__type_support.cpp.o
+[67.336s] [ 80%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/fsr_layout__type_support.cpp.o
+[67.927s] [ 81%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/ground_truth__type_support.cpp.o
+[68.542s] [ 82%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact_label__type_support.cpp.o
+[69.122s] [ 83%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact_label_array__type_support.cpp.o
+[69.696s] [ 83%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/impact_event__type_support.cpp.o
+[70.458s] [ 84%] Building CXX object CMakeFiles/helmet_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/helmet_msgs/msg/ems_alert__type_support.cpp.o
+[71.043s] [ 85%] Linking CXX shared library libhelmet_msgs__rosidl_typesupport_cpp.so
+[71.158s] [ 85%] Built target helmet_msgs__rosidl_typesupport_cpp
+[71.227s] [ 85%] Built target helmet_msgs
+[71.354s] [ 85%] Built target ament_cmake_python_copy_helmet_msgs
+[71.731s] running egg_info
+[71.732s] creating helmet_msgs.egg-info
+[71.793s] writing helmet_msgs.egg-info/PKG-INFO
+[71.801s] writing dependency_links to helmet_msgs.egg-info/dependency_links.txt
+[71.802s] writing top-level names to helmet_msgs.egg-info/top_level.txt
+[71.802s] writing manifest file 'helmet_msgs.egg-info/SOURCES.txt'
+[71.891s] reading manifest file 'helmet_msgs.egg-info/SOURCES.txt'
+[71.892s] writing manifest file 'helmet_msgs.egg-info/SOURCES.txt'
+[71.930s] [ 85%] Built target ament_cmake_python_build_helmet_msgs_egg
+[71.995s] [ 86%] Generating Python code for ROS interfaces
+[76.263s] [ 86%] Built target helmet_msgs__py
+[76.357s] [ 87%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_pressure_array_s.c.o
+[76.635s] [ 87%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_s.c.o
+[77.153s] [ 88%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_array_s.c.o
+[77.598s] [ 89%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_severity_s.c.o
+[77.833s] [ 90%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_fsr_array_s.c.o
+[78.088s] [ 90%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_fsr_layout_s.c.o
+[78.505s] [ 91%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_ground_truth_s.c.o
+[78.805s] [ 92%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_label_s.c.o
+[79.079s] [ 93%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_label_array_s.c.o
+[79.320s] [ 93%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_impact_event_s.c.o
+[79.677s] [ 94%] Building C object CMakeFiles/helmet_msgs__rosidl_generator_py.dir/rosidl_generator_py/helmet_msgs/msg/_ems_alert_s.c.o
+[79.956s] [ 95%] Linking C shared library libhelmet_msgs__rosidl_generator_py.so
+[80.075s] [ 95%] Built target helmet_msgs__rosidl_generator_py
+[80.123s] [ 95%] Building C object CMakeFiles/helmet_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[80.404s] [ 96%] Linking C shared module rosidl_generator_py/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so
+[80.507s] [ 96%] Built target helmet_msgs_s__rosidl_typesupport_fastrtps_c
+[80.558s] [ 97%] Building C object CMakeFiles/helmet_msgs_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_introspection_c.c.o
+[80.819s] [ 98%] Linking C shared module rosidl_generator_py/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so
+[80.889s] [ 98%] Built target helmet_msgs_s__rosidl_typesupport_introspection_c
+[80.957s] [ 99%] Building C object CMakeFiles/helmet_msgs_s__rosidl_typesupport_c.dir/rosidl_generator_py/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_c.c.o
+[81.207s] [100%] Linking C shared module rosidl_generator_py/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so
+[81.291s] [100%] Built target helmet_msgs_s__rosidl_typesupport_c
+[81.337s] Invoked command in '/tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs -- -j1 -l1
+[81.399s] Invoking command in '/tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs
+[81.416s] -- Install configuration: ""
+[81.416s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/ament_index/resource_index/rosidl_interfaces/helmet_msgs
+[81.417s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/PressureArray.json
+[81.445s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/Impact.json
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactArray.json
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactSeverity.json
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/FsrArray.json
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/FsrLayout.json
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/GroundTruth.json
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactLabel.json
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactLabelArray.json
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactEvent.json
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/EmsAlert.json
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_event.h
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_generator_c__visibility_control.h
+[81.446s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_label_array.h
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/fsr_array.h
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_array.h
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/ems_alert.h
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact.h
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_severity.h
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/pressure_array.h
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__type_support.c
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__struct.h
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__functions.h
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__functions.c
+[81.447s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__functions.h
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__type_support.c
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__functions.h
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__type_support.h
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__functions.c
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__type_support.h
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__type_support.h
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.c
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__struct.h
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__struct.h
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__functions.h
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__functions.c
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__description.c
+[81.448s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.h
+[81.449s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__description.c
+[81.449s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__description.c
+[81.449s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__functions.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__functions.c
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__functions.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__description.c
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__struct.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__description.c
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__struct.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__functions.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__functions.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__description.c
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__type_support.c
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__struct.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__type_support.h
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__description.c
+[81.450s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__type_support.c
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__functions.h
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__description.c
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__struct.h
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__struct.h
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__functions.c
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__functions.c
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.c
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__type_support.h
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__functions.h
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__functions.c
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__functions.c
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__description.c
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__functions.h
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__type_support.h
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__struct.h
+[81.451s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__type_support.c
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__type_support.c
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__description.c
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__functions.c
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__type_support.h
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__functions.c
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.c
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__struct.h
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__struct.h
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__type_support.c
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__functions.c
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.c
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__description.c
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/fsr_layout.h
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_label.h
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/ground_truth.h
+[81.452s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/environment/library_path.sh
+[81.454s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/environment/library_path.dsv
+[81.455s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_c.so
+[81.455s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_c.so" to ""
+[81.456s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[81.456s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[81.456s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[81.456s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[81.457s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__rosidl_typesupport_fastrtps_c.h
+[81.457s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__rosidl_typesupport_fastrtps_c.h
+[81.457s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__rosidl_typesupport_fastrtps_c.h
+[81.458s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__rosidl_typesupport_fastrtps_c.h
+[81.462s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_fastrtps_c.h
+[81.463s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_fastrtps_c.h
+[81.463s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__rosidl_typesupport_fastrtps_c.h
+[81.463s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_fastrtps_c.h
+[81.463s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_fastrtps_c.h
+[81.463s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__rosidl_typesupport_fastrtps_c.h
+[81.463s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__rosidl_typesupport_fastrtps_c.h
+[81.463s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_c.so
+[81.464s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_c.so" to ""
+[81.464s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[81.464s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[81.472s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__type_support.c
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_introspection_c.h
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__type_support.c
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.c
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__rosidl_typesupport_introspection_c.h
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_introspection_c.h
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_introspection_c.h
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__rosidl_typesupport_introspection_c.h
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__type_support.c
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__rosidl_typesupport_introspection_c.h
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__rosidl_typesupport_introspection_c.h
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__type_support.c
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__rosidl_typesupport_introspection_c.h
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__rosidl_typesupport_introspection_c.h
+[81.472s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.c
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__rosidl_typesupport_introspection_c.h
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_introspection_c.h
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__type_support.c
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__type_support.c
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.c
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__type_support.c
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.c
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_c.so
+[81.473s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_c.so" to ""
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_c.so
+[81.473s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_c.so" to ""
+[81.473s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[81.473s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/fsr_layout.hpp
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/pressure_array.hpp
+[81.473s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_event.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_label_array.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/ems_alert.hpp
+[81.474s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__type_support.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__traits.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__traits.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__traits.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__traits.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__type_support.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__type_support.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__builder.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__builder.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__traits.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__traits.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__struct.hpp
+[81.474s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__type_support.hpp
+[81.475s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__type_support.hpp
+[81.476s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.hpp
+[81.476s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__struct.hpp
+[81.477s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__type_support.hpp
+[81.477s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.hpp
+[81.477s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__builder.hpp
+[81.514s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__traits.hpp
+[81.514s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__builder.hpp
+[81.514s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__struct.hpp
+[81.514s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__builder.hpp
+[81.514s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__traits.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__builder.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__struct.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__struct.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__builder.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__struct.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__type_support.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__traits.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__builder.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__traits.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__struct.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__struct.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__traits.hpp
+[81.515s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__builder.hpp
+[81.516s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.hpp
+[81.516s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__builder.hpp
+[81.516s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__builder.hpp
+[81.516s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.hpp
+[81.516s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__struct.hpp
+[81.516s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__struct.hpp
+[81.525s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__struct.hpp
+[81.525s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/ground_truth.hpp
+[81.525s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_generator_cpp__visibility_control.hpp
+[81.526s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact.hpp
+[81.526s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/fsr_array.hpp
+[81.526s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_label.hpp
+[81.526s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_severity.hpp
+[81.526s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/impact_array.hpp
+[81.526s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[81.526s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[81.526s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[81.526s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_fastrtps_cpp.hpp
+[81.527s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/dds_fastrtps
+[81.527s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__rosidl_typesupport_fastrtps_cpp.hpp
+[81.527s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__rosidl_typesupport_fastrtps_cpp.hpp
+[81.527s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_fastrtps_cpp.hpp
+[81.527s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_fastrtps_cpp.hpp
+[81.527s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_fastrtps_cpp.hpp
+[81.527s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__rosidl_typesupport_fastrtps_cpp.hpp
+[81.528s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__rosidl_typesupport_fastrtps_cpp.hpp
+[81.528s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__rosidl_typesupport_fastrtps_cpp.hpp
+[81.528s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__rosidl_typesupport_fastrtps_cpp.hpp
+[81.528s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__rosidl_typesupport_fastrtps_cpp.hpp
+[81.528s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[81.529s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_cpp.so
+[81.529s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_fastrtps_cpp.so" to ""
+[81.529s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs
+[81.529s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg
+[81.534s] -- Up-to-date: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail
+[81.535s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__rosidl_typesupport_introspection_cpp.hpp
+[81.536s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__rosidl_typesupport_introspection_cpp.hpp
+[81.537s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__rosidl_typesupport_introspection_cpp.hpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__rosidl_typesupport_introspection_cpp.hpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__rosidl_typesupport_introspection_cpp.hpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__rosidl_typesupport_introspection_cpp.hpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/pressure_array__type_support.cpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__type_support.cpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__rosidl_typesupport_introspection_cpp.hpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__type_support.cpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label_array__type_support.cpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__type_support.cpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__type_support.cpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_event__type_support.cpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact__rosidl_typesupport_introspection_cpp.hpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_array__type_support.cpp
+[81.545s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ems_alert__rosidl_typesupport_introspection_cpp.hpp
+[81.546s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_array__rosidl_typesupport_introspection_cpp.hpp
+[81.546s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/ground_truth__type_support.cpp
+[81.546s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_severity__type_support.cpp
+[81.547s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/impact_label__type_support.cpp
+[81.548s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/include/helmet_msgs/helmet_msgs/msg/detail/fsr_layout__rosidl_typesupport_introspection_cpp.hpp
+[81.548s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_cpp.so
+[81.549s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_introspection_cpp.so" to ""
+[81.549s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_cpp.so
+[81.550s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_typesupport_cpp.so" to ""
+[81.550s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/environment/pythonpath.sh
+[81.554s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/environment/pythonpath.dsv
+[81.554s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/SOURCES.txt
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/top_level.txt
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/dependency_links.txt
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs-0.0.0-py3.12.egg-info/PKG-INFO
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/__init__.py
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_label_s.c
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_s.c
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/__init__.py
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact.py
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_ground_truth_s.c
+[81.555s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_pressure_array_s.c
+[81.556s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_array_s.c
+[81.556s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_label_array_s.c
+[81.556s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_label_array.py
+[81.557s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_ems_alert.py
+[81.557s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_fsr_layout_s.c
+[81.557s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_array.py
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_fsr_array.py
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_ems_alert_s.c
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_severity_s.c
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_severity.py
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_pressure_array.py
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_fsr_array_s.c
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_fsr_layout.py
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_label.py
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_event.py
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_event_s.c
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_ground_truth.py
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_c.c
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_fastrtps_c.c
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so
+[81.560s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/_helmet_msgs_s.ep.rosidl_typesupport_introspection_c.c
+[81.682s] Listing '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/__init__.py'...
+[81.682s] Listing '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/__init__.py'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_ems_alert.py'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_fsr_array.py'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_fsr_layout.py'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_ground_truth.py'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact.py'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_array.py'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_event.py'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_label.py'...
+[81.682s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_label_array.py'...
+[81.683s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_impact_severity.py'...
+[81.683s] Compiling '/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/msg/_pressure_array.py'...
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so
+[81.700s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_fastrtps_c.so" to ""
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so
+[81.700s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_introspection_c.so" to ""
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so
+[81.700s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/python3.12/site-packages/helmet_msgs/helmet_msgs_s__rosidl_typesupport_c.so" to ""
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_py.so
+[81.700s] -- Set non-toolchain portion of runtime path of "/tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/lib/libhelmet_msgs__rosidl_generator_py.so" to ""
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/rust
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/rust/Cargo.toml
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/rust/src
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/rust/src/msg
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/rust/src/msg/rmw.rs
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/rust/src/msg.rs
+[81.700s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/rust/src/lib.rs
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/rust/build.rs
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/PressureArray.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/Impact.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactArray.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactSeverity.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/FsrArray.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/FsrLayout.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/GroundTruth.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactLabel.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactLabelArray.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactEvent.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/EmsAlert.idl
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/PressureArray.msg
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/Impact.msg
+[81.701s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactArray.msg
+[81.702s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactSeverity.msg
+[81.703s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/FsrArray.msg
+[81.703s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/FsrLayout.msg
+[81.703s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/GroundTruth.msg
+[81.704s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactLabel.msg
+[81.704s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactLabelArray.msg
+[81.704s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/ImpactEvent.msg
+[81.705s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/msg/EmsAlert.msg
+[81.705s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/ament_index/resource_index/package_run_dependencies/helmet_msgs
+[81.727s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/ament_index/resource_index/parent_prefix_path/helmet_msgs
+[81.727s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/environment/ament_prefix_path.sh
+[81.727s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/environment/ament_prefix_path.dsv
+[81.727s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/environment/path.sh
+[81.727s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/environment/path.dsv
+[81.727s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/local_setup.bash
+[81.727s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/local_setup.sh
+[81.727s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/local_setup.zsh
+[81.727s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/local_setup.dsv
+[81.736s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/package.dsv
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/ament_index/resource_index/packages/helmet_msgs
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_cExport.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_cExport-noconfig.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cExport.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cExport.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cExport.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cExport-noconfig.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_cppExport.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cppExport.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[81.740s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cppExport.cmake
+[81.741s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[81.741s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cppExport.cmake
+[81.741s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgs__rosidl_typesupport_cppExport-noconfig.cmake
+[81.741s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_pyExport.cmake
+[81.741s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/export_helmet_msgs__rosidl_generator_pyExport-noconfig.cmake
+[81.741s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake-extras.cmake
+[81.741s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_dependencies-extras.cmake
+[81.741s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_include_directories-extras.cmake
+[81.743s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_libraries-extras.cmake
+[81.743s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/ament_cmake_export_targets-extras.cmake
+[81.743s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[81.743s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[81.743s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/rosidl_cmake_aggregate_target-extras.cmake
+[81.743s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgsConfig.cmake
+[81.743s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/cmake/helmet_msgsConfig-version.cmake
+[81.744s] -- Installing: /tmp/claude-1000/s/839111095711/scratchpad/install/helmet_msgs/share/helmet_msgs/package.xml
+[81.744s] Invoked command in '/tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /tmp/claude-1000/s/839111095711/scratchpad/build/helmet_msgs

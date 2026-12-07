@@ -90,6 +90,7 @@ impact_estimator:
                                     # nothing is hitting, and subtracted
 
     imu_includes_gravity: true      # the simulated accelerometer includes +1 g (confirmed)
+    orientation_topic: ''           # '' = from /helmet/imu; '/ekf/orientation' = Mack's EKF
     imu_buffer_s: 0.1               # IMU history for the metrics; 95% of football head impacts last
                                     # 5.5-13.7 ms [Greenwald 2008], so 0.1 s holds a whole pulse
     # SAE J211 channel frequency class (CFC) filters, applied (zero phase) to the IMU buffer

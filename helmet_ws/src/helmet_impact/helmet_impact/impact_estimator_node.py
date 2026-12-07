@@ -20,6 +20,8 @@
 from geometry_msgs.msg import (Point, PointStamped, QuaternionStamped, TransformStamped, Vector3,
                                Vector3Stamped)
 from helmet_msgs.msg import Impact, ImpactArray, ImpactSeverity, PressureArray
+from bisect import bisect_left, bisect_right
+
 import numpy as np
 import rclpy
 import rclpy.executors
@@ -124,6 +126,15 @@ class ImpactEstimator(Node):
 
         self.imu_includes_gravity = self.get_parameter('imu_includes_gravity').value
         self.imu_buffer_s = self.get_parameter('imu_buffer_s').value
+        # /helmet/pressure and /helmet/imu are separate topics: under load the IMU reading for a
+        # moment can be processed after the pressure reading, so the hit was not in the IMU
+        # history yet and HIC read ~0 (Adhi's live test). Each pressure reading's injury
+        # measures now wait until the IMU has reached its time stamp (at most imu_wait_s), and
+        # use the imu_buffer_s of IMU before that stamp -- exactly the window used when the data
+        # arrive in order, so in-order results are unchanged.
+        self.declare_parameter('imu_wait_s', 1.0)
+        self.imu_wait_s = self.get_parameter('imu_wait_s').value
+        self.pending_severity = []    # (time, stamp, number of hits, strongest location)
         self.hic_window = self.get_parameter('hic_window_s').value
         self.accel_cfc = self.get_parameter('accel_cfc').value
         self.gyro_cfc = self.get_parameter('gyro_cfc').value
@@ -233,7 +244,7 @@ class ImpactEstimator(Node):
         self.imu_times.append(t)
         self.imu_accels.append(accel_centre)
         self.imu_omegas.append(omega)
-        while t - self.imu_times[0] > self.imu_buffer_s:
+        while t - self.imu_times[0] > self.imu_buffer_s + self.imu_wait_s:
             self.imu_times.pop(0)
             self.imu_accels.pop(0)
             self.imu_omegas.pop(0)
@@ -247,11 +258,22 @@ class ImpactEstimator(Node):
          tf.transform.rotation.z, tf.transform.rotation.w) = self.q_world_helmet
         self.tf_broadcaster.sendTransform(tf)
 
-    def filtered_imu(self):
-        # IMU history with the SAE J211 filter applied
-        times = np.array(self.imu_times)
-        accels = np.array(self.imu_accels)
-        omegas = np.array(self.imu_omegas)
+        # injury measures for pressure readings that were waiting for this IMU data
+        self.flush_severity()
+
+    def filtered_imu(self, t_end=None):
+        # The imu_buffer_s of IMU history up to t_end (default: the newest reading), with the
+        # SAE J211 filter applied. Only that window is filtered, so keeping a longer history
+        # (for late IMU data) costs nothing extra.
+        if t_end is None:
+            t_end = self.imu_times[-1] if self.imu_times else 0.0
+        i1 = bisect_right(self.imu_times, t_end + 1e-9)
+        i0 = bisect_left(self.imu_times, t_end - self.imu_buffer_s - 1e-6, 0, i1)
+        while i0 < i1 and t_end - self.imu_times[i0] > self.imu_buffer_s:
+            i0 += 1                   # same edge rule as the original trimming
+        times = np.array(self.imu_times[i0:i1])
+        accels = np.array(self.imu_accels[i0:i1])
+        omegas = np.array(self.imu_omegas[i0:i1])
         if len(times) >= 3:
             dt = np.median(np.diff(times))     # time between readings
             if dt > 0:
@@ -378,11 +400,29 @@ class ImpactEstimator(Node):
         for best in finished:
             self.publish_impact_summary(best)
 
-        # 5. injury measures from the IMU history
+        # 5. injury measures from the IMU history, once the IMU has reached this time stamp
+        self.pending_severity.append((stamp_to_sec(msg.header.stamp), msg.header.stamp,
+                                      len(groups), strongest_location))
+        self.flush_severity()
+
+    def flush_severity(self):
+        # Publish /helmet/severity for each waiting pressure reading once the IMU has caught up
+        # with it (or it has waited imu_wait_s of pressure readings), oldest first.
+        while self.pending_severity:
+            t_p, stamp, num_impacts, strongest_location = self.pending_severity[0]
+            imu_behind = bool(self.imu_times) and self.imu_times[-1] < t_p
+            waited_too_long = self.pending_severity[-1][0] - t_p >= self.imu_wait_s
+            if imu_behind and not waited_too_long:
+                return                # the IMU for this moment hasn't arrived yet
+            self.pending_severity.pop(0)
+            self.publish_severity(t_p, stamp, num_impacts, strongest_location)
+
+    def publish_severity(self, t_p, stamp, num_impacts, strongest_location):
+        times, accels, omegas = self.filtered_imu(t_p)
         severity = ImpactSeverity()
-        severity.header.stamp = msg.header.stamp
+        severity.header.stamp = stamp
         severity.header.frame_id = self.helmet_frame
-        severity.num_impacts = len(groups)
+        severity.num_impacts = num_impacts
 
         peak_g = rot = hic15 = si = bric_value = icp = 0.0
         if len(times) > 0:

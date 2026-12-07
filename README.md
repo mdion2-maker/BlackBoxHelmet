@@ -23,7 +23,14 @@
 
 **Done from Maggie's list (Adhi):** hits now reach the −45° rim; sim head mass = 4.32 kg (helmet stays 1.4 kg, motorcycle); crash report uses `/impact/location` + `/impact/force`; Ctrl-C error silenced; evaluation, sweeps and demo screenshot re-run with 13 sensors.
 
-**Adhi → Maggie:** your `/impact/location` and `/impact/force` match the truth very well live (0–1°, within 3 %). But `/helmet/severity` HIC reads ~0 on some hits you located correctly (61 g hit: 0.24 vs 137). Likely the IMU samples for that moment arrive after the pressure sample, so the pulse isn't in your IMU buffer yet; compute metrics only once the IMU buffer has passed the hit's end. Details in `helmet_ws/README_adhi.md`.
+**Adhi → Maggie (Dec 7): changes to your files, please review.** Asked by Adhi, done by Claude for him; all your tests pass and the results with in-order data are bit-for-bit unchanged (checked on 3 scenarios):
+1. **Speed:** `impact_math.cfc_filter` now caches the Butterworth design (`_butter2`). It was redesigned twice per pressure reading, a third of the node's time; the node went from **0.7× to 1.8× real time** at 1 kHz, so it no longer falls behind.
+2. **Late IMU data:** `/helmet/severity` for each pressure reading now waits until the IMU has reached that reading's time stamp (at most `imu_wait_s`, 1 s), then uses the same 0.1 s window as before. Under load the IMU sample can be processed after the pressure sample; before, the hit wasn't in the buffer yet and HIC read ~0 live (61 g hit: 0.24 vs 137). New test `test/test_late_imu.py` (IMU 20 ms late: same severity at every stamp; the old code was off by the full 1410 at the hit).
+3. **Live result now:** location 0–1° from the truth, force within 2 %, HIC equal to the detector's (17/17, 10/10, 137/137, 1410/1410).
+
+**Adhi → Mack (Dec 7):** your EKF is wired in as you suggested. `full_system.launch.py` and `demo.launch.py` have `ekf:=true` (the default when `helmet_ekf` is built): starts your launch, turns the `team_stubs` EKF off, and runs the new **`helmet_imu_bridge`**, which builds Maggie's `/helmet/imu` from `/imu/data_raw` + your `/ekf/orientation` (slerp to each IMU stamp) + `/imu/high_g` when the ±16 g accel clips. So Maggie's node now uses your orientation instead of simulator ground truth. Your 20 tests pass; no changes to your files.
+
+**Note for everyone:** if live runs suddenly slow down or lose messages after many Ctrl-C/killed runs, Fast DDS may have stale shared-memory files: `ros2 daemon stop && rm -f /dev/shm/fastrtps_*` (only with no ROS nodes running).
 
 ---
 
@@ -33,7 +40,7 @@
 |---|---|
 | `helmet_ws/src/helmet_sim/` | Simulator: ground truth, IMU / high-g / mag / FSR sensor models, 16 scenarios, bag/CSV/MAT export |
 | `helmet_ws/src/impact_detection/` | Impact detector, HIC15 / GSI / BrIC, severity, false-impact rejection, black-box logger, EMS alert stub |
-| `helmet_ws/src/team_stubs/` | **Placeholder** EKF / localization / dead-reckoning nodes (ground-truth based) for integration testing; to be replaced by the real nodes |
+| `helmet_ws/src/team_stubs/` | **Placeholder** nodes for whatever teammate node isn't running. With Maggie's and Mack's packages built, only the dead-reckoning stub (Mike) is still used |
 | `helmet_ws/src/helmet_msgs/` | Shared package: Adhi's messages added (`FsrArray`, `FsrLayout`, `GroundTruth`, `ImpactLabel(Array)`, `ImpactEvent`, `EmsAlert`) alongside Maggie's, which are unchanged |
 | `helmet_ws/src/tools/`, `helmet_ws/src/tests/` | Batch evaluation, sweeps, bag_to_csv, MATLAB loader; 98 pytest tests |
 | `helmet_ws/docs/INTERFACES.md` | Proposed topics, units and frames |

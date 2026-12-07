@@ -24,5 +24,6 @@ setup(
         "logger_node = impact_detection.logger_node:main",
         "ems_node = impact_detection.ems_node:main",
         "viz_node = impact_detection.viz_node:main",
+        "imu_bridge_node = impact_detection.imu_bridge_node:main",
     ]},
 )

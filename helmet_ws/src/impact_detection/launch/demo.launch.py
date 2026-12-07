@@ -19,11 +19,12 @@ def generate_launch_description():
     share = Path(get_package_share_directory("impact_detection"))
     args = [DeclareLaunchArgument(n, default_value=v) for n, v in [
         ("scenario", "motorcycle_crash"), ("seed", "0"), ("real_time_factor", "0.5"),
-        ("output_dir", "~/helmet_logs"), ("stubs", "true"), ("maggie", "true"), ("linger_s", "60.0")]]
+        ("output_dir", "~/helmet_logs"), ("stubs", "true"), ("maggie", "true"), ("ekf", "true"),
+        ("linger_s", "60.0")]]
     full = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(str(share / "launch" / "full_system.launch.py")),
         launch_arguments={k: LC(k) for k in ("scenario", "seed", "real_time_factor", "output_dir",
-                                             "stubs", "maggie", "linger_s")}.items())
+                                             "stubs", "maggie", "ekf", "linger_s")}.items())
     viz = Node(package="impact_detection", executable="viz_node", name="demo_viz", output="screen",
                parameters=[{"use_sim_time": True}])
     rviz = Node(package="rviz2", executable="rviz2", name="rviz2", output="log",

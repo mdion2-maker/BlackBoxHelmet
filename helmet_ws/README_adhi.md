@@ -15,9 +15,10 @@ helmet_ws/src/
   impact_detection/   metrics.py, severity.py, detector.py, ems.py, blackbox.py,
                       offline.py, evaluation.py                                         <- pure Python
                       detector_node.py, logger_node.py, ems_node.py                     <- thin ROS wrappers
-  team_stubs/         PLACEHOLDER ekf / localization / dead-reckoning (ground-truth based)
+                      imu_bridge_node.py (Maggie's /helmet/imu from Mack's EKF), viz_node.py (demo)
+  team_stubs/         PLACEHOLDER for teammate nodes not running (now only Mike's dead reckoning)
   tools/              run_batch.py, evaluate.py, sweep.py, bag_to_csv.py, load_helmet_run.m
-  tests/              102 pytest tests (metrics first: fast HIC == brute-force HIC)
+  tests/              104 pytest tests (metrics first: fast HIC == brute-force HIC)
 docs/INTERFACES.md    topic/units/frames contract to confirm with the team on Nov 19
 ```
 
@@ -41,7 +42,9 @@ Each run folder contains `bag/` (mcap; replay with `ros2 bag play data/<run>/bag
 `csv/<topic>.csv`, `<run>.mat`, `labels.json` (true impacts) and `scenario.json` (every random
 draw, so the run is reproducible). In MATLAB: `run = load_helmet_run('data/motorcycle_crash_s0')`.
 
-**Live system: sim + detector + black box + EMS stub + placeholder teammates:**
+**Live system: sim + detector + black box + EMS stub + Mack's EKF + Maggie's estimator**
+(each teammate package is used if it is built; `ekf:=false` / `maggie:=false` switch back to
+the placeholder; Mike's dead reckoning is still the placeholder):
 
 ```bash
 ros2 launch impact_detection full_system.launch.py scenario:=motorcycle_crash seed:=0 output_dir:=$HOME/helmet_logs
@@ -219,8 +222,10 @@ interesting one. The sweeps below show where the system breaks.
   head–neck–torso model, and the resting pose after a crash comes from free tumbling (it can
   end "upright").
 * Tosses onto soft surfaces can't be distinguished from head impacts without the FSR wear check.
-* Teammate topic types are proposals (`docs/INTERFACES.md`). `team_stubs` uses ground truth
-  and must be replaced by the real nodes.
+* Mack's EKF and Maggie's estimator are integrated; Mike's dead reckoning is still the
+  ground-truth placeholder in `team_stubs` (`/head_motion/metrics`).
+* The EKF has no magnetometer, so its yaw is relative to the starting heading (roll and pitch,
+  which Maggie's gravity removal needs, are absolute).
 * Python at 1 kHz × 3 topics holds real time on 4 cores with EventsExecutor. Moving the
   detector to C++ would add headroom on embedded hardware.
 
@@ -277,3 +282,18 @@ so the pulse isn't in the buffer yet. Fix used in Adhi's detector (`detector.py`
 `_aux_ready`): only compute metrics once the IMU buffer's newest stamp has passed the hit's
 end, or wait a short time (~0.5 s) for it.
 
+
+### Team integration (Dec 7)
+* **Mack's `helmet_ekf`** runs in `full_system.launch.py` / `demo.launch.py` (`ekf:=true`, the
+  default when built); the EKF stub is switched off. `helmet_imu_bridge` builds Maggie's
+  `/helmet/imu` from `/imu/data_raw`, Mack's `/ekf/orientation` (slerp to each stamp) and
+  `/imu/high_g` on clipped samples, and forwards `/helmet/pressure` right after the matching IMU
+  sample. The black box records `/ekf/*` in every crash log.
+* **Maggie's node** (changes reviewed in the team README): Butterworth design cached (0.7× →
+  1.8× real time) and severity computed only once the IMU has reached each pressure sample's
+  stamp. Live with the EKF in the loop: her HIC equals the detector's on every hit
+  (17/17, 10/10, 137/137, 1410/1410), location 0–1° from truth, force within 2 %.
+* Two bugs found and fixed on the way: the bridge first passed clipped ±16 g samples before
+  their high-g reading arrived (HIC read 11 instead of 1410), and stale Fast DDS shared-memory
+  files from killed runs made the whole system run at 0.4–0.8× real time
+  (`ros2 daemon stop && rm -f /dev/shm/fastrtps_*` with no nodes running).

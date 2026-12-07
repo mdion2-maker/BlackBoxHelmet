@@ -7,6 +7,7 @@
 # Pressures are in kPa, lengths in m, forces in N, accelerations in m/s^2 unless noted.
 
 import math
+from functools import lru_cache
 
 import numpy as np
 from scipy.signal import butter, filtfilt
@@ -379,8 +380,15 @@ def cfc_filter(x, fs_hz, cfc):
     design_freq = 2.0775 * cfc
     if cfc <= 0 or len(x) < 10 or design_freq >= fs_hz / 2:
         return x
-    b, a = butter(2, design_freq, fs=fs_hz)
+    b, a = _butter2(design_freq, fs_hz)
     return filtfilt(b, a, x, axis=0)
+
+
+@lru_cache(maxsize=64)
+def _butter2(design_freq, fs_hz):
+    # The filter design is the same for every reading at a steady sample rate; designing it
+    # once instead of twice per pressure reading was a third of the node's time at 1 kHz.
+    return butter(2, design_freq, fs=fs_hz)
 
 
 # ---------------------------------------------------------------------------

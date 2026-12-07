@@ -46,6 +46,10 @@ class HelmetSim(Node):
         # `ros2 run helmet_sim generate` always contain full-rate truth
         gt_rate = float(p("ground_truth_rate_hz", 100.0).value)
         self.pub_maggie = bool(p("publish_helmet_topics", True).value)  # /helmet/pressure, /helmet/imu
+        # /helmet/imu with ground-truth orientation; off when helmet_imu_bridge builds it from the EKF
+        self.pub_helmet_imu = self.pub_maggie and bool(p("publish_helmet_imu", True).value)
+        # with the bridge, pressure goes to a raw topic and the bridge forwards it in step with IMU
+        self.pressure_topic = p("helmet_pressure_topic", "/helmet/pressure").value
         overrides_s = p("overrides", "").value
         overrides = yaml.safe_load(overrides_s) if overrides_s else None
         if self.get_parameter("use_sim_time").value:
@@ -72,8 +76,9 @@ class HelmetSim(Node):
         self.p_mag = self.create_publisher(MagneticField, "/imu/mag", sensor_qos)
         self.p_fsr = self.create_publisher(FsrArray, "/fsr/array", sensor_qos)
         if self.pub_maggie:
-            self.p_kpa = self.create_publisher(PressureArray, "/helmet/pressure", sensor_qos)
-            self.p_himu = self.create_publisher(Imu, "/helmet/imu", sensor_qos)
+            self.p_kpa = self.create_publisher(PressureArray, self.pressure_topic, sensor_qos)
+            if self.pub_helmet_imu:
+                self.p_himu = self.create_publisher(Imu, "/helmet/imu", sensor_qos)
         self.p_layout = self.create_publisher(FsrLayout, "/fsr/layout", latched)
         self.p_labels = self.create_publisher(ImpactLabelArray, "/sim/labels", latched)
         self.p_scn = self.create_publisher(String, "/sim/scenario", latched)
@@ -110,7 +115,7 @@ class HelmetSim(Node):
         self.q_hg = [ser(f.high_g(k)) for k in range(n)] if "high_g" in s else None
         self.q_fsr = [ser(f.fsr(k)) for k in range(n)] if "fsr" in s else None
         self.q_kpa = [ser(f.pressure(k)) for k in range(n)] if (self.pub_maggie and "fsr" in s) else None
-        self.q_himu = [ser(f.helmet_imu(k)) for k in range(n)] if self.pub_maggie else None
+        self.q_himu = [ser(f.helmet_imu(k)) for k in range(n)] if self.pub_helmet_imu else None
         # sample index at/after which each mag message is due
         self.mag_at = {}
         for j, tm in enumerate(f.mag_t):

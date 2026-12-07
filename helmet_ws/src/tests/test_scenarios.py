@@ -74,3 +74,18 @@ def test_crash_comes_to_rest():
     r = simulate("motorcycle_crash", seed=4)
     assert np.allclose(r.truth_out["v"][-100:], 0.0, atol=1e-6)
     assert r.labels[0]["peak_linear_accel_g"] > 30
+
+
+def test_contact_force_split_into_normal_and_tangential():
+    for seed in range(5):
+        (lab,) = simulate("oblique_hit", seed=seed).labels
+        n, t, f = lab["contact_normal_force_n"], lab["contact_tangential_force_n"], lab["contact_force_n"]
+        assert n ** 2 + t ** 2 == pytest.approx(f ** 2, rel=1e-6)
+        assert t > 0.5 * n  # 35-65 deg glancing hits have a big sliding part
+    (lab,) = simulate("single_high_hit", seed=0).labels
+    assert lab["contact_tangential_force_n"] < 0.5 * lab["contact_normal_force_n"]
+
+
+def test_random_hits_reach_the_neck_rim():
+    els = [L["elevation_deg"] for s in range(40) for L in simulate("single_low_hit", seed=s).labels]
+    assert min(els) < -25 and min(els) >= -45.0 - 1e-6

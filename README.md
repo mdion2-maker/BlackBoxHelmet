@@ -98,6 +98,15 @@ Full answers in `helmet_ws/README_adhi.md`.
 2. Can the true values split each hit into the push into the shell and the sideways (friction) force, so Maggie can check her tangential force?
 3. The sim's head frame is `head` and Maggie's node uses `helmet_link`. Should they be the same name?
 
+**Adhi's answers** (details in `helmet_ws/README_adhi.md`):
+1. It's the 1 kHz sampling. On noise-free pulses sampled like the sim: 4 ms −22 to −25 %, 6 ms −10 to −14 %, 10 ms −4 %. A ~5–6 ms hard hit losing 15 % fits. At 2 kHz a 6 ms pulse is −3 %.
+2. Yes, done: labels now have `contact_normal_force_n` (into the shell) and `contact_tangential_force_n` (sliding), in `/sim/labels` and `labels.json`.
+3. Keep both. `head` is the sim's true pose and `helmet_link` is your node's estimate. Both are children of `world`, so there's no TF clash, and RViz can show truth and estimate together.
+
+**Done from Maggie's list (Adhi):** hits now reach the −45° rim; sim head mass = 4.32 kg (helmet stays 1.4 kg, motorcycle); crash report uses `/impact/location` + `/impact/force`; Ctrl-C error silenced; evaluation, sweeps and demo screenshot re-run with 13 sensors.
+
+**Adhi → Maggie:** your `/impact/location` and `/impact/force` match the truth very well live (0–1°, within 3 %). But `/helmet/severity` HIC reads ~0 on some hits you located correctly (61 g hit: 0.24 vs 137). Likely the IMU samples for that moment arrive after the pressure sample, so the pulse isn't in your IMU buffer yet; compute metrics only once the IMU buffer has passed the hit's end. Details in `helmet_ws/README_adhi.md`.
+
 ---
 
 ## Adhi's part: simulator, impact detection, black box, EMS stub

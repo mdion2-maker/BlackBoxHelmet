@@ -17,7 +17,7 @@ helmet_ws/src/
                       detector_node.py, logger_node.py, ems_node.py                     <- thin ROS wrappers
   team_stubs/         PLACEHOLDER ekf / localization / dead-reckoning (ground-truth based)
   tools/              run_batch.py, evaluate.py, sweep.py, bag_to_csv.py, load_helmet_run.m
-  tests/              98 pytest tests (metrics first: fast HIC == brute-force HIC)
+  tests/              102 pytest tests (metrics first: fast HIC == brute-force HIC)
 docs/INTERFACES.md    topic/units/frames contract to confirm with the team on Nov 19
 ```
 
@@ -79,9 +79,9 @@ ros2 bag play data/motorcycle_crash_s0/bag --clock
 
 ```bash
 python3 -m pytest src/tests -q
-python3 src/tools/run_batch.py --n 40 --out results/baseline.jsonl      # 15 scenarios x 40 seeds
-python3 src/tools/evaluate.py results/baseline.jsonl --out results/eval_baseline
-python3 src/tools/sweep.py --n 12 --out results/sweeps
+python3 src/tools/run_batch.py --n 40 --out /tmp/baseline.jsonl         # 16 scenarios x 40 seeds
+python3 src/tools/evaluate.py /tmp/baseline.jsonl --out results_adhi/eval_baseline
+python3 src/tools/sweep.py --n 12 --out results_adhi/sweeps
 ```
 
 ## Scenarios
@@ -173,14 +173,14 @@ logs its effective real-time factor every 5 s so overload is never silent.
 ## Results
 
 ### Baseline: 640 randomized runs (16 scenarios × 40 seeds), nominal sensors
-Full report: `results/eval_baseline/report.md` (confusion matrices, HIC scatter, latency, example crash).
+Full report: `results_adhi/eval_baseline/report.md` (confusion matrices, HIC scatter, latency, example crash).
 
 | Metric | Value |
 |---|---|
 | Precision / recall (real head impacts ≥ 10 g) | **1.000 / 1.000** (320 TP events, 0 FP, 0 FN) |
 | False impacts correctly rejected (drops, tosses, taps, glitches that triggered) | **144 / 144** |
-| Severity accuracy (low / moderate / severe vs ground truth) | 0.972 (errors sit at class boundaries) |
-| HIC15 error vs 4 kHz noise-free truth: median / p95 / bias | 3.6 % / 9.6 % / **−3.6 %** |
+| Severity accuracy (low / moderate / severe vs ground truth) | 0.975 (errors sit at class boundaries) |
+| HIC15 error vs 4 kHz noise-free truth: median / p95 / bias | 3.8 % / 9.9 % / **−3.7 %** |
 | Peak-g error / BrIC error (median) | 0.9 % / 0.3 % |
 | Trigger latency after true onset: median / p95 | 1.5 ms / 3.3 ms |
 | EMS: PENDING alert after impact (live ROS run) | ~0.2 s (from the preliminary event) |
@@ -188,18 +188,18 @@ Full report: `results/eval_baseline/report.md` (confusion matrices, HIC scatter,
 The baseline is in-distribution, so perfect detection is the expected result, not the
 interesting one. The sweeps below show where the system breaks.
 
-### Parameter sweeps (`results/sweeps/sweeps.md`, `sweeps.png`)
+### Parameter sweeps (`results_adhi/sweeps/sweeps.md`, `sweeps.png`)
 
 | Sweep | Finding | Recommendation |
 |---|---|---|
-| Sensor noise ×1…×100 | Clean up to **×10**. At ×30 a few taps pass; at ×100 drops and glitches start getting through (precision 0.76). An early version failed at ×10 because clipped FSR noise looked like "worn". Fixed with a per-sensor median. | Current design has a ~10× noise margin. |
-| Trigger floor 4…30 g | Below 8 g, off-road bumps cause false positives (precision 0.61 at 4 g). Above 13 g, low hits are missed (recall 0.80 at 20 g). | Keep **8–10 g**. |
+| Sensor noise ×1…×100 | Clean up to **×10**. At ×30 a few taps pass; at ×100 drops and glitches start getting through (precision 0.73). An early version failed at ×10 because clipped FSR noise looked like "worn". Fixed with a per-sensor median. | Current design has a ~10× noise margin. |
+| Trigger floor 4…30 g | Below 8 g, off-road bumps cause false positives (precision 0.61 at 4 g). Above 13 g, low hits are missed (recall 0.86 at 20 g). | Keep **8–10 g**. |
 | Dynamic k·σ (floor 4 g, off-road) | Helps only a little (precision 0.44 → 0.57 at k = 12). Discrete bumps aren't part of the vibration σ. | The floor does the real work; k·σ only guards against extreme broadband vibration. |
 | Min pulse 1…6 ms | 1–2 ms lets taps through. **3–5 ms is clean.** At 6 ms the first real hits are lost. | 3 ms default (headroom both ways). |
-| Sample rate 1/2/4 kHz | Median HIC15 error 5.2 % → 1.8 % → 1.5 %. The −3.6 % bias comes from sampling and averaging shaving peaks, amplified by HIC's a^2.5. | **Sample the high-g channel at ≥ 2 kHz** if the hardware allows (ADXL375-class parts do 3.2 kHz). |
+| Sample rate 1/2/4 kHz | Median HIC15 error 5.6 % → 1.6 % → 1.4 %. The −3.7 % bias comes from sampling and averaging shaving peaks, amplified by HIC's a^2.5. | **Sample the high-g channel at ≥ 2 kHz** if the hardware allows (ADXL375-class parts do 3.2 kHz). |
 | High-g range 100/200/400 g | 100 g clips severe hits: HIC error 11 %. 200 g and up are fine. | ≥ 200 g. |
 | Gyro range 1000/2000/4000 dps | **1000 dps saturates and underestimates BrIC by 21 %.** 2000 dps gives 0.5 %. | ≥ 2000 dps; 4000 dps for margin on oblique hits. |
-| IMU lever arm 10 cm | Uncompensated HIC error **64 %**, compensated 4.7 %. | Measure the IMU offset from the head CG and set `imu_lever_arm_m`. |
+| IMU lever arm 10 cm | Uncompensated HIC error **47 %**, compensated 4.9 %. | Measure the IMU offset from the head CG and set `imu_lever_arm_m`. |
 | FSR array failed | Wear check unavailable. With pure free-fall rejection, recall fell to 0.21 (real crashes and falls rejected). The current rule (free fall + unknown wear → reject only "empty-shell" pulses ≤ 5 ms) keeps **recall at 1.00**, still rejects 8 of 12 hard-floor drops, and accepts soft tosses. | Missing a crash is worse than a cancellable false alarm. Monitor FSR health. |
 
 ### Bugs found by testing the real ROS pipeline (all fixed)
@@ -230,7 +230,7 @@ interesting one. The sweeps below show where the system breaks.
    ~0.012 m² patch), far below the 20 kPa contact threshold. A 13 g hit already reaches about 27 kPa.
 2. **IMU orientation:** yes. `/helmet/imu` carries the orientation, ground truth for now, to be
    replaced by Mack's EKF. `/imu/data_raw` stays a raw IMU (orientation_covariance[0] = −1).
-3. **PressureArray:** yes. `/helmet/pressure`, 10 values in your sensor-ID order, kPa.
+3. **PressureArray:** yes. `/helmet/pressure`, one value per sensor (13 with the −45° rim) in your sensor-ID order, kPa.
 4. **Point or patch:** each reading is the force landing on that sensor's share of the shell
    (your Nanson's-formula area) divided by that area. Contact force is spread over the shell
    as a Gaussian in angular distance, σ = 25°, and the spread sums to the true contact force.
@@ -239,16 +239,41 @@ interesting one. The sweeps below show where the system breaks.
 6. **IMU position:** at the head CG by default (`imu_lever_arm_m: [0,0,0]`). If you set an
    offset, set the same value in your `imu_position_m`.
 7. **Truth contact point and force:** yes. In `/sim/labels` and `labels.json`: `location`
-   (unit vector), `azimuth_deg`, `elevation_deg`, `contact_force_n`, and the onset time.
+   (unit vector), `azimuth_deg`, `elevation_deg`, `contact_force_n` (split into
+   `contact_normal_force_n` and `contact_tangential_force_n`), and the onset time.
 8. **Repeated hits:** 2–4 hits 0.08–1.0 s apart at random independent locations, then one more
    hit 7–8 s later. Crash runs add 1–3 secondary hits 0.2–0.5 s apart while tumbling.
 
-### Live check of the sim feeding `impact_estimator`
-Location error vs truth was 1–14° on most hits and ~25° on oblique ones; the crash's
-primary ground hit was 71° off (contact near the rim, below the sensors). With the fused
-`/helmet/imu`, her node's HIC went from ~25 to 80–190, but it still reads low against truth.
-Running her own `impact_math` functions on the same data gives HIC 485 vs 499 true, so the
-data is right. The live node drops IMU samples: it uses `qos_profile_sensor_data`
-(best-effort, depth 5) and the default executor at 2 kHz input. Suggested fix: a
-reliable QoS with depth ~5000 and `rclpy.experimental.EventsExecutor` (see my
-`impact_detection.ros_util.spin`).
+### Answers to Maggie's second round of questions
+
+1. **HIC about 15 % low on a hard hit at 1 kHz.** It's the sampling. Noise-free half-sine
+   pulses sampled exactly like the sim's 1 kHz sensors (each sample = mean of the last 1 ms)
+   read low by: 4 ms pulse −22 to −25 %, 6 ms −10 to −14 %, 8 ms −6 %, 10 ms −4 %,
+   15 ms −2 %. The peak falls between samples and HIC grows with a^2.5, so short hard hits
+   lose the most. At 2 kHz a 6 ms pulse is −3 %; at 4 kHz −1 %. To check in the sim, run
+   with `overrides: "{sample_rate_hz: 2000, oversample: 4}"`.
+2. **Push vs sideways force.** Done: every label now has `contact_normal_force_n` (into the
+   shell, along −location) and `contact_tangential_force_n` (sliding along the shell), with
+   normal² + tangential² = `contact_force_n`². Also in `ImpactLabel.msg` and `labels.json`.
+3. **`head` vs `helmet_link`.** Keep both names. The sim's `head` frame is the true pose
+   (TF world→head from ground truth); your node's `helmet_link` is its own estimate from
+   `/helmet/imu` orientation (TF world→helmet_link). Both hang off `world`, so they never
+   conflict, and in RViz you can show truth and estimate side by side. If they were one name,
+   two nodes would publish the same TF.
+
+Also done from your list: random hits now reach the −45° rim (back of the neck), the sim's
+head mass is your 4.32 kg (Yoganandan 2009; the helmet stays 1.4 kg, a motorcycle helmet,
+lighter than Funk's football helmets), the crash report uses your per-hit
+`/impact/location` and `/impact/force`, `spin()` no longer prints the Ctrl-C
+`RuntimeError`, and the evaluation, sweeps and demo screenshot were re-run with 13 sensors.
+
+**For Maggie (live test, Dec 7):** your per-hit `/impact/location` and `/impact/force` match the
+truth very well (0–1° and within 3 % on all 4 hits checked). But `/helmet/severity` HIC was
+~0 on hits your node located correctly (61 g hit: 0.24 vs 137 detector; 28 g: 7 vs 17), while
+the 203 g single hit matched exactly (1410 vs 1410). Likely cause: the pressure callback
+computes HIC from the IMU buffer, but `/helmet/pressure` and `/helmet/imu` are separate
+topics and under load the IMU samples for that moment can arrive *after* the pressure sample,
+so the pulse isn't in the buffer yet. Fix used in Adhi's detector (`detector.py`,
+`_aux_ready`): only compute metrics once the IMU buffer's newest stamp has passed the hit's
+end, or wait a short time (~0.5 s) for it.
+

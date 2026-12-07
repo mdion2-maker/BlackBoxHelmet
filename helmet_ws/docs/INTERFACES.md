@@ -25,7 +25,7 @@ expects `geometry_msgs/Vector3Stamped`.
 | `/imu/data_raw` | `sensor_msgs/Imu` | 1 kHz | helmet_sim | accel ±16 g, gyro ±4000 dps; `orientation_covariance[0] = -1` |
 | `/imu/high_g` | `sensor_msgs/Imu` | 1 kHz | helmet_sim | accel only, ±200 g; angular_velocity_covariance[0] = -1 |
 | `/imu/mag` | `sensor_msgs/MagneticField` | 100 Hz | helmet_sim | tesla; hard/soft-iron distortion included |
-| `/fsr/array` | `helmet_msgs/FsrArray` | 1 kHz | helmet_sim | `force[16]`, N |
+| `/fsr/array` | `helmet_msgs/FsrArray` | 1 kHz | helmet_sim | `force[13]`, N, sensor-ID order |
 | `/fsr/layout` | `helmet_msgs/FsrLayout` | latched | helmet_sim | names, az/el, unit positions, shell radius |
 | `/helmet/pressure` | `helmet_msgs/PressureArray` | 1 kHz | helmet_sim | **for Maggie's node**: `pressure_kpa[13]`, sensor-ID order |
 | `/helmet/imu` | `sensor_msgs/Imu` | 1 kHz | helmet_sim | **for Maggie's node**: accel + gyro + orientation (ground truth until Mack's EKF); accel switches to the high-g reading on samples where the ±16 g part clips (`helmet_imu_fused`) |

@@ -64,6 +64,8 @@ def _labels(scn: dict, truth: Truth, glitches: list) -> list:
             severity=sev.level, severity_label=sev.label,
             direction=d.tolist(), location=list(map(float, pl["location"])),
             azimuth_deg=az, elevation_deg=el, contact_force_n=float(pl["force_n"]),
+            contact_normal_force_n=float(pl["force_normal_n"]),
+            contact_tangential_force_n=float(pl["force_tangential_n"]),
             delta_v_mps=float(pl["delta_v"]),
         ))
     for gl in glitches:
@@ -74,7 +76,7 @@ def _labels(scn: dict, truth: Truth, glitches: list) -> list:
             peak_linear_accel_g=0.0, peak_angular_velocity=0.0, peak_angular_accel=0.0, hic15=0.0,
             gsi=0.0, bric=0.0, omega_peaks=[0, 0, 0], severity=0, severity_label="none",
             direction=[0, 0, 0], location=[0, 0, 0], azimuth_deg=0.0, elevation_deg=0.0,
-            contact_force_n=0.0, delta_v_mps=0.0,
+            contact_force_n=0.0, contact_normal_force_n=0.0, contact_tangential_force_n=0.0, delta_v_mps=0.0,
         ))
     return out
 

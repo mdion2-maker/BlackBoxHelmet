@@ -214,7 +214,8 @@ class MessageFactory:
             m.onset = self.stamp(L["t_onset"])
             m.peak = self.stamp(L["t_peak"])
             for k in ("duration_s", "peak_linear_accel_g", "peak_angular_velocity", "peak_angular_accel",
-                      "hic15", "gsi", "bric", "azimuth_deg", "elevation_deg", "contact_force_n", "delta_v_mps"):
+                      "hic15", "gsi", "bric", "azimuth_deg", "elevation_deg", "contact_force_n",
+                      "contact_normal_force_n", "contact_tangential_force_n", "delta_v_mps"):
                 setattr(m, k, float(L[k]))
             m.severity = int(L["severity"])
             m.severity_label = L["severity_label"]

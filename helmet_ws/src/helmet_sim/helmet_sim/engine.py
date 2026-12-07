@@ -85,12 +85,16 @@ class Engine:
         self.fs = self.fs_out * self.os
         self.dt = 1.0 / self.fs
         self.rng = np.random.default_rng(int(scn.get("seed", 0)) + 7919)
-        self.head_mass = float(scn.get("head_mass_kg", 4.5))
+        # 4.32 kg: mean adult male head, Yoganandan et al. 2009 (same as Maggie's helmet_impact)
+        self.head_mass = float(scn.get("head_mass_kg", 4.32))
         self.helmet_mass = float(scn.get("helmet_mass_kg", 1.4))
         self.ground_z = float(scn.get("ground_z_m", 0.15))
         self.hold_max = float(scn.get("hold_max_g", 3.0)) * G
         self.hold_wn = 2 * math.pi * float(scn.get("hold_hz", 1.0))
         self.default_worn = bool(scn.get("worn", True))
+        # lowest elevation for `location: random` hits = the shell rim (Maggie's -45 deg layout,
+        # back of the neck included)
+        self.rim_deg = float(scn.get("hit_min_elevation_deg", -45.0))
 
     # ------------------------------------------------------------------ base motion
     def _base(self, ptype, prm, m, heading):
@@ -160,7 +164,7 @@ class Engine:
             loc = spec.get("location", "random")
             if loc == "random" or loc is None:
                 az = rng.uniform(-180, 180)
-                el = math.degrees(math.asin(rng.uniform(math.sin(math.radians(-20)), math.sin(math.radians(85)))))
+                el = math.degrees(math.asin(rng.uniform(math.sin(math.radians(self.rim_deg)), math.sin(math.radians(85)))))
             else:
                 az, el = float(loc.get("azimuth_deg", 0.0)), float(loc.get("elevation_deg", 0.0))
             p_b = unit_from_az_el(az, el)
@@ -203,7 +207,14 @@ class Engine:
             omega = per_g * peak_g * (0.5 + 0.5 * sin_ob)
         omega = float(omega)
         mass = (self.head_mass + self.helmet_mass) if worn else self.helmet_mass
+        # contact force split at the shell: normal (pushing into the shell along -location)
+        # and tangential (friction / sliding), for checking the estimators' force split
+        f_vec = (mass * A if contact else 0.0) * np.asarray(d_b, dtype=float)
+        p_u = np.asarray(p_b, dtype=float) / (np.linalg.norm(p_b) or 1.0)
+        f_norm = max(0.0, float(-f_vec @ p_u))
+        f_tan = float(np.linalg.norm(f_vec - (f_vec @ p_u) * p_u))
         return dict(
+            force_normal_n=f_norm, force_tangential_n=f_tan,
             t0=t, T=T, Tr=tr_factor * T, frame=frame, kind=kind, contact=contact, worn=worn,
             A_b=None if A_vec_b is None else list(A_vec_b), A_w=list(A_vec_w),
             Om=list(omega * axis), peak_g_cmd=peak_g, delta_v=dv, location=p_b, direction=d_b,

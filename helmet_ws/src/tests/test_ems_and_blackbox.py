@@ -106,3 +106,12 @@ def test_estimator_summary_lines_up_hits_and_compares():
     ev.update(peak_linear_accel_g=150.0, rejected=False)
     md = ems_report(ev, {"impact_estimator": s})
     assert "Maggie" in md and "not seen" in md
+
+
+def test_crash_csv_keeps_sub_millisecond_absolute_time(tmp_path):
+    import csv
+    t = 1.7966e9 + np.arange(5) * 1e-3
+    out = write_crash_log(tmp_path, dict(event_id=3, t_onset=t[0], severity_label="low"),
+                          {"/x": (["t", "v"], np.column_stack([t, np.ones(5)]))}, make_plot=False)
+    rows = list(csv.reader(open(out / "x.csv")))[1:]
+    assert np.allclose([float(r[0]) for r in rows], t, atol=2e-6, rtol=0)

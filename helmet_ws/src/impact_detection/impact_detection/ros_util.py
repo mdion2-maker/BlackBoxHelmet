@@ -197,5 +197,10 @@ def spin(node, use_events_executor: bool = True) -> None:
         executor.spin()
     except rclpy.executors.ExternalShutdownException:
         pass  # rclpy.try_shutdown() from a callback, or Ctrl-C handled by rclpy
+    except RuntimeError:
+        # EventsExecutor raises "Unable to convert call argument" when Ctrl-C tears the
+        # context down under it; harmless once ROS is shut down, real otherwise
+        if rclpy.ok():
+            raise
     finally:
         executor.remove_node(node)

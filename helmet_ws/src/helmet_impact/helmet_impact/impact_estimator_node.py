@@ -133,6 +133,9 @@ class ImpactEstimator(Node):
         # use the imu_buffer_s of IMU before that stamp -- exactly the window used when the data
         # arrive in order, so in-order results are unchanged.
         self.declare_parameter('imu_wait_s', 1.0)
+        self.declare_parameter('tf_rate_hz', 50.0)
+        self.tf_rate_hz = self.get_parameter('tf_rate_hz').value
+        self.last_tf_t = -1e18
         self.imu_wait_s = self.get_parameter('imu_wait_s').value
         self.pending_severity = []    # (time, stamp, number of hits, strongest location)
         self.hic_window = self.get_parameter('hic_window_s').value
@@ -198,8 +201,11 @@ class ImpactEstimator(Node):
         self.imu_omegas = []      # spin speed [x, y, z], rad/s
 
         # ---------------- publishers and subscribers ----------------
-        self.impact_pub = self.create_publisher(ImpactArray, 'helmet/impacts', 10)
-        self.severity_pub = self.create_publisher(ImpactSeverity, 'helmet/severity', 10)
+        out_qos = QoSProfile(depth=5000, reliability=ReliabilityPolicy.RELIABLE)
+        # 1 kHz outputs: same reliable deep queue as the inputs. With depth 10, readers that fall a
+        # little behind (the black-box logger) lost samples, and the IMU-wait releases bursts.
+        self.impact_pub = self.create_publisher(ImpactArray, 'helmet/impacts', out_qos)
+        self.severity_pub = self.create_publisher(ImpactSeverity, 'helmet/severity', out_qos)
         self.location_pub = self.create_publisher(PointStamped, '/impact/location', 10)
         self.force_pub = self.create_publisher(Vector3Stamped, '/impact/force', 10)
         # Reliable with a deep queue: at 1 kHz per topic, best-effort with depth 5 dropped
@@ -249,7 +255,13 @@ class ImpactEstimator(Node):
             self.imu_accels.pop(0)
             self.imu_omegas.pop(0)
 
-        # publish the helmet's orientation (rotation only, head centre held still)
+        # publish the helmet's orientation (rotation only, head centre held still), at tf_rate_hz:
+        # TF is only for display, and broadcasting it for every 1 kHz IMU reading was a large
+        # share of the node's time live (it fell behind and lost readings)
+        if t - self.last_tf_t < 1.0 / self.tf_rate_hz:
+            self.flush_severity()
+            return
+        self.last_tf_t = t
         tf = TransformStamped()
         tf.header.stamp = msg.header.stamp
         tf.header.frame_id = self.world_frame

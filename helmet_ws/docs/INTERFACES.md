@@ -28,15 +28,16 @@ expects `geometry_msgs/Vector3Stamped`.
 | `/fsr/array` | `helmet_msgs/FsrArray` | 1 kHz | helmet_sim | `force[13]`, N, sensor-ID order |
 | `/fsr/layout` | `helmet_msgs/FsrLayout` | latched | helmet_sim | names, az/el, unit positions, shell radius |
 | `/helmet/pressure` | `helmet_msgs/PressureArray` | 1 kHz | helmet_sim | **for Maggie's node**: `pressure_kpa[13]`, sensor-ID order |
-| `/helmet/imu` | `sensor_msgs/Imu` | 1 kHz | helmet_sim | **for Maggie's node**: accel + gyro + orientation (ground truth until Mack's EKF); accel switches to the high-g reading on samples where the ±16 g part clips (`helmet_imu_fused`) |
+| `/helmet/imu` | `sensor_msgs/Imu` | 1 kHz | **helmet_imu_bridge** (with `ekf:=true`, the default) or helmet_sim | **for Maggie's node**: accel + gyro + orientation. With the bridge: orientation from Mack's `/ekf/orientation` (slerp to each stamp); accel switches to `/imu/high_g` on samples where the ±16 g part clips. Without the EKF: the sim publishes it with ground-truth orientation |
+| `/sim/helmet_pressure` | `helmet_msgs/PressureArray` | 1 kHz | helmet_sim | raw pressure when the bridge runs; the bridge republishes it as `/helmet/pressure` right after the matching IMU sample |
 | `/ground_truth/state` | `helmet_msgs/GroundTruth` | 1 kHz bag / 100 Hz live | helmet_sim | orientation, position, velocity, linear accel (world + head), ω, α, **true gyro bias**, worn, phase |
 | `/ground_truth/pose` | `geometry_msgs/PoseStamped` | same | helmet_sim | for RViz; `/tf` world→head at 50 Hz |
 | `/sim/labels` | `helmet_msgs/ImpactLabelArray` | latched | helmet_sim | true impacts: time, peak g, HIC15, BrIC, severity, location, should_detect |
 | `/sim/scenario` | `std_msgs/String` (JSON) | latched | helmet_sim | fully resolved scenario + true sensor biases |
-| `/ekf/orientation` | `geometry_msgs/QuaternionStamped` **(proposal)** | ≥100 Hz | Mack | world ← head |
-| `/ekf/linear_accel` | `geometry_msgs/Vector3Stamped` **(proposal)** | ≥100 Hz | Mack | head frame, m/s², gravity removed |
-| `/impact/location` | `geometry_msgs/PointStamped` **(proposal)** | per impact | Maggie | unit vector on the shell, head frame |
-| `/impact/force` | `geometry_msgs/Vector3Stamped` **(proposal)** | per impact | Maggie | x = peak force magnitude, N (or a custom msg) |
+| `/ekf/orientation` | `geometry_msgs/QuaternionStamped` | 100 Hz | Mack (`helmet_ekf`) | world ← head; yaw relative to the start heading (no magnetometer) |
+| `/ekf/linear_accel` | `geometry_msgs/Vector3Stamped` | 100 Hz | Mack (`helmet_ekf`) | head frame, m/s², gravity removed (clips with the ±16 g accel during impacts) |
+| `/impact/location` | `geometry_msgs/PointStamped` | per impact | Maggie (`helmet_impact`) | unit vector on the shell, head frame |
+| `/impact/force` | `geometry_msgs/Vector3Stamped` | per impact | Maggie (`helmet_impact`) | x = peak force magnitude, N |
 | `/head_motion/metrics` | `std_msgs/String` JSON **(proposal)** | per impact | Mike | e.g. displacement_m, rotation_deg over 2 s post-impact |
 | `/impact/trigger` | `helmet_msgs/ImpactEvent` (stage 0) | per event | impact_detector | ~50 ms after the first pulse (low latency) |
 | `/impact/event` | `helmet_msgs/ImpactEvent` (stage 1) | per event | impact_detector | after the 2 s post window; all metrics |

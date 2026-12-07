@@ -18,12 +18,16 @@ def generate_launch_description():
         DeclareLaunchArgument("record", default_value="false"),
         DeclareLaunchArgument("bag", default_value="helmet_bag"),
         DeclareLaunchArgument("exit_on_finish", default_value="false"),
+        DeclareLaunchArgument("helmet_imu_truth", default_value="true"),  # false: bridge builds it from the EKF
+        DeclareLaunchArgument("helmet_pressure_topic", default_value="/helmet/pressure"),
         DeclareLaunchArgument("linger_s", default_value="30.0"),
     ]
     sim = Node(package="helmet_sim", executable="sim_node", name="helmet_sim", output="screen",
                parameters=[{"scenario": LC("scenario"), "seed": LC("seed"),
                             "real_time_factor": LC("real_time_factor"), "overrides": LC("overrides"),
                             "exit_on_finish": LC("exit_on_finish"), "linger_s": LC("linger_s"),
+                            "publish_helmet_imu": LC("helmet_imu_truth"),
+                            "helmet_pressure_topic": LC("helmet_pressure_topic"),
                             "use_sim_time": False}])
     rec = ExecuteProcess(cmd=["ros2", "bag", "record", "-s", "mcap", "-o", LC("bag")] + RECORD_TOPICS,
                          output="screen", condition=IfCondition(LC("record")))

@@ -7,6 +7,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
@@ -17,11 +18,15 @@ def generate_launch_description():
     # Simulator runs publish /clock; use_sim_time keeps this node on the same clock.
     return LaunchDescription([
         DeclareLaunchArgument('use_sim_time', default_value='true'),
+        # '' = orientation from /helmet/imu (sim truth); '/ekf/orientation' = Mack's EKF
+        DeclareLaunchArgument('orientation_topic', default_value=''),
         Node(
             package='helmet_impact',
             executable='impact_estimator_node',
             name='impact_estimator',  # must match the top key in sensor_layout.yaml
-            parameters=[config, {'use_sim_time': LaunchConfiguration('use_sim_time')}],
+            parameters=[config, {'use_sim_time': LaunchConfiguration('use_sim_time'),
+                                 'orientation_topic': ParameterValue(
+                                     LaunchConfiguration('orientation_topic'), value_type=str)}],
             output='screen',
             # helmet_sim publishes these topics for this node.
             remappings=[

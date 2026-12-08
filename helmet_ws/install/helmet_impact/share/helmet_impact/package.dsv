@@ -1,6 +1,0 @@
-source;share/helmet_impact/hook/pythonpath.ps1
-source;share/helmet_impact/hook/pythonpath.dsv
-source;share/helmet_impact/hook/pythonpath.sh
-source;share/helmet_impact/hook/ament_prefix_path.ps1
-source;share/helmet_impact/hook/ament_prefix_path.dsv
-source;share/helmet_impact/hook/ament_prefix_path.sh

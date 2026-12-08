@@ -1,7 +1,7 @@
-# Interface contract — proposal for the Nov 19 team sync
+# Interface contract
 
-Everything below is what `helmet_sim` publishes today. The rows marked **proposal** are
-suggestions for Mack's, Maggie's and Mike's outputs. The black-box logger records any message
+Agreed at the Nov 19 team sync and updated since. Every row is implemented except the one marked
+**proposal** (Mike's dead-reckoning output, in progress). The black-box logger records any message
 type, so if your type differs, nothing breaks. The detector's optional `/ekf/linear_accel` input
 expects `geometry_msgs/Vector3Stamped`.
 
@@ -36,6 +36,9 @@ expects `geometry_msgs/Vector3Stamped`.
 | `/sim/scenario` | `std_msgs/String` (JSON) | latched | helmet_sim | fully resolved scenario + true sensor biases |
 | `/ekf/orientation` | `geometry_msgs/QuaternionStamped` | 100 Hz | Mack (`helmet_ekf`) | world ← head; yaw relative to the start heading (no magnetometer) |
 | `/ekf/linear_accel` | `geometry_msgs/Vector3Stamped` | 100 Hz | Mack (`helmet_ekf`) | head frame, m/s², gravity removed (clips with the ±16 g accel during impacts) |
+| `/ekf/imu` | `sensor_msgs/Imu` | 100 Hz | Mack (`helmet_ekf`) | orientation + covariance (local error), bias-corrected gyro, calibrated accel |
+| `/ekf/gyro_bias` | `geometry_msgs/Vector3Stamped` | 100 Hz | Mack (`helmet_ekf`) | estimated gyro bias, rad/s |
+| `/ekf/accel_gated` | `std_msgs/Bool` | on change | Mack (`helmet_ekf`) | true while the accel update is skipped (impact, free fall, braking); recorded by the logger |
 | `/impact/location` | `geometry_msgs/PointStamped` | per impact | Maggie (`helmet_impact`) | unit vector on the shell, head frame |
 | `/impact/force` | `geometry_msgs/Vector3Stamped` | per impact | Maggie (`helmet_impact`) | x = peak force magnitude, N |
 | `/head_motion/metrics` | `std_msgs/String` JSON **(proposal)** | per impact | Mike | e.g. displacement_m, rotation_deg over 2 s post-impact |
@@ -58,10 +61,14 @@ expects `geometry_msgs/Vector3Stamped`.
   runs end lying still on the ground, so post-impact displacement has a clean reference.
 * Datasets for everyone: `ros2 run helmet_sim generate --all --seeds 0 1 2 --out data --csv --mat`.
 
-## Open items to confirm on Nov 19
+## Decisions and open items
 
-1. Agree on the four proposal types above (or tell me yours; the logger already copes either way).
-2. Should `/ekf/linear_accel` be in g or m/s²? Proposal: m/s², like everything else.
-3. Does Maggie want the FSR spread "normalised" (sum = force, current) or "local pressure"?
-4. Is the IMU at the head CG? If not, set `imu_lever_arm_m` in the sim *and* the detector, which
-   then does the rigid-body transfer (see the lever-arm sweep in the README).
+1. Types: `/ekf/*`, `/impact/location` and `/impact/force` are final as listed above.
+   `/head_motion/metrics` is still a proposal (Mike is working on it; the logger records whatever
+   type it ends up being).
+2. `/ekf/linear_accel` is in m/s², like everything else.
+3. FSR spread: normalised (sum = contact force).
+4. Helmet mass: 1.4 kg everywhere (the sim's `helmet_mass_kg`); `helmet_impact` scales its
+   `helmet_inertia_factor` to it (1.92).
+5. Is the IMU at the head CG? If not, set `imu_lever_arm_m` in the sim *and* the detector, which
+   then does the rigid-body transfer (see the lever-arm sweep in `README_adhi.md`).

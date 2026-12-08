@@ -18,7 +18,7 @@ helmet_ws/src/
                       imu_bridge_node.py (Maggie's /helmet/imu from Mack's EKF), viz_node.py (demo)
   team_stubs/         PLACEHOLDER for teammate nodes not running (now only Mike's dead reckoning)
   tools/              run_batch.py, evaluate.py, sweep.py, bag_to_csv.py, load_helmet_run.m
-  tests/              104 pytest tests (metrics first: fast HIC == brute-force HIC)
+  tests/              106 pytest tests (metrics first: fast HIC == brute-force HIC)
 docs/INTERFACES.md    topic/units/frames contract to confirm with the team on Nov 19
 ```
 

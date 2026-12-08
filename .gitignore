@@ -1,3 +1,8 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# colcon build output (machine-specific; rebuild with `colcon build`)
+helmet_ws/build/
+helmet_ws/install/
+helmet_ws/log/

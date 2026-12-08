@@ -1,4 +1,0 @@
-source;share/helmet_msgs/local_setup.bash
-source;share/helmet_msgs/local_setup.dsv
-source;share/helmet_msgs/local_setup.sh
-source;share/helmet_msgs/local_setup.zsh

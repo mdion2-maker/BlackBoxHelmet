@@ -58,22 +58,19 @@ ros2 launch helmet_ekf ekf.launch.py
 
 ### Running inside the full system
 
-`team_stubs` also publishes `/ekf/orientation` and `/ekf/linear_accel` (ground truth + noise), so
-its EKF part has to be off when this node runs. `full_system.launch.py` doesn't expose that switch
-yet. Suggested change (Adhi's file — agree as a team before editing):
+Built into `impact_detection`'s `full_system.launch.py` and `demo.launch.py`: `ekf:=true` (the
+default when `helmet_ekf` is built) includes `ekf.launch.py`, turns off the `team_stubs` EKF
+(which otherwise publishes `/ekf/orientation` and `/ekf/linear_accel` from ground truth + noise)
+and starts `helmet_imu_bridge`, which builds `/helmet/imu` for `helmet_impact` from
+`/imu/data_raw` + `/ekf/orientation` (slerped to each IMU stamp) + `/imu/high_g` when the ±16 g
+accel clips. The black-box logger records `/ekf/orientation`, `/ekf/linear_accel` and
+`/ekf/accel_gated`.
 
-```python
-# 1. add ("ekf", "false") to the DeclareLaunchArgument list
-# 2. in the stubs Node parameters:
-stub_ekf = ParameterValue(PythonExpression(["'", LC("ekf"), "'.lower() != 'true'"]), value_type=bool)
-parameters=[{"use_sim_time": True, "enable_localization": stub_loc, "enable_ekf": stub_ekf}]
-# 3. include the EKF launch, like Maggie's:
-ekf_launch = str(Path(get_package_share_directory("helmet_ekf")) / "launch" / "ekf.launch.py")
-actions.append(IncludeLaunchDescription(PythonLaunchDescriptionSource(ekf_launch),
-                                        condition=IfCondition(LC("ekf"))))
+```bash
+ros2 launch impact_detection full_system.launch.py scenario:=motorcycle_crash        # EKF on
+ros2 launch impact_detection full_system.launch.py scenario:=motorcycle_crash ekf:=false  # stub
 ```
 
-Then `ros2 launch impact_detection full_system.launch.py scenario:=motorcycle_crash ekf:=true`.
 To have the detector consume the EKF output, set its `use_ekf_linear_accel` parameter to true.
 
 ## Results (offline, seed 0, set-down calibration, gate 0.1 g)

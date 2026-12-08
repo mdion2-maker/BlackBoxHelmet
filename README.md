@@ -8,6 +8,16 @@ an EMS alert stub. Everything lives in the colcon workspace `helmet_ws/`.
 
 ## Build, run, test
 
+One-time setup: keep ROS discovery on your own computer, so teammates' runs on the same network
+(e.g. university Wi-Fi) never mix with yours:
+
+```bash
+echo 'export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST' >> ~/.bashrc
+source ~/.bashrc && ros2 daemon stop      # restart discovery with the new setting
+```
+
+Then:
+
 ```bash
 cd helmet_ws
 source /opt/ros/jazzy/setup.bash
@@ -44,6 +54,10 @@ Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
 - **`/ekf/*` interfaces:** final, all five topics listed in `INTERFACES.md`.
 - **Build output:** `build/`, `install/`, `log/` removed from git and ignored.
 - **Tests:** one `pytest` from `helmet_ws/` runs every package.
+- **ROS networking:** everything runs on one computer, so no shared domain ID:
+  `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` (setup above), default `ROS_DOMAIN_ID` 0. To connect
+  machines later (e.g. real helmet hardware + laptop), remove it on both and pick one
+  `ROS_DOMAIN_ID`.
 
 ## Still open
 
@@ -51,8 +65,7 @@ Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
    orientation? (in progress)
 2. **Severity (Adhi, Maggie):** keep one calculator or both? Which limits: Adhi's (severe HIC
    ≥ 700) or Greenwald 2008 / Dymek 2021 (severe HIC 1000)?
-3. **ROS domain ID:** which one?
-4. **Mack:** maintainer email in `helmet_ekf/package.xml` and `setup.py` is still `TODO@`.
+3. **Mack:** maintainer email in `helmet_ekf/package.xml` and `setup.py` is still `TODO@`.
 
 ---
 

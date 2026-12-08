@@ -1,10 +1,9 @@
 # /helmet/imu and /helmet/pressure are separate topics, so under load the IMU reading for a
 # moment can be processed after the pressure reading. /helmet/severity for each time stamp must
 # then be the same as when everything arrives in order (Adhi's live test found HIC ~0).
-import sys
 from pathlib import Path
+import sys
 
-import numpy as np
 import pytest
 
 rclpy = pytest.importorskip('rclpy')

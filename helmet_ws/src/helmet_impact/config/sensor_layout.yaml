@@ -167,4 +167,9 @@ impact_estimator:
     #   (Yoganandan 2009, Sec. 3), within 3% of I2, so these fit Funk's factor, which was
     #   measured on a Hybrid III head. Must match the head used in the simulation.
     head_inertia_kg_m2: [0.020732, 0.022605, 0.014968]
-    helmet_inertia_factor: 2.2
+    # Scaled to the simulator's helmet (helmet_sim helmet_mass_kg = 1.4 kg, motorcycle helmet;
+    # team decision Dec 8 to use the sim's mass). Assumption: the helmet's added inertia scales
+    # with its mass (same shape as Funk's helmets):
+    #   factor = 1 + (2.2 - 1) * 1.4 / 1.834 = 1.92
+    # Change this if the sim's helmet_mass_kg changes.
+    helmet_inertia_factor: 1.92

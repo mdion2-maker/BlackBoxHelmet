@@ -1,20 +1,62 @@
 # BlackBoxHelmet
 
-## Open questions for the team
+# BlackBoxHelmet
 
-1. **EKF in the full system (Adhi, Mack):** add the `ekf:=` switch from `helmet_ekf/README.md` to `full_system.launch.py` and `demo.launch.py`, so `team_stubs` stops publishing `/ekf/*`?
-2. **Orientation:** once 1 is done, run Maggie's node with `orientation_topic:=/ekf/orientation` by default?
-3. **Michael's outputs:** which topic and message type, at what intervals, and does he use Mack's orientation?
-4. **Severity (Adhi, Maggie):** keep one calculator or both? Which limits: Adhi's (severe HIC ≥ 700) or Greenwald 2008 (severe HIC 1000)?
-5. **Helmet mass (Adhi, Maggie):** the sim uses a 1.4 kg helmet; Maggie uses head × 2.2. Match?
-6. **ROS domain ID:** which one?
-7. **`.gitignore` (Adhi):** add `build/`, `install/`, `log/`.
-8. **Docs (Adhi, Mack):** mark `/ekf/*` as final in `INTERFACES.md` and add `/ekf/imu`, `/ekf/gyro_bias`, `/ekf/accel_gated`; add a `helmet_ekf` section to this README.
-9. **Logger (Adhi):** also record `/ekf/accel_gated`?
-10. **Mack:** fill in the maintainer email; commit `results_mack/` or drop the README reference.
-11. **Tests (Adhi):** add `helmet_impact` and `helmet_ekf` to `src/tests/conftest.py`, so one `pytest` runs all 136 tests.
+ROS 2 Jazzy smart-helmet black box: simulated helmet sensors, impact detection and severity,
+impact location and force from the pressure sensors, head orientation (EKF), crash logging and
+an EMS alert stub. Everything lives in the colcon workspace `helmet_ws/`.
+
+## Build, run, test
+
+```bash
+cd helmet_ws
+source /opt/ros/jazzy/setup.bash
+colcon build && source install/setup.bash        # build/, install/, log/ are not in git
+ros2 launch impact_detection full_system.launch.py scenario:=motorcycle_crash
+python3 -m pytest                                # all packages' tests (142), see pytest.ini
+```
+
+Without ROS sourced, `pytest` still runs the plain-Python tests and skips the ROS ones.
+`colcon test` reports helmet_sim, impact_detection and team_stubs as failed only because their
+tests live in `src/tests/` (run by `pytest`), not in each package.
+
+## Packages
+
+| Package | Owner | What it is |
+|---|---|---|
+| `helmet_sim` | Adhi | Simulator: ground truth, IMU / high-g / mag / FSR models, 16 scenarios, bag/CSV/MAT export |
+| `impact_detection` | Adhi | Impact detector, HIC15 / GSI / BrIC severity, black-box logger, EMS stub, `helmet_imu_bridge` |
+| `helmet_impact` | Maggie | Impact location (pressure-centroid + fit) and force (normal + tangential) from the 13 pressure sensors; HIC / SI / BrIC / brain pressure on `/helmet/severity`. Evaluation: `results_maggie/` |
+| `helmet_ekf` | Mack | Error-state EKF for head orientation and gravity-removed accel; see `src/helmet_ekf/README.md` |
+| `helmet_msgs` | shared | Custom messages |
+| `team_stubs` | Adhi | Placeholders for nodes not running yet; only Mike's dead reckoning is still a stub (Mike is working on it) |
+
+Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
+
+## Decisions (Dec 8)
+
+- **EKF in the full system:** done. `ekf:=true` is the default; the IMU bridge feeds Mack's
+  orientation to `helmet_impact` (Adhi's commit `31bc2e0`).
+- **Helmet mass:** 1.4 kg, the sim's value. `helmet_impact`'s `helmet_inertia_factor` is scaled
+  from Funk 2018's 2.2 (1.83 kg helmets) to 1.92.
+- **Logger:** also records `/ekf/accel_gated` (published on change: the logger doesn't wait for
+  it and keeps the value in force at the start of each crash window).
+- **`/ekf/*` interfaces:** final, all five topics listed in `INTERFACES.md`.
+- **Build output:** `build/`, `install/`, `log/` removed from git and ignored.
+- **Tests:** one `pytest` from `helmet_ws/` runs every package.
+
+## Still open
+
+1. **Mike's outputs:** topic, message type and rate for dead reckoning; does it use Mack's
+   orientation? (in progress)
+2. **Severity (Adhi, Maggie):** keep one calculator or both? Which limits: Adhi's (severe HIC
+   ≥ 700) or Greenwald 2008 / Dymek 2021 (severe HIC 1000)?
+3. **ROS domain ID:** which one?
+4. **Mack:** maintainer email in `helmet_ekf/package.xml` and `setup.py` is still `TODO@`.
 
 ---
+
+## Team notes
 
 **Adhi's answers** (details in `helmet_ws/README_adhi.md`):
 1. It's the 1 kHz sampling. On noise-free pulses sampled like the sim: 4 ms −22 to −25 %, 6 ms −10 to −14 %, 10 ms −4 %. A ~5–6 ms hard hit losing 15 % fits. At 2 kHz a 6 ms pulse is −3 %.
@@ -43,7 +85,7 @@
 | `helmet_ws/src/impact_detection/` | Impact detector, HIC15 / GSI / BrIC, severity, false-impact rejection, black-box logger, EMS alert stub |
 | `helmet_ws/src/team_stubs/` | **Placeholder** nodes for whatever teammate node isn't running. With Maggie's and Mack's packages built, only the dead-reckoning stub (Mike) is still used |
 | `helmet_ws/src/helmet_msgs/` | Shared package: Adhi's messages added (`FsrArray`, `FsrLayout`, `GroundTruth`, `ImpactLabel(Array)`, `ImpactEvent`, `EmsAlert`) alongside Maggie's, which are unchanged |
-| `helmet_ws/src/tools/`, `helmet_ws/src/tests/` | Batch evaluation, sweeps, bag_to_csv, MATLAB loader; 98 pytest tests |
+| `helmet_ws/src/tools/`, `helmet_ws/src/tests/` | Batch evaluation, sweeps, bag_to_csv, MATLAB loader; 106 pytest tests |
 | `helmet_ws/docs/INTERFACES.md` | Proposed topics, units and frames |
 | `helmet_ws/README_adhi.md` | Full documentation, design notes and results |
 | `helmet_ws/results_adhi/` | Evaluation report and parameter sweeps (plots) |

@@ -6,8 +6,8 @@
 # Every point or vector is a numpy array [x, y, z].
 # Pressures are in kPa, lengths in m, forces in N, accelerations in m/s^2 unless noted.
 
-import math
 from functools import lru_cache
+import math
 
 import numpy as np
 from scipy.signal import butter, filtfilt

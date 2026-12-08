@@ -1,6 +1,6 @@
 """Make helmet_impact importable without a colcon build (pytest from any folder)."""
-import sys
 from pathlib import Path
+import sys
 
 PKG = str(Path(__file__).resolve().parent.parent)
 if PKG not in sys.path:

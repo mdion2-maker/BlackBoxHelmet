@@ -23,12 +23,15 @@ from .ros_util import msg_time, msg_to_dict, rows_from_messages, spin
 
 DEFAULT_TOPICS = [
     "/imu/data_raw", "/imu/high_g", "/imu/mag", "/fsr/array",
-    "/ekf/orientation", "/ekf/linear_accel",
+    "/ekf/orientation", "/ekf/linear_accel", "/ekf/accel_gated",
     "/impact/location", "/impact/force", "/head_motion/metrics",
     "/helmet/impacts", "/helmet/severity",   # Maggie's helmet_impact estimator
 ]  # add "/ground_truth/state" to also keep truth in each crash log (simulation only)
 TEAM_TOPICS = ["/ekf/orientation", "/ekf/linear_accel", "/impact/location", "/impact/force",
                "/head_motion/metrics"]
+# published only when the value changes (std_msgs/Bool, no header: stamped on receipt). Never
+# waited for before writing, and each log also keeps the last value before the window starts.
+STATE_TOPICS = ["/ekf/accel_gated"]
 
 
 class BlackBoxLogger(Node):
@@ -37,6 +40,7 @@ class BlackBoxLogger(Node):
         p = self.declare_parameter
         self.topics = list(p("topics", DEFAULT_TOPICS).value)
         self.team_topics = list(p("team_topics", TEAM_TOPICS).value)
+        self.state_topics = set(p("state_topics", STATE_TOPICS).value)
         self.out_dir = Path(os.path.expanduser(p("output_dir", "~/helmet_logs").value))
         self.buffer_s = float(p("buffer_s", 16.0).value)  # >= pre + max_event + post
         self.settle_s = float(p("settle_s", 1.0).value)
@@ -106,7 +110,8 @@ class BlackBoxLogger(Node):
 
     def _lagging(self, t_needed: float) -> list:
         """Continuous topics (>= 5 msgs buffered) whose newest sample is still before t_needed."""
-        return [tp for tp, d in self.buf.items() if len(d) >= 5 and d[-1][0] < t_needed]
+        return [tp for tp, d in self.buf.items()
+                if tp not in self.state_topics and len(d) >= 5 and d[-1][0] < t_needed]
 
     def _flush_pending(self):
         now = self._now()
@@ -162,6 +167,9 @@ class BlackBoxLogger(Node):
             if topic == "/helmet/impacts":  # handled below (impact rows only)
                 continue
             items = [(t, msg) for t, msg in d if t0 <= t <= t1]
+            if topic in self.state_topics:  # also the value in force when the window starts
+                before = [(t, msg) for t, msg in d if t < t0]
+                items = before[-1:] + items
             if items:
                 streams[topic] = rows_from_messages(items)
         team = {}

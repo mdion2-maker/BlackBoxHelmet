@@ -12,8 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from ament_copyright.main import main
+from pathlib import Path
+
 import pytest
+
+main = pytest.importorskip('ament_copyright.main').main  # skip without ROS
+
+# this package only, whichever folder pytest is run from
+PKG = str(Path(__file__).resolve().parents[1])
 
 
 # Remove the `skip` decorator once the source file(s) have a copyright header
@@ -21,5 +27,5 @@ import pytest
 @pytest.mark.copyright
 @pytest.mark.linter
 def test_copyright():
-    rc = main(argv=['.', 'test'])
+    rc = main(argv=[PKG])
     assert rc == 0, 'Found errors'

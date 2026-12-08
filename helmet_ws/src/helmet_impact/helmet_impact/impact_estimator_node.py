@@ -17,10 +17,11 @@
 #   TF                 world -> helmet_link, from the IMU orientation
 # All the math lives in impact_math.py. Settings live in config/sensor_layout.yaml.
 
+from bisect import bisect_left, bisect_right
+
 from geometry_msgs.msg import (Point, PointStamped, QuaternionStamped, TransformStamped, Vector3,
                                Vector3Stamped)
 from helmet_msgs.msg import Impact, ImpactArray, ImpactSeverity, PressureArray
-from bisect import bisect_left, bisect_right
 
 import numpy as np
 import rclpy
@@ -102,7 +103,7 @@ class ImpactEstimator(Node):
         self.declare_parameter('head_semi_axes_m', [0.09975, 0.07715, 0.1311])
         self.declare_parameter('brain_density_kg_m3', 1034.0)
         self.declare_parameter('head_inertia_kg_m2', [0.020732, 0.022605, 0.014968])
-        self.declare_parameter('helmet_inertia_factor', 2.2)
+        self.declare_parameter('helmet_inertia_factor', 1.92)  # 1.4 kg helmet, see yaml
 
         # ---------------- read the settings ----------------
         self.helmet_frame = self.get_parameter('helmet_frame').value

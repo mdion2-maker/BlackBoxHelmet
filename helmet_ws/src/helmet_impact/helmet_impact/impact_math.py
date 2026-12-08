@@ -666,7 +666,7 @@ def severity_class(metrics, thresholds):
     # The answer is the highest level ANY measure reaches, so one measure
     # (like HIC, per Dymek et al. 2021) can't hide a dangerous hit.
     # metrics:    {'g': 70.0, 'hic': 120.0, ...}
-    # thresholds: {'minor_g': 65.5, 'severe_hic': 1000.0, ...}
+    # thresholds: {'minor_g': 65.5, 'severe_hic': 700.0, ...}
     # A measure with no threshold at a level is not checked at that level.
     for level, number in [('severe', 3), ('moderate', 2), ('minor', 1)]:
         for name, value in metrics.items():

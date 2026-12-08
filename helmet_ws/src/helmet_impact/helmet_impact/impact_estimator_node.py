@@ -94,7 +94,7 @@ class ImpactEstimator(Node):
         self.declare_parameter('moderate_g', 96.0)
         self.declare_parameter('moderate_rot', 7235.0)
         self.declare_parameter('moderate_hic', 160.0)
-        self.declare_parameter('severe_hic', 1000.0)
+        self.declare_parameter('severe_hic', 700.0)        # HIC15 limit (team decision)
         self.declare_parameter('severe_si', 1200.0)
         self.declare_parameter('severe_bric', 1.0)
         self.declare_parameter('severe_icp', 237.0)

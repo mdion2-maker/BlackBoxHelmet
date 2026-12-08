@@ -54,6 +54,13 @@ Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
 - **`/ekf/*` interfaces:** final, all five topics listed in `INTERFACES.md`.
 - **Build output:** `build/`, `install/`, `log/` removed from git and ignored.
 - **Tests:** one `pytest` from `helmet_ws/` runs every package.
+- **Severity:** both calculate it. **Adhi's detector is the official severity** (it also rejects
+  drops, taps and glitches, merges repeated hits and uses the high-g sensor); **Maggie's
+  `/helmet/severity` is the cross-check**, shown next to it in every crash report with an
+  agree / DISAGREE flag. **Severe = HIC15 ≥ 700 or BrIC ≥ 1.0 for both**: 700 is the FMVSS 208
+  limit for HIC15 (1000 is the older HIC36 limit) and is ~25–30 % AIS3+ risk on the NHTSA
+  curves, versus ~45–50 % at 1000; a severe call starts a cancellable 15 s EMS countdown, so a
+  lower limit costs little. Maggie's minor/moderate levels (Greenwald 2008) are unchanged.
 - **ROS networking:** everything runs on one computer, so no shared domain ID:
   `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` (setup above), default `ROS_DOMAIN_ID` 0. To connect
   machines later (e.g. real helmet hardware + laptop), remove it on both and pick one
@@ -63,9 +70,7 @@ Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
 
 1. **Mike's outputs:** topic, message type and rate for dead reckoning; does it use Mack's
    orientation? (in progress)
-2. **Severity (Adhi, Maggie):** keep one calculator or both? Which limits: Adhi's (severe HIC
-   ≥ 700) or Greenwald 2008 / Dymek 2021 (severe HIC 1000)?
-3. **Mack:** maintainer email in `helmet_ekf/package.xml` and `setup.py` is still `TODO@`.
+2. **Mack:** maintainer email in `helmet_ekf/package.xml` and `setup.py` is still `TODO@`.
 
 ---
 

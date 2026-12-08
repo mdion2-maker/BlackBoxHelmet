@@ -121,7 +121,9 @@ impact_estimator:
     moderate_g: 96.0                # [Greenwald 2008, 75% correct prediction level]
     moderate_rot: 7235.0            # rad/s^2 [Greenwald 2008, 75% correct prediction level]
     moderate_hic: 160.0             # [Greenwald 2008, 75% correct prediction level]
-    severe_hic: 1000.0              # HIC threshold used by [Dymek et al. 2021]
+    severe_hic: 700.0               # team decision (Dec 8): the FMVSS 208 limit for HIC15, the
+                                    # 15 ms HIC computed here (1000 is the older HIC36 limit,
+                                    # used by [Dymek et al. 2021]); same as Adhi's detector
     severe_si: 1200.0               # helmet pass/fail limit [NOCSAE ND002]
     severe_bric: 1.0                # spin at the critical level [Takhounts et al. 2013,
                                     # SAE 2013-22-0010]

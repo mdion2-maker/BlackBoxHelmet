@@ -10,7 +10,7 @@ R = 0.12  # shell radius, m
 THRESHOLDS = {
     'minor_g': 65.5, 'minor_rot': 4368.3, 'minor_hic': 67.9,
     'moderate_g': 96.0, 'moderate_rot': 7235.0, 'moderate_hic': 160.0,
-    'severe_hic': 1000.0, 'severe_si': 1200.0, 'severe_bric': 1.0, 'severe_icp': 237.0,
+    'severe_hic': 700.0, 'severe_si': 1200.0, 'severe_bric': 1.0, 'severe_icp': 237.0,
 }
 
 # Small test layout: crown, front, and back sensors, plus one beside the front sensor.
@@ -175,7 +175,7 @@ def test_hic_square_pulse_and_severity():
     HIC of a constant pulse has a closed form.
 
     A 100 g pulse lasting 30 ms: the best 15 ms window is fully inside the
-    pulse, so HIC15 = 0.015 * 100^2.5 = 1500, above the severe_hic level (1000).
+    pulse, so HIC15 = 0.015 * 100^2.5 = 1500, above the severe_hic level (700).
     """
     dt = 1e-4
     t = np.arange(0.0, 0.05, dt)

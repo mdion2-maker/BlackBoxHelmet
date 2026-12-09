@@ -15,10 +15,12 @@ Publishes
 from __future__ import annotations
 
 import json
+import time
 from collections import deque
 
 import numpy as np
 import rclpy
+from rclpy.clock import Clock, ClockType
 from geometry_msgs.msg import QuaternionStamped
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
@@ -48,6 +50,7 @@ class DeadReckoningNode(Node):
         self.hg = deque(maxlen=n_imu)        # (t, ax, ay, az)
         self.ori = deque(maxlen=n_ekf)       # (t, w, x, y, z)
         self.pending = []                    # [event, sim time it arrived]
+        self._last_sim, self._last_sim_wall = None, time.monotonic()
         self.done = set()
 
         qos = QoSProfile(depth=5000, reliability=ReliabilityPolicy.RELIABLE)
@@ -56,7 +59,8 @@ class DeadReckoningNode(Node):
         self.create_subscription(QuaternionStamped, "/ekf/orientation", self._ori, qos)
         self.create_subscription(String, "/impact/event_json", self._event, 50)
         self.pub = self.create_publisher(String, "/head_motion/metrics", 10)
-        self.create_timer(0.02, self._tick)
+        # wall-clock timer, so the "simulation stopped" fallback still runs when /clock stops
+        self.create_timer(0.02, self._tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.get_logger().info("Dead reckoning node started: waiting for final impact events")
 
     # ---- buffers: every sample, keyed by its header stamp
@@ -87,11 +91,15 @@ class DeadReckoningNode(Node):
         return self.get_clock().now().nanoseconds * 1e-9
 
     def _tick(self):
+        now, wall = self._now(), time.monotonic()
+        if now != self._last_sim:
+            self._last_sim, self._last_sim_wall = now, wall
+        stalled = wall - self._last_sim_wall > 3.0     # /clock stopped: the simulation is over
         keep = []
         for ev, t_arr in self.pending:
             t1 = float(ev.get("t_end", ev["t_onset"])) + self.cfg.window_after_s
             ready = self.imu and self.ori and self.imu[-1][0] >= t1 and self.ori[-1][0] >= t1 - 0.02
-            if ready or self._now() - t_arr > self.max_wait_s:
+            if ready or stalled or now - t_arr > self.max_wait_s:
                 self._compute(ev, late=not ready)
             else:
                 keep.append([ev, t_arr])          # topics can arrive a little late under load

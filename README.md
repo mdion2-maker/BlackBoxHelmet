@@ -72,10 +72,15 @@ Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
 1. **Mike's dead reckoning** is in (`helmet_dead_reckoning`), finished from Mike's draft while his
    VM was down: method, output and accuracy in `helmet_ws/docs/INTERFACES.md` ("Dead reckoning
    contract") and `helmet_ws/results_mike/report.md`. Mike: please review it.
-2. **Simulator:** on landing, the engine zeroes the rebound velocity without a matching
-   acceleration (and clamps v_z on the ground), so integrating the true acceleration gives ~15 %
-   more speed change than the true velocity shows. Detection and HIC are unaffected; it shows up in
-   the dead-reckoning impact-speed error against truth (0.7 % against perfect sensors).
+2. **Simulator (fixed Dec 9):** after landing, the head's rebound speed used to be set to zero
+   with no matching acceleration, so integrating the IMU gave ~15 % more speed change than the
+   true velocity. Lying on the ground is now a soft contact (critically damped, ~0.3 s), and true
+   velocity = integral of true acceleration (`tests/test_sim_kinematics.py`). Only accelerometer
+   samples after the final landing of falls and drops change: the 640-run detection evaluation is
+   bit-identical, Maggie's inputs (pressure sensors, labels) are unchanged, and Mack's gated EKF
+   is unchanged (fall, no-gate comparison: 11.1° → 12.1°). Tumble and slide keep the hard v_z
+   clamp (making them bounce changed the EKF's crash results), so crash displacement truth is
+   still slightly inconsistent.
 3. **Mack:** maintainer email in `helmet_ekf/package.xml` and `setup.py` is still `TODO@`.
 
 ---
@@ -99,7 +104,12 @@ Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
 
 **Adhi → Mike (Dec 9): where your node goes.** Make your own package, `helmet_ws/src/helmet_dead_reckoning/` (copy `team_stubs`' `package.xml`, `setup.py`, `setup.cfg` and rename), with the console script **`dead_reckoning_node`**. Nothing else to wire: once it's built, `full_system.launch.py` and `demo.launch.py` start it (`motion:=true` by default) and turn off the dead-reckoning part of `team_stubs`, which is only a ground-truth placeholder for your node. Inputs, timing and the JSON format for `/head_motion/metrics` are in INTERFACES.md ("Dead reckoning contract"); the placeholder in `team_stubs/stubs_node.py` publishes exactly that format, so you can compare against it. Test: `ros2 launch impact_detection demo.launch.py`, then check `~/helmet_logs/crash_*/summary.json` → `context.team["/head_motion/metrics"]`. Push on a branch and open a PR.
 
-**Note for everyone:** if live runs suddenly slow down or lose messages after many Ctrl-C/killed runs, Fast DDS may have stale shared-memory files: `ros2 daemon stop && rm -f /dev/shm/fastrtps_*` (only with no ROS nodes running).
+**Note for everyone (live runs):** the black-box logger and the dead-reckoning node now finish
+their waits on the wall clock too, so a crash log is written even when the simulation ends (and
+on Ctrl-C) while a topic is still behind. On a busy laptop (4 cores, browser open) the 1 kHz
+topics can fall behind; close other programs for the demo, or use `real_time_factor:=0.5`.
+
+**Also:** if live runs suddenly slow down or lose messages after many Ctrl-C/killed runs, Fast DDS may have stale shared-memory files: `ros2 daemon stop && rm -f /dev/shm/fastrtps_*` (only with no ROS nodes running).
 
 ---
 

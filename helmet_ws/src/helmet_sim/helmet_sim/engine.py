@@ -89,6 +89,7 @@ class Engine:
         self.head_mass = float(scn.get("head_mass_kg", 4.32))
         self.helmet_mass = float(scn.get("helmet_mass_kg", 1.4))
         self.ground_z = float(scn.get("ground_z_m", 0.15))
+        self.ground_wn = 2 * math.pi * float(scn.get("ground_settle_hz", 2.0))   # soft ground contact
         self.hold_max = float(scn.get("hold_max_g", 3.0)) * G
         self.hold_wn = 2 * math.pi * float(scn.get("hold_hz", 1.0))
         self.default_worn = bool(scn.get("worn", True))
@@ -422,6 +423,17 @@ class Engine:
                         keep.append(pl)
                 active[:] = keep
 
+            # ---- lying on the ground (rest): soft vertical contact instead of a hard clamp. The
+            # landing pulse (restitution) leaves the head with a rebound speed; a critically damped
+            # spring-damper (body and ground giving way) takes it out over ~0.3 s. Before, v_z was
+            # set to 0 with no acceleration, so the sensors' acceleration and the true velocity
+            # disagreed by the rebound speed (~15 % of the impact speed after a fall). Tumble and
+            # slide keep the hard clamp: bouncing there would change the EKF's crash results.
+            if ptype == "rest" and st["landing_until"] is None:
+                dz = p[2] - self.ground_z
+                if abs(v[2]) > 1e-4 or abs(dz) > 1e-5:
+                    az_ += -2.0 * self.ground_wn * v[2] - self.ground_wn ** 2 * dz
+
             Q[k] = q
             P[k] = p
             V[k] = v
@@ -433,13 +445,15 @@ class Engine:
 
             # ---- integrate
             v = [v[0] + ax_ * dt, v[1] + ay_ * dt, v[2] + az_ * dt]
-            if ptype in GROUND:
+            if ptype in ("tumble", "slide"):
                 v[2] = 0.0
-                if ptype == "rest" and not active:
-                    v = [0.0, 0.0, 0.0]
+            if ptype == "rest" and not active:
+                v[0] = v[1] = 0.0          # leftover slide creep (< 2 cm/s, see "stopped")
             p = [p[0] + v[0] * dt, p[1] + v[1] * dt, p[2] + v[2] * dt]
-            if ptype in GROUND:
+            if ptype in ("tumble", "slide"):
                 p[2] = self.ground_z
+            elif ptype == "rest" and abs(v[2]) < 1e-4 and abs(p[2] - self.ground_z) < 1e-5:
+                v[2], p[2] = 0.0, self.ground_z   # settled
             q = quat_normalize(quat_mul(q, quat_exp(wx, wy, wz, dt)))
 
             # ---- end conditions evaluated on the new state

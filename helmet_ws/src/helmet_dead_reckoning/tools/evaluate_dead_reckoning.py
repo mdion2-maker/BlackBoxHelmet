@@ -66,9 +66,8 @@ def one(job):
     s, tr = res.sensors, res.truth_out
     finals, _, _ = run_on_sim(res)
     tq, q = run_ekf(s)
-    # "perfect sensors": the true specific force and orientation, no clipping. The gap between this
-    # and the truth is the simulator itself (e.g. on landing it zeroes the rebound velocity without
-    # an acceleration, and on the ground it clamps v_z), which a real IMU would see.
+    # "perfect sensors": the true specific force and orientation, no clipping. Any gap between this
+    # and the truth is the simulator itself (tumble and slide still clamp v_z with no acceleration).
     f_true = tr["a_b"] + np.einsum("nji,j->ni", quat_to_R(tr["q"]), np.array([0.0, 0.0, G]))
     ideal_cfg = DrConfig(accel_range_g=1e9)
     rows = []

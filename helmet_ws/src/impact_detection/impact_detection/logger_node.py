@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from collections import deque
 from pathlib import Path
 
 import rclpy
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from rosidl_runtime_py.utilities import get_message
@@ -47,6 +49,8 @@ class BlackBoxLogger(Node):
         # slower nodes (e.g. helmet_impact) can run behind real time: before writing, wait until
         # every continuously publishing topic has data up to the window end, at most this long
         self.max_wait_s = float(p("max_wait_s", 15.0).value)
+        self.stall_s = float(p("stall_s", 3.0).value)   # wall s without /clock moving = sim stopped
+        self._last_sim, self._last_sim_wall = None, time.monotonic()
         self.make_plot = bool(p("make_plot", True).value)
         self.max_events = int(p("max_events", 200).value)
         self.log_rejected = bool(p("log_rejected", True).value)
@@ -63,7 +67,8 @@ class BlackBoxLogger(Node):
         self.create_subscription(String, "/sim/labels_json", lambda m: self._sim("labels", m), latched)
         self.p_saved = self.create_publisher(String, "/blackbox/saved", 10)
         self.create_timer(1.0, self._discover)
-        self.create_timer(0.1, self._flush_pending)
+        # wall-clock timer: a sim-time timer stops with /clock, and then nothing pending is written
+        self.create_timer(0.1, self._flush_pending, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self._discover()
         self.get_logger().info(f"black box logging to {self.out_dir}")
 
@@ -113,16 +118,24 @@ class BlackBoxLogger(Node):
         return [tp for tp, d in self.buf.items()
                 if tp not in self.state_topics and len(d) >= 5 and d[-1][0] < t_needed]
 
-    def _flush_pending(self):
-        now = self._now()
+    def _flush_pending(self, force: bool = False):
+        """Write each pending event once it has settled and every topic has caught up, or after
+        max_wait_s. When the simulator finishes, /clock stops and a wait in sim time would never
+        end (the log was then never written): if sim time hasn't moved for stall_s of wall time,
+        the waits end. On shutdown (force) everything pending is written."""
+        now, wall = self._now(), time.monotonic()
+        if now != self._last_sim:
+            self._last_sim, self._last_sim_wall = now, wall
+        stalled = force or wall - self._last_sim_wall > self.stall_s
         ready, keep = [], []
-        for due, ev in self.pending:
-            if due > now:
-                keep.append((due, ev))
+        for item in self.pending:
+            due, ev = item
+            if due > now and not stalled:
+                keep.append(item)
                 continue
             lag = self._lagging(ev["window_end"])
-            if lag and now < due + self.max_wait_s:
-                keep.append((due, ev))
+            if lag and now < due + self.max_wait_s and not stalled:
+                keep.append(item)
                 continue
             ev["_incomplete_topics"] = lag
             ready.append(ev)
@@ -130,7 +143,7 @@ class BlackBoxLogger(Node):
         for ev in ready:
             lag = ev.pop("_incomplete_topics")
             if lag:
-                self.get_logger().warn(f"event {ev['event_id']}: writing after {self.max_wait_s:.0f} s wait; "
+                self.get_logger().warn(f"event {ev['event_id']}: writing without waiting longer; "
                                        f"still behind: {', '.join(lag)}")
             try:
                 self._write(ev, lag)
@@ -243,6 +256,10 @@ def main(args=None):
     except KeyboardInterrupt:
         pass
     finally:
+        try:
+            node._flush_pending(force=True)   # never lose a pending crash log on shutdown
+        except Exception as exc:  # noqa: BLE001
+            node.get_logger().error(f"flush on shutdown failed: {exc!r}")
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()

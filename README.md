@@ -38,8 +38,9 @@ tests live in `src/tests/` (run by `pytest`), not in each package.
 | `impact_detection` | Adhi | Impact detector, HIC15 / GSI / BrIC severity, black-box logger, EMS stub, `helmet_imu_bridge` |
 | `helmet_impact` | Maggie | Impact location (pressure-centroid + fit) and force (normal + tangential) from the 13 pressure sensors; HIC / SI / BrIC / brain pressure on `/helmet/severity`. Evaluation: `results_maggie/` |
 | `helmet_ekf` | Mack | Error-state EKF for head orientation and gravity-removed accel; see `src/helmet_ekf/README.md` |
+| `helmet_dead_reckoning` | Mike | Head motion over each impact: displacement, rotation, head speed at impact, on `/head_motion/metrics` (and in the crash report). Built from Mike's design and draft; evaluation: `results_mike/` |
 | `helmet_msgs` | shared | Custom messages |
-| `team_stubs` | Adhi | Placeholders for nodes not running yet; only Mike's dead reckoning is still a stub (Mike is working on it) |
+| `team_stubs` | Adhi | Placeholders for teammate nodes that aren't running; with every package built, none is used |
 
 Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
 
@@ -68,9 +69,14 @@ Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
 
 ## Still open
 
-1. **Mike's dead reckoning:** node in progress. Where it goes and what it reads and publishes is
-   settled: see "Adhi → Mike" below and "Dead reckoning contract" in `helmet_ws/docs/INTERFACES.md`.
-2. **Mack:** maintainer email in `helmet_ekf/package.xml` and `setup.py` is still `TODO@`.
+1. **Mike's dead reckoning** is in (`helmet_dead_reckoning`), finished from Mike's draft while his
+   VM was down: method, output and accuracy in `helmet_ws/docs/INTERFACES.md` ("Dead reckoning
+   contract") and `helmet_ws/results_mike/report.md`. Mike: please review it.
+2. **Simulator:** on landing, the engine zeroes the rebound velocity without a matching
+   acceleration (and clamps v_z on the ground), so integrating the true acceleration gives ~15 %
+   more speed change than the true velocity shows. Detection and HIC are unaffected; it shows up in
+   the dead-reckoning impact-speed error against truth (0.7 % against perfect sensors).
+3. **Mack:** maintainer email in `helmet_ekf/package.xml` and `setup.py` is still `TODO@`.
 
 ---
 
@@ -103,7 +109,7 @@ Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
 |---|---|
 | `helmet_ws/src/helmet_sim/` | Simulator: ground truth, IMU / high-g / mag / FSR sensor models, 16 scenarios, bag/CSV/MAT export |
 | `helmet_ws/src/impact_detection/` | Impact detector, HIC15 / GSI / BrIC, severity, false-impact rejection, black-box logger, EMS alert stub |
-| `helmet_ws/src/team_stubs/` | **Placeholder** nodes for whatever teammate node isn't running. With Maggie's and Mack's packages built, only the dead-reckoning stub (Mike) is still used |
+| `helmet_ws/src/team_stubs/` | **Placeholder** nodes for whatever teammate node isn't running. With every team package built, none is used |
 | `helmet_ws/src/helmet_msgs/` | Shared package: Adhi's messages added (`FsrArray`, `FsrLayout`, `GroundTruth`, `ImpactLabel(Array)`, `ImpactEvent`, `EmsAlert`) alongside Maggie's, which are unchanged |
 | `helmet_ws/src/tools/`, `helmet_ws/src/tests/` | Batch evaluation, sweeps, bag_to_csv, MATLAB loader; 106 pytest tests |
 | `helmet_ws/docs/INTERFACES.md` | Proposed topics, units and frames |

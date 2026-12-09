@@ -195,6 +195,24 @@ def ems_report(ev: dict, ctx: dict) -> str:
                          f"{g(r, 'estimator_hic15', '{:.0f}')} | {r.get('estimator_class', '–')} |")
         lines.append("")
     team = ctx.get("team") or {}
+    hm = _head_motion(team)
+    if hm:
+        lines += ["## Head motion after the impact (Mike's `helmet_dead_reckoning`)", "",
+                  "| Quantity | Value |", "|---|---|"]
+        w = hm.get("window_s") or [0, 0]
+        lines.append(f"| Window | {w[1] - w[0]:.2f} s from impact onset |")
+        if hm.get("impact_speed_mps") is not None:
+            lines.append(f"| Head speed at impact | {hm['impact_speed_mps']:.1f} m/s "
+                         f"(like a fall from {hm.get('equivalent_fall_height_m', 0):.1f} m) |")
+        d = hm.get("displacement_m")
+        if d:
+            lines.append(f"| Head displacement | {math.sqrt(sum(x * x for x in d)):.2f} m "
+                         f"(down {hm.get('head_drop_m', -d[2]):.2f} m) |")
+        else:
+            lines.append("| Head displacement | not available: still moving at the end of the window |")
+        lines.append(f"| Rotation | {hm.get('net_rotation_deg', 0):.0f}° net, "
+                     f"{hm.get('total_rotation_deg', 0):.0f}° in total |")
+        lines.append("")
     if team:
         lines += ["## Team data", ""]
         for topic, info in team.items():
@@ -202,6 +220,16 @@ def ems_report(ev: dict, ctx: dict) -> str:
         lines.append("")
     lines += ["_Simulation project output — not a medical device._", ""]
     return "\n".join(lines)
+
+
+def _head_motion(team: dict) -> dict | None:
+    """The /head_motion/metrics JSON from the team context, parsed (None if absent/invalid)."""
+    v = (team.get("/head_motion/metrics") or {}).get("value") or {}
+    try:
+        d = json.loads(v.get("data", "")) if isinstance(v, dict) else None
+    except (TypeError, ValueError):
+        return None
+    return d if isinstance(d, dict) else None
 
 
 def _plot(path: Path, ev: dict, streams: dict) -> None:

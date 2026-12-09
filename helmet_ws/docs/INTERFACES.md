@@ -57,34 +57,54 @@ expects `geometry_msgs/Vector3Stamped`.
 and switch the team_stubs placeholder off, so only one node publishes the topic. `motion:=false`
 runs the placeholder instead.
 
-**Inputs.**
-* `/impact/event_json` (`std_msgs/String`, JSON): act only on `"stage": "final"` with
-  `"rejected": false`; use `event_id` and `t_onset` (s, sim time).
-* `/ekf/orientation`, `/ekf/linear_accel` (100 Hz) and, if needed, `/imu/data_raw` (1 kHz).
-  Reliable QoS, depth 5000; run with `use_sim_time:=true`; use header stamps, not arrival time.
+**Inputs** (what the node uses).
+* `/impact/event_json` (`std_msgs/String`, JSON): acts only on `"stage": "final"` with
+  `"rejected": false`; uses `event_id`, `t_onset` and `t_end` (s, sim time).
+* `/imu/data_raw` and `/imu/high_g` (1 kHz, `sensor_msgs/Imu`): the specific force, with the
+  ±200 g channel swapped in where the ±16 g IMU clips, and the gyro. `/ekf/orientation`
+  (100 Hz) rotates it into the world frame. (`/ekf/linear_accel` is not used: it is in the head
+  frame and clips during the hit.) Reliable QoS, depth 5000, `use_sim_time:=true`, header stamps.
 
-**Timing.** The final event arrives about 2 s after `t_onset` (the detector waits for the post
-window), so keep a rolling buffer of about 3 s and compute over `[t_onset, t_onset + 2.0]` from it.
-Publish within 1 s of receiving the final event: the black-box logger writes the crash log 1 s
-(`settle_s`) after the final event and keeps the latest `/head_motion/metrics` received by then.
+**Timing.** Window `[t_onset, t_end + 2.0]`, so a merged event with several hits is covered to
+2 s after its last hit. The final event arrives at about the end of that window; the node buffers
+15 s all the time, publishes as soon as every topic has reached the window end, and waits up to
+5 s (`max_wait_s`) for late data. If data are still missing then, it uses the shorter window and
+sets `window_complete: false`. The black-box logger writes the crash log 1 s after the final event
+(longer while topics lag) and keeps the latest `/head_motion/metrics` received by then.
+
+**Method.** World acceleration = R(q)·f − g. If the head is still at the end of the window
+(every 0.3 s sample: |gyro| < 0.3 rad/s and |world accel| < 0.15 g; true after crashes and falls,
+where the rider ends up on the ground), velocity is integrated **backwards** from v = 0 at the end,
+after removing the small constant offset measured while still. No riding speed is needed, and the
+head's speed at the moment of impact comes out of it. Otherwise (still moving, e.g. a hit while
+riding on) there is no starting speed without GPS: `displacement_m` is `null` and the motion
+relative to "carrying on as before the hit" is published as `displacement_relative_to_pre_impact_m`.
 
 **Output.** One `std_msgs/String` per impact; the JSON object:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `event_id` | int | **required**, copied from the event |
+| `event_id` | int | copied from the event (links it to the crash log) |
 | `window_s` | [t0, t1] | the window used, sim time, s |
-| `displacement_m` | [x, y, z] | head position change over the window, world frame, m |
+| `displacement_m` | [x, y, z] or null | head position change over the window, world frame, m; null if still moving at the end |
 | `net_rotation_deg` | float | angle between start and end orientation |
-| `total_rotation_deg` | float | all rotation along the way (sum of the step angles) |
+| `total_rotation_deg` | float | all rotation along the way (integral of \|gyro\|) |
 | `final_orientation` | [w, x, y, z] | world ← head at the end of the window |
-| `peak_speed_mps` | float | optional |
-| `source` | string | e.g. `"helmet_dead_reckoning"` |
+| `peak_speed_mps` | float | highest head speed in the window |
+| `impact_speed_mps` | float | head speed just before contact (only when still at the end) |
+| `equivalent_fall_height_m` | float | v²/2g for that speed |
+| `head_drop_m` | float or null | −displacement z |
+| `velocity_reference` | string | `still_at_end` or `relative_to_pre_impact` |
+| `still_at_end`, `window_complete` | bool | see above |
+| `high_g_samples`, `samples` | int | samples taken from `/imu/high_g`, samples used |
+| `source` | string | `"helmet_dead_reckoning"` |
 
-Extra fields are fine: the logger stores the whole JSON under
-`summary.json → context.team["/head_motion/metrics"]`. Check accuracy against
-`/ground_truth/state` (position, velocity, orientation). The placeholder in
-`team_stubs/stubs_node.py` publishes exactly this format from ground truth.
+World frame = the EKF's: z up, yaw relative to the rider's heading when the EKF started (no
+magnetometer). The logger stores the whole JSON under
+`summary.json → context.team["/head_motion/metrics"]`, and `report.md` shows it as a "Head motion"
+table. Accuracy against ground truth: `helmet_ws/results_mike/` (run
+`python3 src/helmet_dead_reckoning/tools/evaluate_dead_reckoning.py --seeds 20 --out results_mike`
+from `helmet_ws/`). `motion:=false` runs the ground-truth placeholder in `team_stubs` instead.
 
 ## What each teammate can use right now
 
@@ -101,8 +121,8 @@ Extra fields are fine: the logger stores the whole JSON under
 ## Decisions and open items
 
 1. Types: `/ekf/*`, `/impact/location` and `/impact/force` are final as listed above.
-   `/head_motion/metrics` is a JSON string in the format above; Mike's node is in progress and the
-   placeholder covers it until then.
+   `/head_motion/metrics` is a JSON string in the format above, published by Mike's
+   `helmet_dead_reckoning` (the placeholder only runs with `motion:=false` or without the package).
 2. `/ekf/linear_accel` is in m/s², like everything else.
 3. FSR spread: normalised (sum = contact force).
 4. Helmet mass: 1.4 kg everywhere (the sim's `helmet_mass_kg`); `helmet_impact` scales its

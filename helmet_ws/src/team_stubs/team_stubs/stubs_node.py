@@ -8,7 +8,8 @@ here are only the proposals in docs/INTERFACES.md.
   localization stub   /impact/location (PointStamped, unit vector, head frame),
                       /impact/force (Vector3Stamped, N, x = magnitude) -- FSR weighted centroid
   dead-reckoning stub /head_motion/metrics (std_msgs/String JSON) -- truth displacement/rotation
-                      over the 2 s after each final impact event
+                      over the 2 s after each final impact event, in the agreed format (see
+                      docs/INTERFACES.md); off when Mike's helmet_dead_reckoning node runs
 """
 from __future__ import annotations
 
@@ -30,6 +31,12 @@ from helmet_msgs.msg import FsrArray, FsrLayout, GroundTruth
 
 def _sec(stamp):
     return stamp.sec + stamp.nanosec * 1e-9
+
+
+def _angle_deg(q0, q1):
+    """Rotation angle between two unit quaternions, degrees (0..180)."""
+    dot = abs(q0.w * q1.w + q0.x * q1.x + q0.y * q1.y + q0.z * q1.z)
+    return math.degrees(2 * math.acos(min(1.0, dot)))
 
 
 class TeamStubs(Node):
@@ -62,7 +69,13 @@ class TeamStubs(Node):
             self.pending = []
             self.create_subscription(String, "/impact/event_json", self._event, 10)
             self.p_dr = self.create_publisher(String, "/head_motion/metrics", 10)
-        self.get_logger().warn("team_stubs running: PLACEHOLDER data (ground-truth based), not the real team nodes")
+        parts = [n for n, on in (("ekf", self.en_ekf), ("localization", self.en_loc),
+                                 ("dead_reckoning", self.en_dr)) if on]
+        if parts:
+            self.get_logger().warn(f"team_stubs running: PLACEHOLDER data (ground-truth based) for "
+                                   f"{', '.join(parts)}, not the real team nodes")
+        else:
+            self.get_logger().info("team_stubs: every real team node is running, no stub output")
 
     # ---- ekf stub
     def _gt(self, m: GroundTruth):
@@ -138,10 +151,12 @@ class TeamStubs(Node):
                 continue
             p0, p1 = seg[0].position, seg[-1].position
             q0, q1 = seg[0].orientation, seg[-1].orientation
-            dot = abs(q0.w * q1.w + q0.x * q1.x + q0.y * q1.y + q0.z * q1.z)
+            total = sum(_angle_deg(a.orientation, b.orientation) for a, b in zip(seg, seg[1:]))
             out = dict(event_id=ev["event_id"], window_s=[t0, t1],
                        displacement_m=[p1.x - p0.x, p1.y - p0.y, p1.z - p0.z],
-                       rotation_deg=math.degrees(2 * math.acos(min(1.0, dot))),
+                       net_rotation_deg=_angle_deg(q0, q1),      # start -> end orientation
+                       total_rotation_deg=total,                 # all turning along the way
+                       final_orientation=[q1.w, q1.x, q1.y, q1.z],  # world <- head, w x y z
                        peak_speed_mps=max(math.sqrt(g.velocity.x ** 2 + g.velocity.y ** 2 + g.velocity.z ** 2) for g in seg),
                        source="team_stubs (ground truth placeholder)")
             self.p_dr.publish(String(data=json.dumps(out)))

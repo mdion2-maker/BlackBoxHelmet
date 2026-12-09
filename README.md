@@ -68,8 +68,8 @@ Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
 
 ## Still open
 
-1. **Mike's outputs:** topic, message type and rate for dead reckoning; does it use Mack's
-   orientation? (in progress)
+1. **Mike's dead reckoning:** node in progress. Where it goes and what it reads and publishes is
+   settled: see "Adhi → Mike" below and "Dead reckoning contract" in `helmet_ws/docs/INTERFACES.md`.
 2. **Mack:** maintainer email in `helmet_ekf/package.xml` and `setup.py` is still `TODO@`.
 
 ---
@@ -90,6 +90,8 @@ Topics, units and frames: `helmet_ws/docs/INTERFACES.md`.
 4. **Live result now:** location 0–1° from the truth, force within 2 %, HIC equal to the detector's (17/17, 10/10, 137/137, 1410/1410).
 
 **Adhi → Mack (Dec 7):** your EKF is wired in as you suggested. `full_system.launch.py` and `demo.launch.py` have `ekf:=true` (the default when `helmet_ekf` is built): starts your launch, turns the `team_stubs` EKF off, and runs the new **`helmet_imu_bridge`**, which builds Maggie's `/helmet/imu` from `/imu/data_raw` + your `/ekf/orientation` (slerp to each IMU stamp) + `/imu/high_g` when the ±16 g accel clips. So Maggie's node now uses your orientation instead of simulator ground truth. Your 20 tests pass; no changes to your files.
+
+**Adhi → Mike (Dec 9): where your node goes.** Make your own package, `helmet_ws/src/helmet_dead_reckoning/` (copy `team_stubs`' `package.xml`, `setup.py`, `setup.cfg` and rename), with the console script **`dead_reckoning_node`**. Nothing else to wire: once it's built, `full_system.launch.py` and `demo.launch.py` start it (`motion:=true` by default) and turn off the dead-reckoning part of `team_stubs`, which is only a ground-truth placeholder for your node. Inputs, timing and the JSON format for `/head_motion/metrics` are in INTERFACES.md ("Dead reckoning contract"); the placeholder in `team_stubs/stubs_node.py` publishes exactly that format, so you can compare against it. Test: `ros2 launch impact_detection demo.launch.py`, then check `~/helmet_logs/crash_*/summary.json` → `context.team["/head_motion/metrics"]`. Push on a branch and open a PR.
 
 **Note for everyone:** if live runs suddenly slow down or lose messages after many Ctrl-C/killed runs, Fast DDS may have stale shared-memory files: `ros2 daemon stop && rm -f /dev/shm/fastrtps_*` (only with no ROS nodes running).
 

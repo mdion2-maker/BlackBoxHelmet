@@ -41,13 +41,50 @@ expects `geometry_msgs/Vector3Stamped`.
 | `/ekf/accel_gated` | `std_msgs/Bool` | on change | Mack (`helmet_ekf`) | true while the accel update is skipped (impact, free fall, braking); recorded by the logger |
 | `/impact/location` | `geometry_msgs/PointStamped` | per impact | Maggie (`helmet_impact`) | unit vector on the shell, head frame |
 | `/impact/force` | `geometry_msgs/Vector3Stamped` | per impact | Maggie (`helmet_impact`) | x = peak force magnitude, N |
-| `/head_motion/metrics` | `std_msgs/String` JSON **(proposal)** | per impact | Mike | e.g. displacement_m, rotation_deg over 2 s post-impact |
+| `/head_motion/metrics` | `std_msgs/String` JSON | per impact | Mike (`helmet_dead_reckoning`), else the team_stubs placeholder | head motion over the 2 s after each impact; format in "Dead reckoning contract" below |
 | `/impact/trigger` | `helmet_msgs/ImpactEvent` (stage 0) | per event | impact_detector | ~50 ms after the first pulse (low latency) |
 | `/impact/event` | `helmet_msgs/ImpactEvent` (stage 1) | per event | impact_detector | after the 2 s post window; all metrics |
 | `/impact/event_json` | `std_msgs/String` | per event | impact_detector | both stages, full detail incl. per-hit metrics |
 | `/alert/ems` | `helmet_msgs/EmsAlert` | per alert | ems_alert | PENDING / CANCELLED / DISPATCHED (stub) |
 | `/alert/cancel` | `std_srvs/Trigger` (service) | — | ems_alert | rider's "I'm OK" |
 | `/blackbox/saved` | `std_msgs/String` | per log | black_box_logger | path of the crash-log folder |
+
+## Dead reckoning contract (`/head_motion/metrics`)
+
+**Package and node.** `helmet_ws/src/helmet_dead_reckoning/`, an ament_python package whose
+`setup.py` has the console script `dead_reckoning_node`. When that package is built,
+`full_system.launch.py` / `demo.launch.py` start it automatically (`motion:=true`, the default)
+and switch the team_stubs placeholder off, so only one node publishes the topic. `motion:=false`
+runs the placeholder instead.
+
+**Inputs.**
+* `/impact/event_json` (`std_msgs/String`, JSON): act only on `"stage": "final"` with
+  `"rejected": false`; use `event_id` and `t_onset` (s, sim time).
+* `/ekf/orientation`, `/ekf/linear_accel` (100 Hz) and, if needed, `/imu/data_raw` (1 kHz).
+  Reliable QoS, depth 5000; run with `use_sim_time:=true`; use header stamps, not arrival time.
+
+**Timing.** The final event arrives about 2 s after `t_onset` (the detector waits for the post
+window), so keep a rolling buffer of about 3 s and compute over `[t_onset, t_onset + 2.0]` from it.
+Publish within 1 s of receiving the final event: the black-box logger writes the crash log 1 s
+(`settle_s`) after the final event and keeps the latest `/head_motion/metrics` received by then.
+
+**Output.** One `std_msgs/String` per impact; the JSON object:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `event_id` | int | **required**, copied from the event |
+| `window_s` | [t0, t1] | the window used, sim time, s |
+| `displacement_m` | [x, y, z] | head position change over the window, world frame, m |
+| `net_rotation_deg` | float | angle between start and end orientation |
+| `total_rotation_deg` | float | all rotation along the way (sum of the step angles) |
+| `final_orientation` | [w, x, y, z] | world ← head at the end of the window |
+| `peak_speed_mps` | float | optional |
+| `source` | string | e.g. `"helmet_dead_reckoning"` |
+
+Extra fields are fine: the logger stores the whole JSON under
+`summary.json → context.team["/head_motion/metrics"]`. Check accuracy against
+`/ground_truth/state` (position, velocity, orientation). The placeholder in
+`team_stubs/stubs_node.py` publishes exactly this format from ground truth.
 
 ## What each teammate can use right now
 
@@ -64,8 +101,8 @@ expects `geometry_msgs/Vector3Stamped`.
 ## Decisions and open items
 
 1. Types: `/ekf/*`, `/impact/location` and `/impact/force` are final as listed above.
-   `/head_motion/metrics` is still a proposal (Mike is working on it; the logger records whatever
-   type it ends up being).
+   `/head_motion/metrics` is a JSON string in the format above; Mike's node is in progress and the
+   placeholder covers it until then.
 2. `/ekf/linear_accel` is in m/s², like everything else.
 3. FSR spread: normalised (sum = contact force).
 4. Helmet mass: 1.4 kg everywhere (the sim's `helmet_mass_kg`); `helmet_impact` scales its

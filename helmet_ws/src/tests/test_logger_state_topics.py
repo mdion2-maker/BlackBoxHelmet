@@ -11,12 +11,16 @@ from impact_detection.logger_node import BlackBoxLogger  # noqa: E402
 
 @pytest.fixture
 def logger(tmp_path):
-    rclpy.init()
+    # another test in the same pytest run (helmet_impact's test_late_imu) may leave rclpy up
+    owner = not rclpy.ok()
+    if owner:
+        rclpy.init()
     node = BlackBoxLogger()
     node.out_dir = tmp_path
     yield node
     node.destroy_node()
-    rclpy.shutdown()
+    if owner:
+        rclpy.shutdown()
 
 
 def _fill(node, topic, times, value=lambda i: None):
